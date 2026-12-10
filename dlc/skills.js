@@ -225,8 +225,12 @@ class Skill {
 		get("buy-skill-button").onclick = this.buy
 	}
 	buy() {
+		if(player.skills[this.id] >= this.maxLevel) return 
+		for(const parent of this.parents){
+			if(player.skills[parent[0]] < parent[1]) return //wawa
+		}
 		for(const fumo of Object.keys(this.cost)){
-			if(fumos.byName[fumo].owned < this.cost[fumo]){
+			if(fumos.byName[fumo].owned() < this.cost[fumo]){
 				return //not enough of fumos
 			}
 		}

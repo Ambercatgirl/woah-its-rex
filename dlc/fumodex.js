@@ -28,13 +28,15 @@ function getFishingPower(recalculate=false){ //fumo luck
 	if(!recalculate)return this.fishingPower
 	let fishingPower = 1
 	fishingPower *= 1+ 0.01*player.skills[1] //an AMAZING example where skill id 1 gives 1% of fishing power per level except we don't have fishing power skills
+	return this.fishingPower = fishingPower
 }
 
 function getFishingFortune(recalculate=false){ //chance for an extra fumo
 	this.fishingFortune??=1
 	if(!recalculate)return this.fishingFortune
 	let fishingFortune = 1
-	fishingFortune += 1 + 0.001*player.skills[2] //we don't seem to have fishing fortune skills either
+	fishingFortune += 0.001*player.skills[2] //we don't seem to have fishing fortune skills either YET !
+	return this.fishingFortune = fishingFortune
 }
 
 const playerFumoObject = {}
@@ -73,7 +75,6 @@ class Fumo {
 		rarity = baseRarity ** (1+((this.tier-1)*tierExponent))
 		rarity = 1/rarity
 		rarity *= getFishingPower()
-		return 0.1 //test
 		return rarity
 	}
 	getVariant(){
@@ -83,7 +84,7 @@ class Fumo {
 		let playerFumo = player.fumos[this.name]
 		let ff = getFishingFortune()
 		let amountToGive
-		amountToGive = Math.random() < ff%1 ? Math.floor(ff) : Math.ceil(ff) 
+		amountToGive = Math.random() < ff%1 ? Math.ceil(ff) : Math.floor(ff) 
 		playerFumo[fumoStats.owned] += amountToGive
 		playerFumo[fumoStats.found] += 1
 		playerFumo[fumoStats.xp] += 10*variant
