@@ -1,3 +1,5 @@
+const baitTypes = ["red_orange_hair", "pink_hair", "blonde_hair", "blue_purple_magenta_hair", "white_silver_hair", "black_brown_hair", "green_hair", "male", "hat", "rei_knows", "unfound"]
+
 let jim = {
 	startedTrying: -1,
 	opened: false,
@@ -161,14 +163,13 @@ function openPathSelect(open=true){
 	get("fumo-path-select").style.display = "none"
 }
 function toggleFumoPath(path){
-	let maxPaths = 1
+	let maxPaths = 1 + player.skills[13] + player.skills[25]
 
-	if(player.activePath[path] === 1){ 
-		player.activePath[path] = 0 
+	if(player.activePath[path] === 1){
+		player.activePath[path] = 0
 	}
 	else{
-		let paths = String(player.activePath.join("").match(/1/g))
-		if(paths.length < maxPaths || paths === "null"){
+		if(player.activePath.filter(Boolean).length < maxPaths){
 			player.activePath[path] = 1
 		}
 	}
@@ -200,4 +201,13 @@ function shopSwitchTab(button, tab){
 	get("shop-tab-select").getElementsByClassName("active-shop-tab")[0].classList.remove("active-shop-tab")
 	button.classList.add("active-shop-tab")
 	//fill shop-tab-container ...
+	const container = get("shop-tab-container")
+	container.querySelectorAll(".shop-card:not(#shop-card-copy)").forEach(card => card.remove())
+	if(tab !== "inventory") return
+	for(const bait of baitTypes){
+		const card = get("shop-card-copy").cloneNode(true)
+		card.removeAttribute("id")
+		card.innerHTML = `<img src="media/fumo_fishing/bait/${bait}_bait.webp"><div>${bait.replace(/_/g, " ")}: ${formatNumber(player.bait[bait])}</div>`
+		container.append(card)
+	}
 }

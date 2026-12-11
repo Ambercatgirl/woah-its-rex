@@ -5933,6 +5933,17 @@ background-size: 100%;
   background-color: burlywood;
   z-index: 4;
   padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px;
+}
+#shop-card-copy {
+  display: none;
+}
+.shop-card img {
+  width: 60px;
+  image-rendering: pixelated;
 }
 .shop-card {
   width: 100px;

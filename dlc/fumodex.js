@@ -27,7 +27,8 @@ function getFishingPower(recalculate=false){ //fumo luck
 	this.fishingPower??=1
 	if(!recalculate)return this.fishingPower
 	let fishingPower = 1
-	fishingPower *= 1+ 0.01*player.skills[1] //an AMAZING example where skill id 1 gives 1% of fishing power per level except we don't have fishing power skills
+	fishingPower *= 1.15 ** player.skills[3]
+	fishingPower *= 1.01 ** (player.skills.reduce((a, b) => a + b, 0) * player.skills[27])
 	return this.fishingPower = fishingPower
 }
 
@@ -35,7 +36,9 @@ function getFishingFortune(recalculate=false){ //chance for an extra fumo
 	this.fishingFortune??=1
 	if(!recalculate)return this.fishingFortune
 	let fishingFortune = 1
-	fishingFortune += 0.001*player.skills[2] //we don't seem to have fishing fortune skills either YET !
+	fishingFortune += 0.1 * player.skills[22] //WE seem to have fishing fortune.
+	fishingFortune *= 1.05 ** player.skills[23]
+	fishingFortune **= 1.05 ** player.skills[24]
 	return this.fishingFortune = fishingFortune
 }
 

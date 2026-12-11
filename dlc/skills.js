@@ -309,7 +309,7 @@ new Skill({
 new Skill({
 	id: 3,
 	name: "fumo power",
-	description: "1.75x power while using a fishing rod",
+	description: "1.15x power while using a fishing rod",
 	maxLevel: 10,
 	cost: {
 		"Ikuyo_Kita": 1,
