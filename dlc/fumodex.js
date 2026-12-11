@@ -67,7 +67,7 @@ class Fumo {
 	getRarity(){
 		if(player.stats.currentPickaxe !== "fishing_pole") return 0
 		if(player.activePath[fumos.pathNames.indexOf(this.type)] === 0) return 0 //wrong path
-		if(false /*check if it meets tier requirements*/) return 0
+		if(this.tier > player.skills[2] + 1) return 0
 		let baseRarity = 10000
 		let tierExponent = 0.2
 		let rarity = baseRarity

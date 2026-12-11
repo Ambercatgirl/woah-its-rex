@@ -294,7 +294,7 @@ new Skill({
 	id: 2,
 	name: "tier up",
 	description: "increases your tier (every fumo has a tier,  you need to be at that tier or above to find it)",
-	maxLevel: 7,
+	maxLevel: 6,
 	cost: {
 		"Ikuyo_Kita": 1,
 		"Chen": 1,

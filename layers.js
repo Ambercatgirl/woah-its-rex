@@ -1208,14 +1208,10 @@ function createGenerationProbabilities() {
     }
 }
 function sortLayerRarities(arr) {
-	if(player.stats.currentPickaxe === "fishing_pole"){
-		arr.sort((a,b)=>
-			(fumos.nameList.has(a)? fumos.byName[a].getRarity() : oreList[a]["decimalRarity"] )- 
-			(fumos.nameList.has(b)? fumos.byName[b].getRarity() : oreList[b]["decimalRarity"] )
-		)}
-	else {
-		arr.sort((a,b)=>oreList[a]["decimalRarity"] - oreList[b]["decimalRarity"])	
-	}
+	arr.sort((a,b)=>
+		(fumos.nameList.has(a)? fumos.byName[a].getRarity() : oreList[a]["decimalRarity"] )-
+		(fumos.nameList.has(b)? fumos.byName[b].getRarity() : oreList[b]["decimalRarity"] )
+	)
     return arr;
 }
 function sortLayerBase(arr) {
