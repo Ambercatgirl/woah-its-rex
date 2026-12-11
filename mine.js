@@ -48,6 +48,7 @@ function mineBlock(x, y, cause) {
         mineBlockVariant = undefined;
     }
     if (mineBlockOre === "⚪") return;
+	if (cause === "mining" && player.stats.currentPickaxe === "fishing_pole") rollBait()
 
 	if (isFumo) {
 		fumos.byName[mineBlockOre].addFumo(mineBlockVariant)

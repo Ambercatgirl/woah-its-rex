@@ -1,4 +1,18 @@
-const baitTypes = ["red_orange_hair", "pink_hair", "blonde_hair", "blue_purple_magenta_hair", "white_silver_hair", "black_brown_hair", "green_hair", "male", "hat", "rei_knows", "unfound"]
+const baitRarities = {
+	common: {chance: 0.55, color: "#FFFFFF", baits: ["black_brown_hair", "blonde_hair", "blue_purple_magenta_hair"]},
+	uncommon: {chance: 0.25, color: "#21FF2A", baits: ["pink_hair", "red_orange_hair", "white_silver_hair"]},
+	rare: {chance: 0.12, color: "#459BFF", baits: ["green_hair", "hat"]},
+	epic: {chance: 0.05, color: "#A335EE", baits: ["rei_knows"]},
+	legendary: {chance: 0.025, color: "#FFA216", baits: ["male"]},
+	mythic: {chance: 0.005, color: "#FF55FF", baits: ["unfound"]},
+}
+const baitTypes = Object.values(baitRarities).flatMap(rarity => rarity.baits)
+function rollBait(){
+	if(Math.random() >= 1 / (100000 - 10000 * player.skills[12])) return
+	let roll = Math.random()
+	const rarity = Object.values(baitRarities).find(rarity => (roll -= rarity.chance) < 0) ?? baitRarities.mythic
+	player.bait[rarity.baits[Math.floor(Math.random() * rarity.baits.length)]]++
+}
 
 let jim = {
 	startedTrying: -1,
@@ -207,6 +221,7 @@ function shopSwitchTab(button, tab){
 	for(const bait of baitTypes){
 		const card = get("shop-card-copy").cloneNode(true)
 		card.removeAttribute("id")
+		card.style.borderColor = Object.values(baitRarities).find(rarity => rarity.baits.includes(bait)).color
 		card.innerHTML = `<img src="media/fumo_fishing/bait/${bait}_bait.webp"><div>${bait.replace(/_/g, " ")}: ${formatNumber(player.bait[bait])}</div>`
 		container.append(card)
 	}
