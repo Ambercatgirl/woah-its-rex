@@ -5725,6 +5725,9 @@ background-size: 100%;
 .skill-tree-node.st-opened {
 	background: var(--better-green);
 }
+.skill-tree-node.st-locked {
+  filter: grayscale(1) brightness(0.6);
+}
 .skill-tree-node.st-opened .short {
   display: none;
 }

@@ -239,15 +239,19 @@ class Skill {
 		}
 		player.skills[this.id]++
 		this.update()
+		for(const skill of skillList) skill.lock()
+		updateSkillTreeLines()
 	}
 	lock() {
-		//lock the cell if it's not unlocked
+		const locked = this.parents.some(([id, level]) => player.skills[id] < level)
+		this.targetElement.classList.toggle("st-locked", locked)
 	}
 	update() {
 		let levelText = ""
 		if(player.skills[this.id] === this.maxLevel) levelText = "MAX."
 		else levelText = `${player.skills[this.id]}/${this.maxLevel}`
 		this.targetElement.getElementsByClassName("stn-level")[0].textContent = levelText
+		this.lock()
 
 		let progress = 0
 		let costArr = Object.keys(this.cost)
