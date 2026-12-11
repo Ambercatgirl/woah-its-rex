@@ -379,6 +379,12 @@ new Fumo({
 
 
 new Fumo({
+	name: "Adachi_Rei",
+	layer: ["sillyLayer"],
+	tier: 7,
+	type: "music"
+})
+new Fumo({
 	name: "Hatsune_Miku",
 	layer: ["deepWaterLayer"],
 	tier: 5,
@@ -487,8 +493,8 @@ new Fumo({
 
 new Fumo({
 	name: "Hong_Meiling",
-	layer: ["dirtLayer","dirtLayer2","dirtLayer3"],
-	tier: 3,
+	layer: ["dirtLayer","dirtLayer2","dirtLayer3","chessLayer"],
+	tier: 2,
 	type: "touhou"
 })
 
@@ -582,7 +588,7 @@ new Fumo({
 })
 new Fumo({
 	name: "Patchouli",
-	layer: ["foggyLayer"],
+	layer: ["foggyLayer", "chessLayer"],
 	tier: 4,
 	type: "touhou"
 })
@@ -632,7 +638,7 @@ new Fumo({
 })
 new Fumo({
 	name: "Satori_Komeiji",
-	layer: ["internationalLayer"],
+	layer: ["fluteLayer"],
 	tier: 5,
 	type: "touhou"
 })
@@ -689,21 +695,9 @@ new Fumo({
 })
 
 new Fumo({
-	name: "Hong_Meiling",
-	layer: ["chessLayer"],
-	tier: 2,
-	type: "touhou"
-})
-new Fumo({
 	name: "Hina_Kagiyama",
 	layer: ["chessLayer"],
 	tier: 3,
-	type: "touhou"
-})
-new Fumo({
-	name: "Patchouli",
-	layer: ["chessLayer"],
-	tier: 4,
 	type: "touhou"
 })
 
@@ -864,4 +858,365 @@ new Fumo({
 	layer: ["checkmarkLayer"],
 	tier: 4,
 	type: "touhou"
+})
+
+new Fumo({
+	name: "Hatate_Himekaidou",
+	layer: ["paperLayer"],
+	tier: 3,
+	type: "touhou"
+})
+new Fumo({
+	name: "Hisami_Yomotsu",
+	layer: ["cactusLayer"],
+	tier: 5,
+	type: "touhou"
+})
+new Fumo({
+	name: "Kagerou_Imaizumi",
+	layer: ["rockLayer"],
+	tier: 2,
+	type: "touhou"
+})
+new Fumo({
+	name: "Keine_Kamishirasawa",
+	layer: ["chessLayer"],
+	tier: 3,
+	type: "touhou"
+})
+new Fumo({
+	name: "Kutaka_Niwatari",
+	layer: ["giftLayer"],
+	tier: 2,
+	type: "touhou"
+})
+new Fumo({
+	name: "Mystia_Lorelei",
+	layer: ["tvLayer"],
+	tier: 1,
+	type: "touhou"
+})
+new Fumo({
+	name: "Sekibanki",
+	layer: ["doorLayer"],
+	tier: 2,
+	type: "touhou"
+})
+new Fumo({
+	name: "Usami_Sumireko",
+	layer: ["globeLayer"],
+	tier: 4,
+	type: "touhou"
+})
+new Fumo({
+	name: "Wriggle_Nightbug",
+	layer: ["dirtLayer", "dirtLayer2", "dirtLayer3"],
+	tier: 1,
+	type: "touhou"
+})
+new Fumo({
+	name: "Yachie_Kicchou",
+	layer: ["waterLayer", "waterLayer2"],
+	tier: 6,
+	type: "touhou"
+})
+new Fumo({
+	name: "Utano_Shiratama",
+	layer: ["deepWaterLayer"],
+	tier: 2,
+	type: "music"
+})
+new Fumo({
+	name: "Chapayev",
+	layer: ["waterLayer", "waterLayer2"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "Kearsarge",
+	layer: ["waterLayer", "waterLayer2"],
+	tier: 4,
+	type: "gacha"
+})
+new Fumo({
+	name: "Unzen",
+	layer: ["waterLayer", "waterLayer2"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Hindenburg",
+	layer: ["cloudLayer", "cloudLayer2"],
+	tier: 5,
+	type: "gacha"
+})
+new Fumo({
+	name: "Ulrich",
+	layer: ["borderLayer"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Shinji_Ikari",
+	layer: ["borderLayer"],
+	tier: 1,
+	type: "gacha"
+})
+new Fumo({
+	name: "Asuka_Langley",
+	layer: ["checkmarkLayer"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Mari_Makinami",
+	layer: ["chessLayer"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "Rei_Ayanami",
+	layer: ["unknownLayer"],
+	tier: 7,
+	type: "gacha"
+})
+new Fumo({
+	name: "Kaworu_Nagisa",
+	layer: ["nebulaLayer"],
+	tier: 5,
+	type: "gacha"
+})
+new Fumo({
+	name: "Ruby_Rose",
+	layer: ["dirtLayer", "dirtLayer2", "dirtLayer3"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "Weiss_Schnee",
+	layer: ["cloudLayer", "cloudLayer2"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Blake_Belladonna",
+	layer: ["doorLayer"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Yang_Xiao_Long",
+	layer: ["cactusLayer"],
+	tier: 4,
+	type: "gacha"
+})
+new Fumo({
+	name: "Sayori",
+	layer: ["paperLayer"],
+	tier: 1,
+	type: "gacha"
+})
+new Fumo({
+	name: "Natsuki",
+	layer: ["paperLayer"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "Yuri",
+	layer: ["paperLayer"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Monika",
+	layer: ["paperLayer"],
+	tier: 6,
+	type: "gacha"
+})
+new Fumo({
+	name: "Makoto",
+	layer: ["globeLayer"],
+	tier: 1,
+	type: "gacha"
+})
+new Fumo({
+	name: "Kotonoha",
+	layer: ["giftLayer"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Sekai",
+	layer: ["brickLayer"],
+	tier: 4,
+	type: "gacha"
+})
+new Fumo({
+	name: "Special_Week",
+	layer: ["dirtLayer", "dirtLayer2", "dirtLayer3"],
+	tier: 1,
+	type: "gacha"
+})
+new Fumo({
+	name: "Grass_Wonder",
+	layer: ["dirtLayer", "dirtLayer2", "dirtLayer3"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "Silence_Suzuka",
+	layer: ["cactusLayer"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "El_Condor_Pasa",
+	layer: ["cloudLayer", "cloudLayer2"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Manhattan_Cafe",
+	layer: ["globeLayer"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Agnes_Tachyon",
+	layer: ["radioactiveLayer"],
+	tier: 4,
+	type: "gacha"
+})
+new Fumo({
+	name: "Ushiromiya_Battler",
+	layer: ["chessLayer"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "Beatrice",
+	layer: ["foggyLayer"],
+	tier: 5,
+	type: "gacha"
+})
+new Fumo({
+	name: "Jill",
+	layer: ["globeLayer"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "Dana",
+	layer: ["brickLayer"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Dorothy_Haze",
+	layer: ["tvLayer"],
+	tier: 4,
+	type: "gacha"
+})
+new Fumo({
+	name: "Amechan",
+	layer: ["tvLayer"],
+	tier: 2,
+	type: "music"
+})
+new Fumo({
+	name: "KAngel",
+	layer: ["tvLayer"],
+	tier: 4,
+	type: "music"
+})
+new Fumo({
+	name: "Ichihime",
+	layer: ["giftLayer"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "Yuzu",
+	layer: ["giftLayer"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Misaki_Tobisawa",
+	layer: ["cloudLayer", "cloudLayer2"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Empress",
+	layer: ["starLayer"],
+	tier: 5,
+	type: "gacha"
+})
+new Fumo({
+	name: "Femme_Soule",
+	layer: ["nebulaLayer"],
+	tier: 4,
+	type: "gacha"
+})
+new Fumo({
+	name: "Kaoruko_Waguri",
+	layer: ["giftLayer"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "Nobeta",
+	layer: ["foggyLayer"],
+	tier: 3,
+	type: "gacha"
+})
+new Fumo({
+	name: "Mita",
+	layer: ["doorLayer"],
+	tier: 5,
+	type: "gacha"
+})
+new Fumo({
+	name: "Marin_Kitagawa",
+	layer: ["globeLayer"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "Amico",
+	layer: ["brickLayer"],
+	tier: 1,
+	type: "gacha"
+})
+new Fumo({
+	name: "Mai_Sakurajima",
+	layer: ["rockLayer"],
+	tier: 4,
+	type: "gacha"
+})
+new Fumo({
+	name: "Saya",
+	layer: ["checkmarkLayer"],
+	tier: 6,
+	type: "gacha"
+})
+new Fumo({
+	name: "Kukuru_Yato",
+	layer: ["chessLayer"],
+	tier: 2,
+	type: "gacha"
+})
+new Fumo({
+	name: "Yuki_Minakami",
+	layer: ["rockLayer"],
+	tier: 5,
+	type: "gacha"
+})
+new Fumo({
+	name: "Sora_Kasugano",
+	layer: ["cloudLayer", "cloudLayer2"],
+	tier: 3,
+	type: "gacha"
 })
