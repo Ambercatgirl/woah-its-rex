@@ -79,6 +79,7 @@ class Fumo {
 		rarity = baseRarity ** (1+((this.tier-1)*tierExponent))
 		rarity = 1/rarity
 		rarity *= getFishingPower()
+		rarity *= baitBoost(this)
 		return rarity
 	}
 	getVariant(){
@@ -91,6 +92,7 @@ class Fumo {
 		amountToGive = Math.random() < ff%1 ? Math.ceil(ff) : Math.floor(ff) 
 		playerFumo[fumoStats.owned] += amountToGive
 		playerFumo[fumoStats.found] += 1
+		if(playerFumo[fumoStats.found] === 1 && player.activeBait === "unfound") createGenerationProbabilities()
 		playerFumo[fumoStats.xp] += 10*variant
 		//level formula, that is 5000*(3^level*1.05) (subject to be changed)
 		if(playerFumo[fumoStats.level]<10 && playerFumo[fumoStats.xp] > 5000 * (3 ** (playerFumo[fumoStats.level]*1.05))){

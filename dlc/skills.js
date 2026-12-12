@@ -611,9 +611,7 @@ new Skill({
 	name: "???",
 	description: "lets you mine 🐱, your reward, hyper, first anniversary cake, sakura, evil flag, water buffalo, cateye, and singularity egg if you have one of them (other than 🐱 and your reward) in the flute layer",
 	maxLevel: 1,
-	cost: {
-		//lots of fumos
-	},
+	cost: Object.fromEntries(fumos.all.map(fumo => [fumo.name, 100])),
 	position: [12, -12],
 	parents: [],
 })

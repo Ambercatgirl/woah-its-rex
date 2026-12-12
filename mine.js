@@ -204,6 +204,7 @@ const generateBlock = function(location, wbm) {
 	if (fumos.nameList.has(blockToGive)){
 		let variant = fumos.byName[blockToGive].getVariant()
 		mine[location["Y"]][location["X"]] = {ore: blockToGive, variant: variant, type: "fumo"};
+		useBait(fumos.byName[blockToGive])
 		//autocollect goes here
 		return
 	}

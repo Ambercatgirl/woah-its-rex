@@ -260,6 +260,8 @@ class playerTemplate {
 		this.skills = playerSkillObj
         this.activePath = [0,0,0]
         this.bait = Object.fromEntries(baitTypes.map(bait => [bait, 0]))
+        this.activeBait = ""
+        this.darkPatternsFoundDay = ""
     }
 }
 let player = new playerTemplate();
@@ -871,6 +873,8 @@ function loadNewData(data) {
         //player.jim = {...player.jim, ...data.jim??{}}
         player.fumos = {...player.fumos, ...data.fumos??{}}
         player.bait = {...player.bait, ...data.bait??{}}
+        player.activeBait = data.activeBait ?? ""
+        player.darkPatternsFoundDay = data.darkPatternsFoundDay ?? ""
         player.skills = data.skills ? Object.assign(player.skills, data.skills) : player.skills
         player.upgrades2 = data.upgrades2 ? Object.assign(player.upgrades2, data.upgrades2) : player.upgrades2
         player.activePath = data.activePath ? Object.assign(player.activePath, data.activePath) : player.activePath

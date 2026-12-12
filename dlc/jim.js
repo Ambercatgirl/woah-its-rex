@@ -1,17 +1,41 @@
 const baitRarities = {
-	common: {chance: 0.55, color: "#FFFFFF", baits: ["black_brown_hair", "blonde_hair", "blue_purple_magenta_hair"]},
-	uncommon: {chance: 0.25, color: "#21FF2A", baits: ["pink_hair", "red_orange_hair", "white_silver_hair"]},
-	rare: {chance: 0.12, color: "#459BFF", baits: ["green_hair", "hat"]},
-	epic: {chance: 0.05, color: "#A335EE", baits: ["rei_knows"]},
-	legendary: {chance: 0.025, color: "#FFA216", baits: ["male"]},
-	mythic: {chance: 0.005, color: "#FF55FF", baits: ["unfound"]},
+	common: {chance: 0.55, boost: 1.5, color: "#FFFFFF", baits: ["black_brown_hair", "blonde_hair", "blue_purple_magenta_hair"]},
+	uncommon: {chance: 0.25, boost: 2, color: "#21FF2A", baits: ["pink_hair", "red_orange_hair", "white_silver_hair"]},
+	rare: {chance: 0.12, boost: 3, color: "#459BFF", baits: ["green_hair", "hat"]},
+	epic: {chance: 0.05, boost: 5, color: "#A335EE", baits: ["rei_knows"]},
+	legendary: {chance: 0.025, boost: 7, color: "#FFA216", baits: ["male"]},
+	mythic: {chance: 0.005, boost: 10, color: "#FF55FF", baits: ["unfound"]},
 }
 const baitTypes = Object.values(baitRarities).flatMap(rarity => rarity.baits)
 function rollBait(){
 	if(Math.random() >= 1 / (100000 - 10000 * player.skills[12])) return
 	let roll = Math.random()
 	const rarity = Object.values(baitRarities).find(rarity => (roll -= rarity.chance) < 0) ?? baitRarities.mythic
-	player.bait[rarity.baits[Math.floor(Math.random() * rarity.baits.length)]]++
+	let amount = Math.random() < 0.1 * player.skills[10] ? 2 : 1
+	const today = new Date().toDateString()
+	if(player.skills[14] >= 2 && player.darkPatternsFoundDay !== today){
+		amount *= 100
+		player.darkPatternsFoundDay = today
+	}
+	const bait = rarity.baits[Math.floor(Math.random() * rarity.baits.length)]
+	player.bait[bait] += amount
+	if(bait === player.activeBait) createGenerationProbabilities()
+}
+function baitBoost(fumo){
+	const bait = player.activeBait
+	if(!bait || !player.bait[bait]) return 1
+	const targeted = bait === "unfound" ? player.fumos[fumo.name][fumoStats.found] === 0 : fumo.tags.includes(bait)
+	if(!targeted) return 0
+	return Object.values(baitRarities).find(rarity => rarity.baits.includes(bait)).boost
+}
+function useBait(fumo){
+	if(baitBoost(fumo) <= 1) return
+	let keepChance = 0.05 * player.skills[7]
+	keepChance *= 1.05 ** player.skills[8]
+	keepChance **= 1 / 1.01 ** player.skills[9]
+	if(Math.random() < keepChance) return
+	player.bait[player.activeBait]--
+	if(player.bait[player.activeBait] === 0) createGenerationProbabilities()
 }
 
 let jim = {
@@ -221,6 +245,12 @@ function shopSwitchTab(button, tab){
 	for(const bait of baitTypes){
 		const card = get("shop-card-copy").cloneNode(true)
 		card.removeAttribute("id")
+		card.classList.toggle("active-bait", player.activeBait === bait)
+		card.onclick = () => {
+			player.activeBait = player.activeBait === bait ? "" : bait
+			createGenerationProbabilities()
+			shopSwitchTab(button, tab)
+		}
 		card.style.borderColor = Object.values(baitRarities).find(rarity => rarity.baits.includes(bait)).color
 		card.innerHTML = `<img src="media/fumo_fishing/bait/${bait}_bait.webp"><div>${bait.replace(/_/g, " ")}: ${formatNumber(player.bait[bait])}</div>`
 		container.append(card)
