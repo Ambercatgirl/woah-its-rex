@@ -2608,7 +2608,7 @@ function ct(john=false) {
                 recipeLayers.commons ??= {ore: ore, highestProcs : 0, amt:0}
                 currentOreLayer = "commons";
             } else {
-                currentOreLayer = Object.keys(layerDictionary).find((e)=> e!=="johnMetaLayer" && layerDictionary[e].layer.includes('✅'))
+                currentOreLayer = Object.keys(layerDictionary).find((e)=> e!=="johnMetaLayer" && layerDictionary[e].layer.includes(ore))
                 recipeLayers[currentOreLayer] ??= {ore: ore, highestProcs : 0, amt:0}
 
                 if (currentOreLayer === undefined) {

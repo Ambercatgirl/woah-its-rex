@@ -19,8 +19,8 @@ function insertFumosIntoLayers() {
 				}
 			}
 		}
-		updateAllLayers();
 	}
+	updateAllLayers();
 }
 
 function getFishingPower(recalculate=false){ //fumo luck

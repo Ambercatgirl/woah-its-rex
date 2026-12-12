@@ -238,9 +238,12 @@ class Skill {
 			player.fumos[fumo][fumoStats.owned] -= this.cost[fumo]
 		}
 		player.skills[this.id]++
-		this.update()
-		for(const skill of skillList) skill.lock()
+		for(const skill of skillList) skill.update()
 		updateSkillTreeLines()
+		getFishingPower(true)
+		getFishingFortune(true)
+		decideOnWhatJimShouldLookLike()
+		updateAllLayers()
 	}
 	lock() {
 		const locked = this.parents.some(([id, level]) => player.skills[id] < level)
