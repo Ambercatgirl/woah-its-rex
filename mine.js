@@ -54,7 +54,8 @@ function mineBlock(x, y, cause) {
 		fumos.byName[mineBlockOre].addFumo(mineBlockVariant)
         mine[y][x] = "⚪";
         player.stats.blocksMined++;
-		checkAllAround(x, y);
+		if (cause !== "infinity") checkAllAround(x, y);
+		else placeLayerAround(x, y);
 		return
 	}
 
@@ -205,7 +206,8 @@ const generateBlock = function(location, wbm) {
 		let variant = fumos.byName[blockToGive].getVariant()
 		mine[location["Y"]][location["X"]] = {ore: blockToGive, variant: variant, type: "fumo"};
 		useBait(fumos.byName[blockToGive])
-		//autocollect goes here
+		if (player.skills[6]) player.oreTracker.existingOres.push({block: blockToGive, posX: location["X"], posY: location["Y"]})
+		if (player.skills[21] && canInfinityCollect()) mineBlock(location["X"], location["Y"], "infinity")
 		return
 	}
     let oreRarity = oreList[blockToGive]["numRarity"];
@@ -232,8 +234,7 @@ const generateBlock = function(location, wbm) {
         }
         playSound(oreList[blockToGive]["oreTier"], blockToGive);
         if (messageIncluded(oreList[blockToGive]["oreTier"])) spawnMessage({block: blockToGive, location: location, caveInfo: undefined, variant: variant,});
-        let canCollect = (currentWorld < 2 && (player.gears["gear3"] || player.gears["gear17"]));
-        if (!canCollect) (canCollect = currentWorld === 2 && player.gears["gear17"]);
+        let canCollect = canInfinityCollect();
         if (tier === "Celestial" && !player.gears["gear28"]) canCollect = false;
         if (canCollect) mineBlock(location["X"], location["Y"], "infinity");
         if (blocksRevealedThisReset / mineCapacity >= 0.9) mineBlock(location["X"], location["Y"], "reset");
@@ -243,6 +244,9 @@ const generateBlock = function(location, wbm) {
         } 
     } else 
     mine[location["Y"]][location["X"]] = blockToGive;
+}
+function canInfinityCollect() {
+    return (currentWorld < 2 && (player.gears["gear3"] || player.gears["gear17"])) || (currentWorld === 2 && player.gears["gear17"]);
 }
 const bulkGenerate = function(y, amt, caveInfo, fromOffline) {
     if(cheating){amt*=devspeed}

@@ -47,7 +47,7 @@ function powerup1(x, y) {//terrestrial terror
         let multiplier = Math.floor(Math.log10((player.stats.blocksMined+1)/500000)) + 1;
         const amt = (100*multiplier)*(100*multiplier);
 		if(player.stats.currentPickaxe === "fishing_pole") {
-			multiplier = 0.01 //will be upgraded in the skill tree !?
+			multiplier = player.skills[20] ? Math.floor(Math.log10((player.stats.blocksMined+1)/(500000 / 10 ** player.skills[20]))) + 1 : 0.01
 		}
         if ((amt > 1000000 || player.settings.simulatedRng) && player.stats.currentPickaxe !== "fishing_pole") bulkGenerate(curY, amt, undefined, false);
         else {

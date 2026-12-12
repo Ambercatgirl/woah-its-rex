@@ -3484,13 +3484,17 @@ img.roundcat {
   width: 1vw;
   height: 1vw;
 }
-#phoneButton {
+#phoneButtons {
   position: absolute;
-  display: flex;
-  flex-direction:column-reverse;
   bottom: 100%;
   right: 0;
   width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+#phoneButton, #jimPhoneButton {
+  display: flex;
+  flex-direction:column-reverse;
   padding: 0.5em 0;
   background-color: inherit;
   border: 0.2vw solid var(--main-border-color);
@@ -3508,7 +3512,7 @@ img.roundcat {
   text-align: center;
   font-weight: bold;
 }
-#oreTrackerButton:hover, #phoneButton:hover {
+#oreTrackerButton:hover, #phoneButton:hover, #jimPhoneButton:hover {
   background-color: var(--main-shadow-color);
 }
 #oreTrackerHolder {

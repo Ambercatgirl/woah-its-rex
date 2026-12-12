@@ -244,6 +244,7 @@ class Skill {
 		getFishingFortune(true)
 		decideOnWhatJimShouldLookLike()
 		updateAllLayers()
+		get("jimPhoneButton").style.display = player.skills[21] ? "flex" : "none"
 	}
 	lock() {
 		const locked = this.parents.some(([id, level]) => player.skills[id] < level)

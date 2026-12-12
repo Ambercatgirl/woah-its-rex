@@ -628,6 +628,7 @@ const calcSpeed = function() {
         extraSpeed*=2
         reps*=2
     }
+    if (player.stats.currentPickaxe === "fishing_pole") reps = Math.round(reps * 1.5 ** player.skills[1])
     return {speed: miningSpeed, reps: reps, extra: extraSpeed}
 }
 function updateSpeed() {
@@ -1405,8 +1406,9 @@ function checkExistingOres() {
             player.oreTracker.locationY = player.oreTracker.existingOres[closestIndex].posY;
             let blockOutput;
             const ore = cg ? "nebula" : player.oreTracker.existingOres[closestIndex].block;
-            if (oreList[ore]["hasImage"]) {
-                blockOutput = `<span class="trackerImage"><img src="${oreList[ore]["src"]}"></img></span>`
+            const oreEntry = oreList[ore] ?? fumos.byName[ore].generateListEntry();
+            if (oreEntry["hasImage"]) {
+                blockOutput = `<span class="trackerImage"><img src="${oreEntry["src"]}"></img></span>`
             } else {
                 blockOutput = ore;
             }

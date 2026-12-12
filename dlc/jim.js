@@ -52,6 +52,7 @@ function setupJim(){
     getFishingPower(true)
     getFishingFortune(true)
     decideOnWhatJimShouldLookLike()
+	get("jimPhoneButton").style.display = player.skills[21] ? "flex" : "none"
 }
 
 function spawnJim(){
