@@ -155,6 +155,7 @@ function mineCaveBlock(c, r, type, cause, luck) {
     let block = mine[r][c];
     if (block !== undefined) {
         if (block.isPlaced) {mine[r][c] = "⚪"; checkAllAround(c, r); return;}
+        if (block.type === "fumo") {fumos.byName[block.ore].addFumo(block.variant); mine[r][c] = "⚪"; checkAllAround(c, r); return;}
         let variant = block.variant;
         block = block.ore === undefined ? block : block.ore;
         if (currentWorld === 2 && block === "✖️") {

@@ -5319,6 +5319,17 @@ background-size: 100%;
   border: 3px solid #24769c;
   border-radius: 3px;
 }
+#john-lore-options {
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+}
+#john-lore-options button {
+  background-color: #3a5397;
+  border: 3px solid #24769c;
+  border-radius: 3px;
+  text-align: left;
+}
 #bubble-container {
   height: 100%;
   position: absolute;

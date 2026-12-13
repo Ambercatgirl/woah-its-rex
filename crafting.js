@@ -609,7 +609,7 @@ function displayRecipe(recipe) {
     } else {
         if (!pinInformation.locked) removeRecipeElements();
         if (currentRecipeId !== undefined ) {
-            if(!Object.keys(johnRewards).includes(currentRecipeId)) buttonGradients[`${currentRecipeId}Craft`]["applied"] = false;
+            if (buttonGradients[`${currentRecipeId}Craft`]) buttonGradients[`${currentRecipeId}Craft`]["applied"] = false;
             getButtonByName(currentRecipeId).classList.remove("selectedOutline");
         }
         else get("scrollableCraft").style.display = "inline-flex";
@@ -1135,7 +1135,7 @@ const buttonGradients = {
     "pickaxe35Craft" : {"gradient" : "linear-gradient(to right, #000d6f, #8cd4ff, #0092ff, #7200ea, #0b517c, #7200ea, #0092ff, #8cd4ff, #000d6f)","applied" : false},
     "pickaxe36Craft" : {"gradient" : "linear-gradient(to right, #403330 5%, #C6D224, #403330 95%)","applied" : false},
     "hypermark_checkminatorCraft" : {"gradient" : "linear-gradient(to right, #7fb447, #ffffff, #7fb447)", "applied": false},
-    "fishing_poleCraft" : {"gradient" : "linear-gradient(to right, #7fb447, #ffffff, #7fb447)", "applied": false}, //lowk why does every name here needs Craft
+    "fishing_poleCraft" : {"gradient" : "linear-gradient(to right, #5c3a1e, #c08a4f, #5c3a1e)", "applied": false}, //lowk why does every name here needs Craft
 
     "gear0Craft" : {"gradient" : "linear-gradient(to right, #005820, #00FF23","applied" : false},
     "gear1Craft" : {"gradient" : "linear-gradient(to right, #FFF1C0, #FF9E40","applied" : false},
@@ -1188,6 +1188,9 @@ const buttonGradients = {
     "green_chemicalsCraft" : {"gradient" : "linear-gradient(to right, #6dcff6, #ffc0cb, #ffffff, #ffc0cb, #6dcff6)","applied" : false}, 
     "checkmark_teleporterCraft" : {"gradient" : "linear-gradient(to right, #FFEFD8, #40D739, #56F97F, #40D739, #FFEFD8)","applied" : false},
 	"phoneCraft" : {"gradient" : "linear-gradient(to right, #f7c033, #509eb2, #eb5679)","applied" : false},
+	"heirloomCraft" : {"gradient" : "linear-gradient(to right, #8a5a2b, #ffd700, #8a5a2b)","applied" : false},
+	"water_polo_ballCraft" : {"gradient" : "linear-gradient(to right, #f7d51d, #1d5ef7, #f7d51d)","applied" : false},
+	"hatCraft" : {"gradient" : "linear-gradient(to right, #62006B, #9cc7ff, #62006B)","applied" : false},
 }
 function craftPickaxe(item) {
 	if(item === "fishing_pole"){

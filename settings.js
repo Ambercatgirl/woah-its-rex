@@ -309,7 +309,7 @@ function randomFunction(ore, cause, elem) {
 				if (["singularityEgg", 'evilFlag', 'heartAmalgamation', '🐃'].includes(ore)){
                     const crafts = {
                         'evilFlag':'evilFlagCraft',
-                        'heartAmalgamation':'heartAmalgamationCraft',
+                        'heartAmalgamation':'amalgamationCraft',
                         'singularityEgg':'wtfCraft',
                         '🐃':'waterbuffaloCraft'
                     }
@@ -1144,7 +1144,7 @@ const portalLocations = {
 		req: ()=>{return johnRewarded("house_keys")},
 		to: 3,
 		hue: "10deg",  //idk this is the portal's colour i THINK !?
-		url: "johnsHouseImage.png"//"johnsHouseImage.png.png"
+		url: "johnsHouseImage.webp"//"johnsHouseImage.png.png"
 	}
 }
 function displayWorldInformation(world) {

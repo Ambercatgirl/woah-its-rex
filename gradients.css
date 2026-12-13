@@ -634,6 +634,13 @@
     background-clip: text;
     -webkit-text-fill-color: transparent;
 }
+#fishing_pole span{
+    background: linear-gradient(to right, #5c3a1e, #c08a4f, #5c3a1e);
+    -webkit-background-clip: text;
+    color: transparent;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 #heirloom span{
     background: linear-gradient(to right,#0b2a3d 5%, #1e6fa3, #a7d8f0, #1e6fa3, #0b2a3d 95%);
     -webkit-background-clip: text;

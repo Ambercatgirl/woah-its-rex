@@ -258,7 +258,7 @@ const bulkGenerate = function(y, amt, caveInfo, fromOffline) {
     const layer = getLayer(y);
     let generationInfo = {layer: [...layer.layer], probabilities: [...layer.probabilities], layerMat: layer.layerMat};
     const thisTable = (caveInfo !== undefined && caveInfo.type !== "currentLayer") ? [...caveList[caveInfo.type]] : [...generationInfo.layer];
-    if (fromOffline) for (let i = thisTable.length - 1; i >= 0; i--) if (oreList[thisTable[i]]["oreTier"] === "Celestial") thisTable.splice(i, 1);
+    if (fromOffline) for (let i = thisTable.length - 1; i >= 0; i--) if (!oreList[thisTable[i]] || oreList[thisTable[i]]["oreTier"] === "Celestial") thisTable.splice(i, 1);
     const sm = (caveInfo !== undefined && caveInfo.type === "currentLayer");
     if (sm) caveInfo = undefined;
     const isCave = (!sm && caveInfo !== undefined);

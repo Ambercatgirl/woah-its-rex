@@ -228,6 +228,7 @@ const johnQuests = [
 ]
 
 function johnActivateQuest() {
+	if (player.john.questsCompleted.length >= johnQuests.length) return
 	if(player.john.spokeWith && player.john.currentQuest !== undefined){
 		const thisQuest = johnQuests[player.john.currentQuest]
 		if(thisQuest.cave){
@@ -276,6 +277,23 @@ function selectNextQuest(){
 	}
 }
 
+const johnHouseLine = "write john's sob story about how HES homeless and how hes going to janes house or something for the jane and jocelyn dlc"
+const johnLore = {
+	[johnRewards["naval events"]]: {text: "did you hear 👂👂👂👂 that, it looks like my past sins (war crimes) have come back to haunt me and all the naval events i have participated in have come back"},
+	2: {text: "thank you for helping me I would like to share with you more events from my past (93 more max naval events for every quest completed to be precise)"},
+	[johnRewards["heirloom"]]: {text: "this is my family's treasure that for thousands of years we passed from one generation to another. But I don't care you can have it. for every naval event you complete it will make it stronger, up to the max of around a lot of cave luck (the formula is 1.01 ^ (events completed) cave luck)"},
+	4: {topic: "evil john's microtransactions", text: '<img src="media/john/story1.png"> i remember when my evil doppleganger took over tsc, he wanted to add microtransactions, heres what it would\'ve looked like'},
+	6: {topic: "the casino days", text: '<img src="media/john/story2.png"> i used to be a gambling FIEND. me, evil john, and a mirror all hit up the casinos, i still have so many casino chips at my home i hope no one steals them!'},
+	7: {topic: "josh and quiz.qwq.re", text: '<img src="media/john/story3.png"> josh (my roomate) used to gatekeep the awesome site known as \'quiz.qwq.re\' from EVIL people (such as the :cat2: emoji)'},
+	8: {topic: "the water polo finals", text: '<img src="media/john/story4.png"> this was the finals of the water polo championchip of 2000, i remember when jim 8 was able to do a double dunk by jumping on jim 4\'s head'},
+	9: {topic: "that one picture", text: '<img src="media/john/story5.png"> we dont talk about what happened in this image !'},
+	11: {topic: "the water buffalo", text: '<img src="media/john/story0.png"> back in the day, even before i played water polo i had a water buffalo, sadly i lost him to a bullet train accident, i still miss him'},
+	[johnRewards["water_polo_ball"]]: {text: "jim when we were playing water polo yesterday accidentally threw his water polo ball into the mariana trench, but thankfully i was able to get it, but i dont want to return it to him so you can keep it"},
+	[johnRewards["hypermark_checkminator"]]: {text: "my buddy, feller, I put a special something deep down in world 2. But you can't mine it. my pet water buffalo 🐃 will be mildly upset if you use offline time to ignore unbreakability of that layer (1m blocks or lower)"},
+	[johnRewards["hat"]]: {text: "my current hat is getting pretty worn out from all this swimming, here. take it ! (i stole it off of jim hopefully he does not notice!)"},
+	[johnRewards["house_keys"]]: {text: "thank you thank you thank you so so so much, i dont have anything else to give to you though other than my house.... eh whatever its fine i trust you enough just dont steal anything thanks"},
+	[johnRewards["fishing_pole"]]: {text: "yay!! yippie!! 🥳🥳🥳🎉🎉🎉🎈🎈🎈 all of my friends and family (and water buffalo) are back together again!! here, take this awesome tool that'll let you fish up fumos! you should HIGhkey 👆🔑 steal to the left ⏮ in my home 🏠 to see what happens (🤽🤽🤽🤽) maybe I should be saying that in milestones instead"},
+}
 function completeQuest(){
 	const thisQuest = johnQuests[player.john.currentQuest]//johnQuests.filter((e)=> e.order === player.john.currentQuest)
 	if(player.john.questsCompleted.includes(thisQuest.order)) return
@@ -289,50 +307,9 @@ function completeQuest(){
 		player.john.questsCompleted.push(thisQuest.order)
 		johnStopQuest()
 		fillCurrentEventInfo()
-		if(player.john.questsCompleted.length === johnRewards["naval events"]){
-			johnSay("did you hear 👂👂👂👂 that, it looks like my past sins (war crimes) have come back to haunt me and all the naval events i have participated in have come back")
-			setupNavalEvents()
-		}
-		else if(player.john.questsCompleted.length === 2){
-			johnSay("thank you for helping me I would like to share with you more events from my past (93 more max naval events for every quest completed to be precise)")
-		}
-		else if(player.john.questsCompleted.length === johnRewards["heirloom"]){
-			johnSay("this is my family's treasure that for thousands of years we passed from one generation to another. But I don't care you can have it. for every naval event you complete it will make it stronger, up to the max of around a lot of cave luck (the formula is 1.01 ^ (events completed) cave luck)")
-		}
-		else if(player.john.questsCompleted.length === 4){
-			johnSay('<img src="media/john/story1.png"> i remember when my evil doppleganger took over tsc, he wanted to add microtransactions, heres what it would\'ve looked like')
-		}
-		else if(player.john.questsCompleted.length === 6){
-			johnSay('<img src="media/john/story2.png"> i used to be a gambling FIEND. me, evil john, and a mirror all hit up the casinos, i still have so many casino chips at my home i hope no one steals them!')
-		}
-		else if(player.john.questsCompleted.length === 7){
-			johnSay('<img src="media/john/story3.png"> josh (my roomate) used to gatekeep the awesome site known as \'quiz.qwq.re\' from EVIL people (such as the :cat2: emoji)')
-		}
-		else if(player.john.questsCompleted.length === 8){
-			johnSay('<img src="media/john/story4.png"> this was the finals of the water polo championchip of 2000, i remember when jim 8 was able to do a double dunk by jumping on jim 4\'s head')
-		}
-		else if(player.john.questsCompleted.length === 9){
-			johnSay('<img src="media/john/story5.png"> we dont talk about what happened in this image !')
-		}
-		else if(player.john.questsCompleted.length === 11){
-			johnSay('<img src="media/john/story0.png"> back in the day, even before i played water polo i had a water buffalo, sadly i lost him to a bullet train accident, i still miss him')
-		}
-		else if(player.john.questsCompleted.length === johnRewards["water_polo_ball"]){
-			johnSay("jim when we were playing water polo yesterday accidentally threw his water polo ball into the mariana trench, but thankfully i was able to get it, but i dont want to return it to him so you can keep it")
-		}
-		else if(player.john.questsCompleted.length === johnRewards["hypermark_checkminator"]){
-			johnSay("my buddy, feller, I put a special something deep down in world 2. But you can't mine it. my pet water buffalo 🐃 will be mildly upset if you use offline time to ignore unbreakability of that layer (1m blocks or lower)")
-		}
-		else if(player.john.questsCompleted.length === johnRewards["hat"]){
-			johnSay("my current hat is getting pretty worn out from all this swimming, here. take it ! (i stole it off of jim hopefully he does not notice!)")
-		}
-		else if(player.john.questsCompleted.length === johnRewards["house_keys"]){
-			johnSay("thank you thank you thank you so so so much, i dont have anything else to give to you though other than my house.... eh whatever its fine i trust you enough just dont steal anything thanks")
-		}
-		else if(player.john.questsCompleted.length === johnRewards["fishing_pole"]){
-			johnSay("yay!! yippie!! 🥳🥳🥳🎉🎉🎉🎈🎈🎈 all of my friends and family (and water buffalo) are back together again!! here, take this awesome tool that'll let you fish up fumos! you should HIGhkey 👆🔑 steal to the left ⏮ in my home 🏠 to see what happens (🤽🤽🤽🤽) maybe I should be saying that in milestones instead")
-		}
-
+		const done = player.john.questsCompleted.length
+		if (johnLore[done]) johnSay(johnLore[done].text)
+		if (done === johnRewards["naval events"]) setupNavalEvents()
 		selectNextQuest()
 		playSound("Johnical")
 	}
@@ -389,6 +366,28 @@ function johnClose(){
 }
 
 function johnRefresh() { //updates values in john window
+	const allDone = player.john.questsCompleted.length >= johnQuests.length
+	for (const id of ["john-ore-story", "john-quest-progress", "john-quest-tier", "john-quest-eta", "john-quest-controls"]) get(id).style.display = allDone ? "none" : ""
+	get("john-lore-options").style.display = allDone ? "flex" : "none"
+	if (allDone) {
+		get("top-john-speech-bubble").textContent = "thanks to you i have reuinited everyone !!, do you want to hear about my old stories again?"
+		const options = get("john-lore-options")
+		options.textContent = ""
+		for (const lore of Object.values(johnLore)) {
+			if (!lore.topic) continue
+			const button = document.createElement("button")
+			button.textContent = `ask about ${lore.topic}`
+			button.onclick = () => johnSay(lore.text)
+			options.append(button)
+		}
+		if (player.skills[28]) {
+			const button = document.createElement("button")
+			button.textContent = "ask about the house"
+			button.onclick = () => johnSay(johnHouseLine)
+			options.append(button)
+		}
+		return
+	}
 	let quest = johnQuests[player.john.currentQuest]
 	get("top-john-speech-bubble").textContent=`${quest.story}`
 	get("john-ore-story").textContent=`${quest.ore_stry}`
