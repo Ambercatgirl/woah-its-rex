@@ -166,7 +166,7 @@ let cat = 1;
 let mainProbabilityTable;
 let mainGenerationTable;
 let lunaY = 1;
-const specialCases = "💙🌻🔋⌛🦾👀🌈🍃⛔🎉🔒📽️🧂🏯🖊️🏔️💔🩸💎🔮💠godOfTheMine♾️👁️";
+const specialCases = "💙🌻🔋⌛🦾👀🌈🍃⛔🎉🔒📽️🧂🏯🖊️🏔️💔🩸💎🔮💠godOfTheMine♾️👁️🤣";
 function aleaRandom() {
     if (gameInfo.count === gameInfo.loopLength) {
         gameInfo.count = 0
@@ -363,7 +363,6 @@ const bulkGenerate = function(y, amt, caveInfo, fromOffline) {
                         else if (Math.random() < 1/10) {estVariantAmt++; wasDuped = true;}
                         estVariantAmt = Math.floor(estVariantAmt);
                     }
-					if(playerInventory[blockToGive][variantInvNames[i]] === 0)verifiedOres.newOreForCompletion()
                     playerInventory[blockToGive][variantInvNames[i]] += estVariantAmt;
                     if (playerInventory[blockToGive][variantInvNames[i]] > 1e308) playerInventory[blockToGive][variantInvNames[i]] = 1e308;
                     if (messageIncluded(oreList[blockToGive]["oreTier"])) {
@@ -459,7 +458,7 @@ function addLuna(layer, probs) {
             fromHere = i + 1;
             break;
         }
-        summedProb += oreList[layer[i]]["decimalRarity"];
+        summedProb += oreList[layer[i]]?.decimalRarity ?? fumos.byName[layer[i]].getRarity();
     }
     const add = oreList["luna"]["decimalRarity"];
     for (let i = fromHere; i < probs.length; i++) probs[i] += add;
@@ -713,7 +712,7 @@ function getParams(distanceX, distanceY, x, y) {
         displayLeft = distanceX;
     else
         displayLeft = x;
-    if (currentWorld < 2) { 
+    if (currentWorld !== 2) { 
     if (y > distanceY)
         displayUp = distanceY;
     else

@@ -278,6 +278,7 @@ function selectNextQuest(){
 
 function completeQuest(){
 	const thisQuest = johnQuests[player.john.currentQuest]//johnQuests.filter((e)=> e.order === player.john.currentQuest)
+	if(player.john.questsCompleted.includes(thisQuest.order)) return
 	const thisOre = playerInventory[thisQuest.ore]
 	
 	if(thisOre.normalAmt >= thisQuest.amount){
@@ -313,7 +314,7 @@ function completeQuest(){
 		else if(player.john.questsCompleted.length === 9){
 			johnSay('<img src="media/john/story5.png"> we dont talk about what happened in this image !')
 		}
-		else if(player.john.questsCompleted.length === 10){
+		else if(player.john.questsCompleted.length === 11){
 			johnSay('<img src="media/john/story0.png"> back in the day, even before i played water polo i had a water buffalo, sadly i lost him to a bullet train accident, i still miss him')
 		}
 		else if(player.john.questsCompleted.length === johnRewards["water_polo_ball"]){
@@ -405,7 +406,7 @@ function johnSay(johnsWisdom){
 
 function estimateJohnQuestTime(){
 	let thisQuest = johnQuests[player.john.currentQuest]
-	if (thisQuest.ore === "🐃") time = 0
+	if (thisQuest.ore === "🐃") get("john-quest-eta").textContent = "Estimated time: craft it in the forge!"
 	else if(thisQuest.cave){
 		let time = caveOreEstimatedTime(thisQuest.ore)*thisQuest.amount
 		get("john-quest-eta").textContent=`Estimated time: ${longTime(time)}`

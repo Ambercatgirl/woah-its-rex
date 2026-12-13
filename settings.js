@@ -1019,7 +1019,7 @@ function togglePlacement() {
 }
 function goToConvert(ore, variant) {
     toggleLounge();
-    if (showLoungeScreen.current !== "loungeForgeAndVariants") showLoungeScreen("loungeForgeAndVariants", document.querySelectorAll(".loungeMenuLocationButton")[9]);
+    if (showLoungeScreen.current !== "loungeForgeAndVariants") showLoungeScreen("loungeForgeAndVariants", get("forge"));
     document.getElementById("variantInputName").value = ore;
     document.getElementById("variantInputAmt").value = playerInventory[ore][variantInvNames[variant]];
 }

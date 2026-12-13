@@ -948,7 +948,7 @@ toggleCraftingWorld.visible = false;
 function showSelectedWorld() {
     const elems = document.getElementsByClassName("worldCraftSelector");
     for (let i = 0; i < elems.length; i++) {
-        const world = elems[i].textContent;
+        const world = elems[i].innerHTML;
         if (worldFromName(world) === String(toggleCraftingWorld.world)) elems[i].classList.add("currentCraftingWorld");
         else elems[i].classList.remove("currentCraftingWorld");
     }
@@ -1037,7 +1037,7 @@ function updateActiveRecipe() {
             }
         let button = get("newCraftItem");
         const type = (thisId.indexOf('pickaxe') > -1 || recipes[thisId].pickaxe) ? "pickaxe" : "gear";
-        if (player.pickaxes[thisId] || player.gears[thisId] || (thisId === "pickaxe27" && player.upgrades["pickaxe27"].level > 5)) {
+        if (player.pickaxes[thisId] || player.gears[thisId] || (thisId === "pickaxe27" && player.upgrades["pickaxe27"].level > 5) || (thisId === "fishing_pole" && johnRewarded("fishing_pole"))) {
             if (!(buttonGradients[`${thisId}Craft`]["applied"])) {
                 button.style.backgroundImage = buttonGradients[`${thisId}Craft`]["gradient"];
                 buttonGradients[`${thisId}Craft`]["applied"] = true;
@@ -1050,7 +1050,7 @@ function updateActiveRecipe() {
                 else button.innerText = "Equip!";
             } else {
                 if (thisId === "gear9") button.innerText = "SILLIFY!";
-                if (thisId === "checkmark_teleporter") button.innerText = "CHECKMARKIFY!";
+                else if (thisId === "checkmark_teleporter") button.innerText = "CHECKMARKIFY!";
                 else button.innerText = "Owned!";
             }
         } else {
@@ -1191,6 +1191,7 @@ const buttonGradients = {
 }
 function craftPickaxe(item) {
 	if(item === "fishing_pole"){
+		if(!johnRewarded("fishing_pole")) return
 		player.stats.currentPickaxe = "fishing_pole"
 		insertFumosIntoLayers()
 		updateActiveRecipe();
@@ -1307,8 +1308,6 @@ function showPickaxes() {
     for (let i = 0; i < list.length; i++) {
         showItem(list[i]);
     }
-	if (johnRewarded("fishing_pole") && toggleCraftingWorld.world === 3) document.getElementById("fishing_pole").style.display = "flex";
-    else document.getElementById("fishing_pole").style.display = "none";
 }
 function showGears() {
     disappear(document.getElementById("pickaxeCrafts"));
@@ -1327,7 +1326,7 @@ function showGears() {
 }
 function showItem(id) {
     if(Object.keys(johnRewards).includes(id)){
-        getButtonByName(id).style.display = "flex";
+        getButtonByName(id).style.display = johnRewarded(id) ? "flex" : "none";
         return
     }
     let canCont = true;

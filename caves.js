@@ -27,7 +27,7 @@ function generateCave(x, y, type) {
                 caveList[type] = createGsCave();
         }
     }
-    if (player.settings.simulatedRng && !ca) {
+    if (player.settings.simulatedRng && !ca && player.stats.currentPickaxe !== "fishing_pole") {
         bulkGenerate(curY, (400*(caveRateModifier/150)), {type: type, multi: getCaveMulti(type)}, false);
         return;
     }
@@ -340,6 +340,7 @@ function generateCaveBlock(y, x, type, luck) {
             }
         }
         blockToGive = arr[low];
+        if (fumos.nameList.has(blockToGive)) blockToGive = getLayer(y).layerMat;
     } else {
         while (low < high) {
             const mid = (low + high) >> 1; // Use bitwise shift for integer division

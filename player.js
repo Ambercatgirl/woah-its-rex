@@ -875,6 +875,11 @@ function loadNewData(data) {
         player.bait = {...player.bait, ...data.bait??{}}
         player.activeBait = data.activeBait ?? ""
         player.darkPatternsFoundDay = data.darkPatternsFoundDay ?? ""
+        if (data.skills === undefined) {
+            player.pickaxes["pickaxe36"] = false;
+            if (player.stats.currentPickaxe === "pickaxe36") player.stats.currentPickaxe = player.pickaxes["pickaxe35"] ? "pickaxe35" : "pickaxe0";
+            for (const orb in player.p) player.p[orb] = false;
+        }
         player.skills = data.skills ? Object.assign(player.skills, data.skills) : player.skills
         player.upgrades2 = data.upgrades2 ? Object.assign(player.upgrades2, data.upgrades2) : player.upgrades2
         player.activePath = data.activePath ? Object.assign(player.activePath, data.activePath) : player.activePath

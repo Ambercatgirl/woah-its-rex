@@ -905,7 +905,7 @@ function setLayer(y) {
             currentLayer = "deepWaterLayer";
             if(y >= 1e6){
                 let layerNum = Math.floor((y-1e6)/100e3)
-                if(waterRepeatingLayers[layerNum] !== undefined) return
+                if(waterRepeatingLayers[layerNum] !== undefined) {currentLayer = waterRepeatingLayers[layerNum]; return}
                 if(player.john.spokeWith){ // post-john meetup layers
                     let layerRng = Math.random()
                     if(layerRng < 1/10) { //john
@@ -1060,7 +1060,7 @@ function a87(num, force, g) {
         case 3:
             if (Math.random() < 1/40 || force) {
                 if (g) return "waterLayer";
-                insertIntoLayers({"ore":"🪸", "layers":["waterLayer", "waterLayer2"], "useLuck":true});
+                insertIntoLayers({"ore":"🪸", "layers":["waterLayer"], "useLuck":true});
                 added = true;
             }
             break;

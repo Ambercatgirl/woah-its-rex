@@ -140,10 +140,10 @@ function init() {
 	if(player.gears["phone"]){
 		get("phoneButton").style.display = "flex"
 	}
+    setupJim()
 	if(player.stats.currentPickaxe === "fishing_pole"){
 		insertFumosIntoLayers()
 	}
-    setupJim()
 }
 function finishInit() {
     rand = new Math.seedrandom(gameInfo.seed + String(gameInfo.loops));
@@ -159,8 +159,8 @@ function finishInit() {
     utilitySwitchActions();
     if (player.settings.lastWorld !== 1) switchWorld(player.settings.lastWorld, true);
     else createMine();
-    addIndexLayers.current = String(currentWorld);
-    addIndexLayers(String(currentWorld))
+    addIndexLayers.current = indexOrder[currentWorld] ? String(currentWorld) : "1";
+    addIndexLayers(addIndexLayers.current)
     createMilestones();
     inventoryTimer = setInterval(updateInventory, 500);
     canMine = true;
@@ -517,7 +517,7 @@ function goDirection(direction) {
         curDirection = "";
         updateDisplayTimer(false);
     } else {
-        const nums = calcSpeed();
+        const nums = calcSpeed(direction);
         let reps = nums.reps;
         let miningSpeed = nums.speed;
         stopMining();
@@ -591,14 +591,14 @@ function accurateMove(amt, dir) {
 }
 accurateMove.nc = Date.now();
 let devReps = 100;
-const calcSpeed = function() {
+const calcSpeed = function(direction = curDirection) {
     let miningSpeed = baseSpeed;
     let reps = 1;
-    if (recipes["gear31"].active.includes(currentWorld))
+    if (player.gears["gear31"] && recipes["gear31"].active.includes(currentWorld))
         miningSpeed = baseSpeed - 5;
-    if (recipes["gear2"].active.includes(currentWorld))
+    if (player.gears["gear2"] && recipes["gear2"].active.includes(currentWorld))
         miningSpeed = baseSpeed - 10;
-    if (recipes["gear6"].active.includes(currentWorld))
+    if (player.gears["gear6"] && recipes["gear6"].active.includes(currentWorld))
         miningSpeed = baseSpeed - 15;
     if (currentWorld === 2 || (player.gears["gear11"] && player.gears["gear16"] && player.gears["gear19"]))
         miningSpeed = baseSpeed - (player.gears["gear11"] ? 3 : 0) - (player.gears["gear16"] ? 5 : 0) - (player.gears["gear19"] ? 8 : 0);
@@ -613,7 +613,7 @@ const calcSpeed = function() {
         else {
 			reps = Math.round((-2 + sr1Level)*(player.gears["gear36"] ? 1.75 : 1))
             if (player.gears["green_chemicals"]) reps += 25
-            if (johnRewarded("hat") && curDirection!=="a") {
+            if (johnRewarded("hat") && direction!=="a") {
 				extraSpeed*=2
 				reps*=2
 			}			
@@ -624,7 +624,7 @@ const calcSpeed = function() {
     //if (player.gears["ring_of_creation"]) reps += 50;
     if (player.gears["gear36"]) reps = Math.round(reps*1.75)
     if (debug) return {speed: 5, reps: devReps, extra:0}
-    if (johnRewarded("hat") && curDirection!=="a") {
+    if (johnRewarded("hat") && direction!=="a") {
         extraSpeed*=2
         reps*=2
     }
@@ -936,6 +936,7 @@ const thisUniqueId = Math.floor(Math.random() * 100000000000) + Math.floor(Math.
 let idSet = false;
 function updateInventory(m = true) {
     player.lastOnline = Date.now();
+    verifiedOres.setupCompletionCounter();
 
 
     //Update Inventory Elements
@@ -1414,7 +1415,7 @@ function checkExistingOres() {
             }
             document.getElementById("trackerOre").innerHTML = `Ore: ${variantAtIndex}${cg ? "?????" : blockOutput}`
             document.getElementById("trackerX").innerText = `X: ${(player.oreTracker.locationX - 1000000).toLocaleString()}`
-            document.getElementById("trackerY").innerText = `Y: ${(-1 * (player.oreTracker.locationY - (currentWorld < 2 ? 0 : 2000))).toLocaleString()}`
+            document.getElementById("trackerY").innerText = `Y: ${(-1 * (player.oreTracker.locationY - (currentWorld !== 2 ? 0 : 2000))).toLocaleString()}`
             getAngleBetweenPoints({x:player.oreTracker.locationX, y:player.oreTracker.locationY});
         }
     }
@@ -2057,7 +2058,7 @@ function updateOfflineProgress() {
         let output = "";
         const layer = getLayer(curY).layer;
         let m = 1;
-        for (let i = layer.length-1; i >= 0; i--) if (oreList[layer[i]]["oreTier"] !== "Celestial") {
+        for (let i = layer.length-1; i >= 0; i--) if (oreList[layer[i]] && oreList[layer[i]]["oreTier"] !== "Celestial") {
             output += `${oreList[layer[i]]["hasImage"] ? (`<img class="offlineProgressImage" src="${oreList[layer[i]]["src"]}">`) : layer[i]}${(i<layer.length-1 && m%15 === 0) ? (m++, "<br>") : (m++," ")}`;
         }
         get("offlineLayer").innerHTML = output;

@@ -164,7 +164,6 @@ class Skill {
 		skillList[this.id] = this
 		this.open = this.open.bind(this)
 		this.buy = this.buy.bind(this)
-		this.deleteExtraTimeout = 0
 		this.targetElement = ""
 	}
 	drawConnectors() {
@@ -196,7 +195,7 @@ class Skill {
 	open() {
 		if (tempSkills.dragging === true || Date.now() - tempSkills.dragging < 50) return
 		//cancel clearing of this node
-		if (this.deleteExtraTimeout) clearTimeout(this.deleteExtraTimeout)
+		clearTimeout(this.targetElement.clearExpandedTimeout)
 		//fill extra info
 		let str = ""
 		let costArr = Object.keys(this.cost)
@@ -213,9 +212,8 @@ class Skill {
 			let todelete = tempSkills.openedNode
 			todelete.classList.remove("st-opened")
 			todelete.classList.add("st-closed")
-			this.deleteExtraTimeout = setTimeout(() => {
+			todelete.clearExpandedTimeout = setTimeout(() => {
 				todelete.getElementsByClassName("expanded")[0].textContent=""
-				this.deleteExtraTimeout = 0
 			}, 500);
 		}
 		tempSkills.openedNode = this.targetElement

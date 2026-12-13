@@ -24,11 +24,7 @@ function toSurface() {
     curDirection = "";
     mine[curY][curX] = "⚪";
     curX = 1000000;
-    if (currentWorld < 2) {
-        curY = 0;
-    } else {
-        curY = 2001;
-    }
+    curY = currentWorld === 2 ? 2001 : 0;
     setLayer(curY);
     mine[curY] ??= [];
     mine[curY][curX] = "⛏️";

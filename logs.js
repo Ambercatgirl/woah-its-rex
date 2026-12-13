@@ -364,15 +364,13 @@ class secureLogs {
 	
 	setupCompletionCounter(){
 		this.#totalAmtOfOres = Object.keys(oreList).length * 4
+		this.#completionCounter = 0
 		for (const ore of Object.keys(oreList)){
 			this.#completionCounter += playerInventory[ore].normalAmt ? 1 : 0
 			this.#completionCounter += playerInventory[ore].electrifiedAmt ? 1 : 0
 			this.#completionCounter += playerInventory[ore].radioactiveAmt ? 1 : 0
 			this.#completionCounter += playerInventory[ore].explosiveAmt ? 1 : 0
 		}
-	}
-	newOreForCompletion() {
-		this.#completionCounter += 1
 	}
 }
 const neededProperties = ["block", "genAt", "variant", "luck", "rng", "generationInfo", "variantInfo", "bulkAmt"]

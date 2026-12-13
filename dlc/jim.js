@@ -25,7 +25,7 @@ function baitBoost(fumo){
 	const bait = player.activeBait
 	if(!bait || !player.bait[bait]) return 1
 	const targeted = bait === "unfound" ? player.fumos[fumo.name][fumoStats.found] === 0 : fumo.tags.includes(bait)
-	if(!targeted) return 0
+	if(!targeted) return 1
 	return Object.values(baitRarities).find(rarity => rarity.baits.includes(bait)).boost
 }
 function useBait(fumo){
@@ -159,6 +159,7 @@ function closeFumodex(){
 }
 
 function openSkillTree(){
+	for(const skill of skillList) skill.update()
 	updateSkillTreeLines()
 	get("skill-tree-window").style.display = "block"
 }
