@@ -2120,10 +2120,10 @@ const polyIds = {
     "orbOfFire" : "ring_of_fire",
 }
 const polyRequirements = {
-    "orbOfTheUnknown" : ()=>{return johnRewarded("heirloom")}, //makes tol6 usable everywhere
-    "orbOfSound" : ()=>{return johnRewarded("heirloom")}, //makes naval events quicker
-    "orbOfLife" : ()=>{return johnRewarded("hat")}, //boost based on ore completion
-    "orbOfCreation" : ()=>{return player.pickaxes["hypermark_checkminator"]},
+    "orbOfTheUnknown" : ()=>{return johnRewarded("heirloom") && player.upgrades["pickaxe27"].level > 5}, //makes tol6 usable everywhere
+    "orbOfSound" : ()=>{return johnRewarded("hat")}, //makes naval events quicker
+    "orbOfLife" : ()=>{return player.pickaxes["hypermark_checkminator"]}, //boos based on oret completion
+    "orbOfCreation" : ()=>{return player.gears["ring_of_time"]},
     "orbOfFlight" : ()=>{return false},
     "orbOfFire" : ()=>{return player.gears["ring_of_life"]},
 }

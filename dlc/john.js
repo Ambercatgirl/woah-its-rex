@@ -26,7 +26,7 @@ const QuestTiers = [
 ]
 const johnQuests = [
 	{
-		story:"my old coworker johan, please go find him, hes currently taking care of all the doors, but he forgot to give me back my 20 bucks so please bring back 5 of him (so i get 120 dollars 🤑)",
+		story:"my old coworker jonah, please go find him, hes currently taking care of all the doors, but he forgot to give me back my 20 bucks so please bring back 5 of him (so i get 120 dollars 🤑)",
 		ore_stry:"jonah is found in the door layer in W2",
 		ore:"🤽🏻",
 		amount:5,
