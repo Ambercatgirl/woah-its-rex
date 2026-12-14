@@ -2063,7 +2063,7 @@ const milestoneList = {
             title: "THEIF!!!!",
             description: "steal's johns poker chips (found in johns house)",
             check: function() {
-                //!!
+                return player.gears["casino_chips"]
             },
             owned: false,
             distH: 12,

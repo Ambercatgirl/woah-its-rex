@@ -277,7 +277,10 @@ function selectNextQuest(){
 	}
 }
 
-const johnHouseLine = "write john's sob story about how HES homeless and how hes going to janes house or something for the jane and jocelyn dlc"
+const johnHouseLine = {
+	jim: "my sins have finally caught up to me and my sibling JIM has made me homeless 😢😢😢😢😢😢😢😢😢😢 im sure i can find residence somewhere else",
+	you: "good job on illegally claiming my house 🏚️🏚️🏚️🏠🏠🏠🛖🛖🛖🏠🏠🏠🏚️🏚️ its okay though for now ive moved to janes penthouse in the meantime"
+}
 const johnLore = {
 	[johnRewards["naval events"]]: {text: "did you hear 👂👂👂👂 that, it looks like my past sins (war crimes) have come back to haunt me and all the naval events i have participated in have come back"},
 	2: {text: "thank you for helping me I would like to share with you more events from my past (93 more max naval events for every quest completed to be precise)"},
@@ -383,9 +386,13 @@ function johnRefresh() { //updates values in john window
 		if (player.skills[28]) {
 			const button = document.createElement("button")
 			button.textContent = "ask about the house"
-			button.onclick = () => johnSay(johnHouseLine)
+			button.onclick = () => johnSay(player.john.houseBought ? johnHouseLine.you : johnHouseLine.jim)
 			options.append(button)
 		}
+		const bye = document.createElement("button")
+		bye.textContent = "goodbye 👋👋👋👋"
+		bye.onclick = johnClose
+		options.append(bye)
 		return
 	}
 	let quest = johnQuests[player.john.currentQuest]
@@ -396,6 +403,11 @@ function johnRefresh() { //updates values in john window
 	get("john-quest-tier").innerHTML = ` ${QuestTiers[quest.tier]}`
 	get("john-quest-tier").style.color = colors.backgroundColor
 	estimateJohnQuestTime()
+}
+
+function stealCasinoChips() {
+	player.gears["casino_chips"] = true
+	get("casinoChips").style.display = "none"
 }
 
 function johnSay(johnsWisdom){

@@ -759,6 +759,7 @@
                     <button class="craftingButton" onclick="displayRecipe('hat')" style="display: none;" id="hat"><span>John's hat</span><span>John's hat</span></button>
                     <button class="craftingButton" onclick="displayRecipe('water_polo_ball')" style="display: none;" id="water_polo_ball"><span>Stolen water polo ball</span></button>
                     <button class="craftingButton" onclick="displayRecipe('green_chemicals')" style="display: none;" id="green_chemicals"><span>Green Chemicals</span></button>
+                    <button class="craftingButton" onclick="displayRecipe('casino_chips')" style="display: none;" id="casino_chips"><span>John's Casino Chips</span></button>
                 </div>
                 
             </div>
@@ -935,6 +936,7 @@
 				</div>  
 				<div id="powerupHolder" onmousewheel="scrollPowerups(event);event.preventDefault()" style="display: none;">
 					<button id="allowAutoPowerup" onclick="toggleCanAuto()">Allow Auto?</button>
+					<img id="casinoChips" src="media/casinoChips.webp" onclick="stealCasinoChips()" style="display: none;">
 					<div id="powerupLock">
 							<img id="powerupChain">
 							<p id="powerupRequirement"></p>

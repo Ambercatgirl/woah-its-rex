@@ -103,6 +103,7 @@ function jimHelpMe() {
 		shop: "i have no clue what this will do",
 		bait: "we have lots of bait over at the shop or something"
 	}
+	if (player.skills[28]) helpTopics.house = () => player.john.houseBought ? "thank you for paying my retirement plan ten-fold 😱😱🐈🐈🥳🥳😱🥳🥳🥳🐈🤣🤣🤣" : "ive finally got my AWESOME revenge on john by MAKING him and all of his FRIENDS homeless 🥳🥳🥳🤣🤣🥳🤣🤣🤣 i sure hope NO one buys it from the shop 👀👀👀👀👀👀👀👀"
 
 	if (helpOptions.style.display === "flex") {
 		helpOptions.style.display = "none"
@@ -113,7 +114,7 @@ function jimHelpMe() {
 	for (const [topic, answer] of Object.entries(helpTopics)) {
 		const button = document.createElement("button")
 		button.textContent = topic === "skillTree" ? "ask about the skill tree" : `ask about ${topic}`
-		button.onclick = () => jimSay(answer)
+		button.onclick = () => jimSay(typeof answer === "function" ? answer() : answer)
 		helpOptions.append(button)
 	}
 	helpOptions.style.display = "flex"

@@ -52,6 +52,7 @@ class playerTemplate {
 			"green_chemicals": false,
 			"checkmark_teleporter": false,
 			"phone":false,
+			"casino_chips": false,
             
         }
         this.pickaxes = {
@@ -252,6 +253,7 @@ class playerTemplate {
 		    navalEvents: [],
 		    navalEventStartedTime:0,
 		    currentNavalEventId:-1,
+		    houseBought: false,
 	    },
         this.jim = {
             spokeWith: false,
@@ -423,6 +425,7 @@ function displayPowerup(num) {
         description = powerup.description.replace(/101x101/, 100*mult+"x"+100*mult)
     }
     get("powerupDescription").textContent = description;
+    get("casinoChips").style.display = powerupOrder[num] === "powerup5" && currentWorld === 3 && !player.gears["casino_chips"] ? "block" : "none";
     get("activatePowerup").setAttribute("onclick", `${powerupList[currentPowerupDisplayed].doAbility}`);
     updatePowerupCooldowns();
     checkAllConditions();

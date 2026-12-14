@@ -1144,11 +1144,21 @@ const portalLocations = {
 		req: ()=>{return johnRewarded("house_keys")},
 		to: 3,
 		hue: "10deg",  //idk this is the portal's colour i THINK !?
-		url: "johnsHouseImage.webp"//"johnsHouseImage.png.png"
+		url: "johnsHouseImage.webp"//"johnsHouseImage.webp.webp.webp.png"
 	}
 }
+const jimsHouse = {
+	desc: "JIM's humble infinitely large house 🤽🤽🤽 !<br><br>All Gears work here!<br><br>Hypermark Checkminator and above work here!<br><br>Unlock Requirement: Get the jims revenge upgrade (a friendly fella who LOVES fishing)<br><br>\"<i>Please pay for my retirement<i>\" - Jim",
+	url: "jimsHouseImage.webp"
+}
+const yourHouse = {
+	desc: "YOUR humble infinitely large house 🫵🫵🫵 !<br><br>All Gears work here!<br><br>Hypermark Checkminator and above work here!<br><br>Unlock Requirement: Buy Jims house from the shop (a friendly fella who LOVES fishing)<br><br>\"<i>I am now homeless<i>\" - Jim",
+	url: "yourHouseImage.webp"
+}
 function displayWorldInformation(world) {
-    const info = portalLocations[world];
+    let info = portalLocations[world];
+    if (world === 3 && player.john.houseBought) info = {...info, ...yourHouse};
+    else if (world === 3 && player.skills[28]) info = {...info, ...jimsHouse};
     get("worldTitle").textContent = info.title;
     get("worldDescription").innerHTML = info.desc;
     const unlocked = isUnlocked(world);

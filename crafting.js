@@ -566,6 +566,13 @@ const recipes = {
 		recipe: [{"ore":"🤽‍♂️", "amt":1e12}, {"ore":"🤽", "amt":1e12}, {"ore":"neru", "amt":3e2}, {"ore":"miku", "amt":3e2}, {"ore":"teto", "amt":3e2}],
 		active: [0.9, 1, 1.1, 1.2, 2, 3],
 		pUnob: true
+	},
+	"casino_chips": {
+		name: "John's Casino Chips",
+		recipe: [],
+		active: [0.9, 1, 1.1, 1.2, 2, 3],
+		pUnob: true,
+		req: () => player.gears["casino_chips"]
 	}
 }
 function calcLayerEstimates(obj/*l: [layers], e: [excluded tiers], a: layer amount, v: luck, c: search for celestial*/) {
@@ -970,11 +977,11 @@ function idFromName(name) {
 }
 let lastCount = -1;
 function updateActiveRecipe() {
-    if(Object.keys(johnRewards).includes(currentRecipeId) && !recipes[currentRecipeId].pickaxe){
+    if((Object.keys(johnRewards).includes(currentRecipeId) || currentRecipeId === "casino_chips") && !recipes[currentRecipeId].pickaxe){
         //this isn't a recipe this is john's reward durr 🤯🤯🤯🤯🤯🤯
         get("pinAndCraft").style.visibility = "hidden"
         get("craftingContainer").style.visibility = "hidden"
-        if(johnRewarded(currentRecipeId)){
+        if(johnRewarded(currentRecipeId) || player.gears[currentRecipeId]){
             //have gear
             get("newCraftingGearEffect").style.visibility = "visible"
             get("newCraftingGearEffect").textContent = gearInformation[currentRecipeId].effect
@@ -1302,7 +1309,7 @@ const showOrders = {
     "p???": ["pickaxe26"],
     "g???": ["gear21"],
     "pjohn": ["hypermark_checkminator", "fishing_pole"],
-    "gjohn": ["phone","heirloom","water_polo_ball","hat","green_chemicals"],
+    "gjohn": ["phone","heirloom","water_polo_ball","hat","green_chemicals","casino_chips"],
 }
 function showPickaxes() {
     appear(document.getElementById("pickaxeCrafts"));
@@ -2564,6 +2571,10 @@ const gearInformation = {
 	"phone": {
 		effect: "Summon john to your location by calling them via the ore tracker menu",
 		tier: 0,
+	},
+	"casino_chips": {
+		effect: "AUTOMATES the event manager! it always clicks \"+Event Boost!\" and also slightly increases the naval events boost, found somewhere in the house",
+		tier: 0,
 	}
 }
 function ct(john=false) {
@@ -2575,7 +2586,7 @@ function ct(john=false) {
     if (player.settings.simulatedRng || pickaxeStats[pickaxeUsing].isDimensional) {
         if (player.gears["gear34"]) abilityMined = Math.floor(abilityMined*2);
         if (player.gears["gear39"]) abilityMined = Math.floor(abilityMined*3);
-        if(player.gears["ring_of_fire"])abilityMined *= (verifiedOres.getCaveLuck()/10 + 1)
+        if(player.gears["ring_of_fire"])abilityMined *= Math.max(verifiedOres.getCaveLuck()/100, 1)
     }
     const abilityRevealed = pickaxeUsing !== "pickaxe27" ? pickaxeStats[pickaxeUsing].revealed : pickaxeStats["pickaxe27"][player.upgrades["pickaxe27"].level].revealed;
     let m = 1;

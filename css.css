@@ -3016,6 +3016,14 @@ img.roundcat {
   display: inline-flex;
   flex-wrap: wrap;
 }
+#casinoChips {
+  position: absolute;
+  bottom: 0.3vw;
+  left: 0.3vw;
+  width: 1.6vw;
+  cursor: pointer;
+  z-index: 1;
+}
 #allowAutoPowerup {
   position: absolute;
   right: 0px;

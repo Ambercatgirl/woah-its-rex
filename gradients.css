@@ -697,7 +697,7 @@
     50%  { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
-#casinoChips span{
+#casino_chips span{
     background: linear-gradient(to right,#1a1a1a 5%, #ff2d95, #ffd700, #00e5ff, #9b5cff, #1a1a1a 95%);
     -webkit-background-clip: text;
     color: transparent;

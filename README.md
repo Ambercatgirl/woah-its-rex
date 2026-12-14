@@ -1,1 +1,1 @@
-john has taken over tsc
+john and jim have taken over tsc
