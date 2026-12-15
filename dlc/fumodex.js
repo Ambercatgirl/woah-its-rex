@@ -29,6 +29,7 @@ function getFishingPower(recalculate=false){ //fumo luck
 	let fishingPower = 1
 	fishingPower *= 1.15 ** player.skills[3]
 	fishingPower *= 1.01 ** (player.skills.reduce((a, b) => a + b, 0) * player.skills[27])
+	fishingPower *= rodPerk("fumo power")
 	return this.fishingPower = fishingPower
 }
 
@@ -37,6 +38,7 @@ function getFishingFortune(recalculate=false){ //chance for an extra fumo
 	if(!recalculate)return this.fishingFortune
 	let fishingFortune = 1
 	fishingFortune += 0.1 * player.skills[22] //WE seem to have fishing fortune.
+	fishingFortune *= rodPerk("fumo fortune")
 	fishingFortune *= 1.05 ** player.skills[23]
 	fishingFortune **= 1.05 ** player.skills[24]
 	return this.fishingFortune = fishingFortune
@@ -86,7 +88,7 @@ class Fumo {
 	getVariant(){
 		return 1
 	}
-	addFumo(variant){
+	addFumo(variant, doubleCatch=true){
 		let playerFumo = player.fumos[this.name]
 		let ff = getFishingFortune() + 0.1 * playerFumo[fumoStats.level]
 		let amountToGive
@@ -98,6 +100,10 @@ class Fumo {
 		//level formula, that is 5000*(3^level*1.05) (subject to be changed)
 		if(playerFumo[fumoStats.level]<10 && playerFumo[fumoStats.xp] > 5000 * (3 ** (playerFumo[fumoStats.level]*1.05))){
 			this.levelUp()
+		}
+		if(doubleCatch && rodTier() >= 6 && Math.random() < 0.25){
+			const others = fumos.all.filter(fumo => fumo.tier === this.tier && fumo !== this)
+			if(others.length) others[Math.floor(Math.random() * others.length)].addFumo(variant, false)
 		}
 	}
 	levelUp(){

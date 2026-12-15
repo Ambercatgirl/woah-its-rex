@@ -5164,7 +5164,9 @@ background-size: 100%;
 #catStuff {
   position: absolute;
   width: 30vw;
-  height: 6vw;
+  min-height: 6vw;
+  max-height: 60vh;
+  overflow-y: auto;
   left:0;
   right:0;
   margin-left:auto;
@@ -5203,6 +5205,7 @@ background-size: 100%;
 #catDescriptions {
   width: 30vw;
   height: 50%;
+  overflow-wrap: anywhere;
   color:white;
   font-size: 0.9vw;
   font-weight: 1000;
@@ -5894,10 +5897,24 @@ background-size: 100%;
 #shop-title {
   position: absolute;
   width: 100%;
+  text-align: center;
+  font-size: 1.6em;
+  font-weight: bold;
+  color: #ffd700;
+  -webkit-text-stroke: 1px #000;
+  text-shadow: 0 0 6px #000;
 }
 #shop-description-container {
   width: 200px;
   max-width: 30%;
+  padding: 70px 8px 0;
+  text-align: center;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #ffd700;
+  -webkit-text-stroke: 1px #000;
+  text-shadow: 0 0 6px #000;
+  word-break: break-word;
 }
 #shop-container {
   width: 100%;
@@ -5968,10 +5985,26 @@ background-size: 100%;
   width: 60px;
   image-rendering: pixelated;
 }
+.shop-card > div {
+  flex-grow: 1;
+}
+.shop-card button {
+  font-size: 13px;
+  margin: 2px 4px;
+  padding: 4px 0;
+  color: #000;
+  background-color: burlywood;
+  border: 2px solid #000;
+  border-radius: 4px;
+  cursor: pointer;
+}
 .shop-card.active-bait {
   background-color: #a3a3a3;
 }
 .shop-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   width: 100px;
   min-height: 100px;
   text-align: center;

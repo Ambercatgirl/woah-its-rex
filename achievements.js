@@ -1939,7 +1939,7 @@ const milestoneList = {
             owned: false,
             distH: 13,
             distV: 17,
-            unlocks: ["jr1", "jb1", "jp3.2"],
+            unlocks: ["jf1", "jb1", "jp3.2"],
             connector: [],
             element: undefined
         },
@@ -1982,6 +1982,19 @@ const milestoneList = {
             connector: [],
             element: undefined
         },
+        "jf1" : {
+            title: "learn to fly",
+            description: "Craft the Pickaxe of Flight",
+            check: function() {
+                return player.pickaxes["pickaxe36"]
+            },
+            owned: false,
+            distH: 13,
+            distV: 16,
+            unlocks: ["jr1"],
+            connector: [],
+            element: undefined
+        },
         "jr1" : {
             title: "gone fishin'",
             description: "get the fishing rod from john",
@@ -1990,7 +2003,7 @@ const milestoneList = {
             },
             owned: false,
             distH: 13,
-            distV: 16,
+            distV: 15,
             unlocks: ["jj1"],
             connector: [],
             element: undefined
@@ -2003,7 +2016,7 @@ const milestoneList = {
             },
             owned: false,
             distH: 13,
-            distV: 15,
+            distV: 14,
             unlocks: [],
             connector: [],
             element: undefined

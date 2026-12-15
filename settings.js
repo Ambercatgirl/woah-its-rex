@@ -1209,7 +1209,9 @@ function sillyKittyCat(text) {
     if (curCatMode === undefined) {
         if (text === catFaceOrder[0]) curCatMode = "goober";
         else if (text === "crunchycat") curCatMode = "luna2";
+        else if (text === "nothing") curCatMode = "jerry";
     }
+    if (curCatMode === "jerry") return jerryQuizAnswer(text);
     if (curCatMode === "goober") {
         if (text === catFaceOrder[curCatStep]) {
             get("catText").value = "";
@@ -1284,6 +1286,41 @@ function sillyKittyCat(text) {
 }
 sillyKittyCat.lunaNum = 0;
 sillyKittyCat.lunaType = "C";
+const jerryQuiz = [
+    {question: "p=5261660809618265843603855233345059402833130093366894712764138056713339713481840574344898109632594417868958373219305303430136918503339530201248658677499243934581955112579407558831315010336315641115343264483551154255643357761158735320364917721079720357701439762929328065788316869122662545118767029045247 q=2896883310625995182908118744159979252215553430905910780884962088521615499297698407472695282262781956388231320542185001969798614982874411849549236586454226490880479463859503995197142387808109087982663227849401885895973876674516556565483091239243040764168109844492463448984657278168402370350733037582179 &lt;input&gt;**e % n = 5485067790652581777786579531375142626070603808385915133364154870692400575567574175185570423595748832780667368925501161208574629020046528083597983034899057512910278352688355209294948994236089373100825216135584920578896225851000840873265799197384543128735489408476201129772836443754170513395745172123036693192425044866839734425760812084423411538072495647597177616266471351336718512389119885455572565728830589259586136896538964163298315169338633920525182960314791042958535975745108711685501244505716744028098007321378259555763658272162097159560350540227150727986674193123710563156401670612454554006098742 e = 289 n = p*q", answer: "2a83ea4a6deaa52b8c4a6741fd562a112f767b64f19feb455c9f877e3e7ea2ac"},
+    {question: "947 957 8182 952 953<br>963 949 945 965 964 972 957<br><br>Hint: num lock<br>Hint: h", answer: "9350fd594ff91084f377635a6e8d6fd6024751fba80c5451494e24860b93d99f"},
+    {question: "John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John! John? John. John? John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John? John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John? John. John? John. John! John! John? John! John. John? John! John. John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John! John! John! John. John. John. John! John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John! John. John. John? John! John! John! John. John? John. John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John! John. John. John? John! John.<br>John? John. John. John. John. John. John. John. John. John. John! John. John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John. John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John! John. John. John? John! John. John?<br>John. John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John. John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John! John.<br>John! John. John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John!<br>John. John. John. John. John. John. John. John. John. John. John. John! John. John. John?<br>John! John. John? John. John. John. John. John. John. John. John. John. John! John. John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John. John! John! John! John! John! John! John! John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John! John. John.<br>John? John! John. John? John. John! John! John! John! John! John! John! John! John! John!<br>John! John. John. John? John! John. John? John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John! John. John. John. John. John. John! John.<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John. John. John. John. John. John. John. John. John. John. John.<br>John! John. John. John. John. John. John. John. John. John. John. John. John. John. John!<br>John.", answer: "72f327f0d42a88ab844a9bc3e75eb0dd132667c01f1f25fccaca6ed7f3a88efe"},
+    {question: "Q: did you roll in the mud as a kid?<br><br>Hint: steganography", answer: "f8f47fd2fb6a2d0a249e39d260814180cc081fb7f0f107d00d22b57c9b4f77f9"},
+    {question: "Q: who is the renowned geologist", answer: "96caecd535587614b1610ddcbb946bb6daf00170c1fe0cb026bd45a03b616e4e"},
+]
+let jerryStep = 0;
+async function sha256(text) {
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text.toLowerCase().replace(/[\s.]/g, "")));
+    return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function endJerryQuiz() {
+    jerryStep = 0;
+    curCatMode = undefined;
+    get("catStuff").style.display = "none";
+    get("catDescriptions").textContent = "I have nothing to say to you.";
+}
+async function jerryQuizAnswer(text) {
+    get("catText").value = "";
+    if (text !== "nothing") {
+        const step = jerryQuiz[jerryStep];
+        if (step.check ? !step.check() : await sha256(text) !== step.answer) {
+            new Audio("audios/meow-2.mp3").play();
+            return endJerryQuiz();
+        }
+        new Audio("audios/meow-1.mp3").play();
+        jerryStep++;
+        if (jerryStep === jerryQuiz.length) {
+            insertIntoLayers({ore: "JERRY", layers:["plankLayer"], "useLuck": true});
+            return endJerryQuiz();
+        }
+    }
+    get("catDescriptions").innerHTML = jerryQuiz[jerryStep].question;
+}
 function toggleHideCompleted() {
     if (player.settings.hideCompleted) {
         player.settings.hideCompleted = false;

@@ -92,7 +92,8 @@ class playerTemplate {
             "pickaxe34" : false,
             "pickaxe35" : false,
             "pickaxe36" : false,
-            "hypermark_checkminator" : false
+            "hypermark_checkminator" : false,
+            "pickaxe_of_aviation" : false
         }
         this.settings = {
             audioSettings: {
@@ -264,6 +265,7 @@ class playerTemplate {
         this.bait = Object.fromEntries(baitTypes.map(bait => [bait, 0]))
         this.activeBait = ""
         this.darkPatternsFoundDay = ""
+        this.shop = {cash: 0, day: "", bought: {}, darkPatternsBoughtDay: ""}
     }
 }
 let player = new playerTemplate();
@@ -878,6 +880,7 @@ function loadNewData(data) {
         player.bait = {...player.bait, ...data.bait??{}}
         player.activeBait = data.activeBait ?? ""
         player.darkPatternsFoundDay = data.darkPatternsFoundDay ?? ""
+        player.shop = {...player.shop, ...data.shop??{}}
         if (data.skills === undefined) {
             player.pickaxes["pickaxe36"] = false;
             if (player.stats.currentPickaxe === "pickaxe36") player.stats.currentPickaxe = player.pickaxes["pickaxe35"] ? "pickaxe35" : "pickaxe0";

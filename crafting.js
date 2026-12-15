@@ -256,6 +256,14 @@ const recipes = {
         pUnob: true,
         pickaxe: true
     },
+    "pickaxe_of_aviation": {
+        name: "Pickaxe of Aviation",
+        recipe: [],
+        active : [],
+        req: () => player.pickaxes["pickaxe_of_aviation"],
+        pUnob: true,
+        pickaxe: true
+    },
 
     "gear0" : {
         name : "Ore Tracker",
@@ -1198,6 +1206,7 @@ const buttonGradients = {
 	"heirloomCraft" : {"gradient" : "linear-gradient(to right, #8a5a2b, #ffd700, #8a5a2b)","applied" : false},
 	"water_polo_ballCraft" : {"gradient" : "linear-gradient(to right, #f7d51d, #1d5ef7, #f7d51d)","applied" : false},
 	"hatCraft" : {"gradient" : "linear-gradient(to right, #62006B, #9cc7ff, #62006B)","applied" : false},
+	"pickaxe_of_aviationCraft" : {"gradient" : "linear-gradient(to right, #87ceeb, #ffffff, #c0c0c0, #ffffff, #87ceeb)","applied" : false},
 }
 function craftPickaxe(item) {
 	if(item === "fishing_pole"){
@@ -1308,7 +1317,7 @@ const showOrders = {
     "g0.9": ["gear34", "gear35", "gear38", "gear39", "ring_of_life", "ring_of_water", "ring_of_time", "ring_of_creation", "ring_of_fire"],
     "p???": ["pickaxe26"],
     "g???": ["gear21"],
-    "pjohn": ["hypermark_checkminator", "fishing_pole"],
+    "pjohn": ["hypermark_checkminator", "fishing_pole", "pickaxe_of_aviation"],
     "gjohn": ["phone","heirloom","water_polo_ball","hat","green_chemicals","casino_chips"],
 }
 function showPickaxes() {
@@ -2311,10 +2320,10 @@ const pickaxeStats = {
         icon: "@verrdant",
     },
     "pickaxe36" : { //pickaxe of flight
-        mined: 7500000,
+        mined: 22.5e6,
         revealed: 1,
-        luck: 1500,
-        rate: 1000,
+        luck: 2000,
+        rate: 600,
         src : "⛏️",
         ability: "",
         doAbility: function(x, y) {},
@@ -2339,6 +2348,20 @@ const pickaxeStats = {
         extraInformation: "this AWESOME Pickaxe lets you mine in the ✅✅✅ layer",
         icon: "markiplier, proof at https://youtu.be/XOY04uw_QPQ",
     },
+    "pickaxe_of_aviation" : {
+        mined: 30e6,
+        revealed: 1,
+        luck: 3000,
+        rate: 500,
+        src : "⛏️",
+        ability: "",
+        doAbility: function(x, y) {},
+        canSpawnCaves:[1, 1.2, 2, 0.9, 3],
+        canMineIn:[1, 1.2, 2, 0.9, 3],
+        isDimensional: true,
+        tier: 16,
+        icon: "",
+    },
     "fishing_pole" : {
         mined: 1,
         revealed: 1,
@@ -2352,6 +2375,7 @@ const pickaxeStats = {
         isDimensional: false,
         tier: 16, //because your desire to fish is stronger than the checkmark layer
         icon: "it wasn't me I swear don't look at git blame",
+        get extraInformation() {return rodDescription()},
     },
 }
 const gearInformation = {

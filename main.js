@@ -35,7 +35,7 @@ const birthdays = {
     "12/23" : "Amber",
     "8/8" : "Korone",
     "4/8" : "REEKY",
-    "10/27" : "Silly (adrian's cat)",
+    "10/27" : "Silly (reiinos' cat)",
     "6/8" : "Masa (wrab's cat)",
 }
 //IMPORTANT
@@ -628,7 +628,7 @@ const calcSpeed = function(direction = curDirection) {
         extraSpeed*=2
         reps*=2
     }
-    if (player.stats.currentPickaxe === "fishing_pole") reps = Math.round(reps * 1.5 ** player.skills[1])
+    if (player.stats.currentPickaxe === "fishing_pole") reps = Math.round(reps * 1.5 ** player.skills[1] * rodPerk("speed while fishing"))
     return {speed: miningSpeed, reps: reps, extra: extraSpeed}
 }
 function updateSpeed() {
@@ -2124,7 +2124,7 @@ const polyRequirements = {
     "orbOfSound" : ()=>{return johnRewarded("hat")}, //makes naval events quicker
     "orbOfLife" : ()=>{return player.pickaxes["hypermark_checkminator"]}, //boos based on oret completion
     "orbOfCreation" : ()=>{return player.gears["ring_of_time"]},
-    "orbOfFlight" : ()=>{return false},
+    "orbOfFlight" : ()=>{return ["ring_of_time", "ring_of_creation", "ring_of_water", "ring_of_life", "ring_of_fire"].every(ring => player.gears[ring])},
     "orbOfFire" : ()=>{return player.gears["ring_of_life"]},
 }
 function checkPolys() {

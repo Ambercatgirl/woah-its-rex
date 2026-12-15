@@ -697,6 +697,13 @@
     50%  { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
 }
+#pickaxe_of_aviation span{
+    background: linear-gradient(to right, #87ceeb, #ffffff, #c0c0c0, #ffffff, #87ceeb);
+    -webkit-background-clip: text;
+    color: transparent;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 #casino_chips span{
     background: linear-gradient(to right,#1a1a1a 5%, #ff2d95, #ffd700, #00e5ff, #9b5cff, #1a1a1a 95%);
     -webkit-background-clip: text;

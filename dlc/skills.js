@@ -596,7 +596,7 @@ new Skill({
 new Skill({
 	id: 28,
 	name: "jims revenge",
-	description: "does something idk",
+	description: "jim finally gets his revenge on john",
 	maxLevel: 1,
 	cost: {
 		"Ikuyo_Kita": 1,
