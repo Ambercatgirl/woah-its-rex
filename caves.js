@@ -27,7 +27,8 @@ function generateCave(x, y, type) {
                 caveList[type] = createGsCave();
         }
     }
-    if (player.settings.simulatedRng && !ca && player.stats.currentPickaxe !== "fishing_pole") {
+    if ((player.settings.simulatedRng || player.gears["ring_of_fire"]) && !ca && player.stats.currentPickaxe !== "fishing_pole") {
+        updateAllCaves();
         bulkGenerate(curY, (400*(caveRateModifier/150)), {type: type, multi: getCaveMulti(type)}, false);
         return;
     }

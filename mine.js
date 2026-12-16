@@ -249,7 +249,6 @@ function canInfinityCollect() {
     return (currentWorld < 2 && (player.gears["gear3"] || player.gears["gear17"])) || (currentWorld === 2 && player.gears["gear17"]);
 }
 const bulkGenerate = function(y, amt, caveInfo, fromOffline) {
-    if(cheating){amt*=devspeed}
     if(player.gears["ring_of_fire"])amt *= Math.max(verifiedOres.getCaveLuck()/100, 1)
     const p = player.stats.currentPickaxe;
     if ((p === "pickaxe0" || p === "pickaxe13") && !fromOffline && caveInfo === undefined) return;

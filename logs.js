@@ -1,7 +1,5 @@
 
 const debug = !document.location.href.includes("release") && ((document.location.href.includes("W5EJ")) || (document.location.href.includes('http://127.0.0.1:5500/')));
-const cheating = document.location.href.includes("cheating")
-let devspeed = 1
 
 const logCreated = {}
 class secureLogs {
@@ -324,6 +322,7 @@ class secureLogs {
             let navalEventsAmt = player.john.navalEvents.length
             //softcap
             tempLuck *= (1.01**navalEventsAmt) || 1
+            if (player.gears["casino_chips"]) tempLuck *= 1.25
         }
         return tempLuck;
     }

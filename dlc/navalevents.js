@@ -7,8 +7,9 @@ function setupNavalEvents(){ //only runs on startup and after getting naval even
 	if(!johnRewarded("naval events"))return
 	get("displayShip").style.display = "block"
 	availableNavalEvents = navalEventsList.filter((e)=>!player.john.navalEvents.includes(e.id))
-	if(player.john.currentNavalEventId !== -1){ //an event is/was already active
-		currentNavalEvent = availableNavalEvents.filter((e)=>e.id === player.john.currentNavalEventId)
+	const savedEvent = availableNavalEvents.find((e)=>e.id === player.john.currentNavalEventId)
+	if(savedEvent){ //an event is/was already active
+		currentNavalEvent = savedEvent
 		navalEventEndTime = player.john.navalEventStartedTime + currentNavalEvent.duration
 	}
 	fillCurrentEventInfo()
@@ -61,8 +62,8 @@ function rollNavalEvent(){ //this runs on every inventory (2 times a second)
 		if(currentLayer === currentNavalEvent.layer){
 			//500ms is base time reduction per update
 			//2000 makes event go by 5x faster
-			player.john.navalEventStartedTime -= 2000*devspeed
-			navalEventEndTime -= 2000*devspeed
+			player.john.navalEventStartedTime -= 2000
+			navalEventEndTime -= 2000
 
 			battleshipIcon.classList.add("navalGreenFlashing")
 			battleshipIcon.classList.remove("navalRedFlashing")
@@ -71,10 +72,6 @@ function rollNavalEvent(){ //this runs on every inventory (2 times a second)
 			battleshipIcon.classList.remove("navalGreenFlashing")
 			battleshipIcon.classList.add("navalRedFlashing")
 		}
-		if(cheating){
-			player.john.navalEventStartedTime -= 500*(devspeed-1)
-			navalEventEndTime -= 500*(devspeed-1)
-		}
 		return
 	}
 	else if(navalEventEndTime !== 0) { //event is over, reward applies now
@@ -82,7 +79,7 @@ function rollNavalEvent(){ //this runs on every inventory (2 times a second)
 		utilitySwitchActions()
 		availableNavalEvents = availableNavalEvents.filter((e)=>e.id !== currentNavalEvent.id)
 		currentNavalEvent = {}
-		player.john.currentNavalEvent = -1
+		player.john.currentNavalEventId = -1
 		player.john.navalEventStartedTime = 0
 		navalEventEndTime = 0
 		fillCurrentEventInfo()
@@ -93,12 +90,13 @@ function rollNavalEvent(){ //this runs on every inventory (2 times a second)
 		//start the event
 		currentNavalEvent = availableNavalEvents[Math.floor(Math.random() * availableNavalEvents.length)]
 
+		let duration = currentNavalEvent.duration
 		if(player.gears["ring_of_water"]) {
-			currentNavalEvent.duration = currentNavalEvent.duration * Math.min(1, (1 - (( 5+3*Math.log(Math.max(1, player.john.navalEvents.length)) )/100)) )
+			duration *= Math.min(1, (1 - (( 5+3*Math.log(Math.max(1, player.john.navalEvents.length)) )/100)) )
 		}
-		player.john.currentNavalEvent = currentNavalEvent.id
-		player.john.navalEventStartedTime = Date.now()
-		navalEventEndTime = Date.now() + currentNavalEvent.duration
+		player.john.currentNavalEventId = currentNavalEvent.id
+		navalEventEndTime = Date.now() + duration
+		player.john.navalEventStartedTime = navalEventEndTime - currentNavalEvent.duration
 		
 		//open event info panel after the event has started
 		if(!get("navalEventInfo").classList.contains("displayedSideMenu")){

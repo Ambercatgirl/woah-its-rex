@@ -8,7 +8,7 @@ const baitRarities = {
 }
 const baitTypes = Object.values(baitRarities).flatMap(rarity => rarity.baits)
 function rollBait(){
-	if(Math.random() >= rodPerk("bait found") / (100000 - 10000 * player.skills[12])) return
+	if(Math.random() >= rodPerk("bait found") * shopBoost("bait found") / (100000 - 10000 * player.skills[12])) return
 	let roll = Math.random()
 	const rarity = Object.values(baitRarities).find(rarity => (roll -= rarity.chance) < 0) ?? baitRarities.mythic
 	let amount = Math.random() < 0.1 * player.skills[10] ? 2 : 1
@@ -334,6 +334,68 @@ function applyRodTier(){
 	get("fishing_pole").children[0].style.webkitBackgroundClip = "text"
 	get("fishing_pole").children[0].style.backgroundClip = "text"
 }
+const dailyItems = {
+	"fumo textbook": {image: "fumo_textbook", boost: "fumo xp", amount: 2, price: 300e3},
+	"fumo magnet": {image: "fumo_magnet", boost: "fumo power", amount: 2, price: 300e3},
+	"fumo clover": {image: "fumo_clover", boost: "fumo fortune", amount: 2, price: 300e3},
+	"fumo energy drink": {image: "fumo_energy_drink", boost: "speed while fishing", amount: 1.5, price: 200e3},
+	"bait map": {image: "bait_map", boost: "bait found", amount: 3, price: 150e3},
+}
+const dailyItemDuration = 30 * 60 * 1000
+const dailyItemsPerDay = 3
+const goldenFumo = {image: "golden_fumo", price: 50e12, chance: 1/75, xp: 1.5}
+function shopToday(){
+	return new Date().toISOString().slice(0, 10)
+}
+function shopSeed(salt){
+	let hash = 2166136261
+	for(const char of shopToday() + salt) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619)
+	return (hash >>> 0) / 2 ** 32
+}
+function todaysItems(){
+	return Object.keys(dailyItems).sort((a, b) => shopSeed(a) - shopSeed(b)).slice(0, dailyItemsPerDay)
+}
+function goldenFumoToday(){
+	return shopSeed("golden fumo") < goldenFumo.chance
+}
+function shopBoost(boost){
+	let multi = boost === "fumo xp" && player.shop.goldenFumo ? goldenFumo.xp : 1
+	for(const [name, item] of Object.entries(dailyItems)) if(item.boost === boost && (player.shop.active[name] ?? 0) > Date.now()) multi *= item.amount
+	return multi
+}
+function shopBoostsChanged(){
+	getFishingPower(true)
+	getFishingFortune(true)
+	updateAllLayers()
+	player.displayStatistics.luck = Math.floor(verifiedOres.getCurrentLuck())
+	updateSpeed()
+}
+function buyDailyItem(name){
+	if(!todaysItems().includes(name) || player.shop.itemsBought[name] === shopToday() || player.shop.cash < dailyItems[name].price) return
+	player.shop.cash -= dailyItems[name].price
+	player.shop.itemsBought[name] = shopToday()
+	player.shop.items[name] = (player.shop.items[name] ?? 0) + 1
+}
+function useDailyItem(name){
+	if(!(player.shop.items[name] > 0)) return
+	player.shop.items[name]--
+	player.shop.active[name] = Math.max(Date.now(), player.shop.active[name] ?? 0) + dailyItemDuration
+	shopBoostsChanged()
+}
+function checkShopBoosts(){
+	let changed = false
+	for(const name in player.shop.active) if(player.shop.active[name] <= Date.now()){
+		delete player.shop.active[name]
+		changed = true
+	}
+	if(changed) shopBoostsChanged()
+}
+function buyGoldenFumo(){
+	if(!goldenFumoToday() || player.shop.goldenFumo || player.shop.cash < goldenFumo.price) return
+	player.shop.cash -= goldenFumo.price
+	player.shop.goldenFumo = true
+	shopBoostsChanged()
+}
 const housePrice = 250e12
 const aviationPrice = 1e15
 function buyAviation(){
@@ -381,6 +443,12 @@ function shopSwitchTab(button, tab){
 	if(tab === "buy"){
 		if(player.john.houseBought && !player.pickaxes["pickaxe_of_aviation"]) container.append(shopCard("", `⛏️<br>pickaxe of aviation<br>better than the pickaxe of flight<br>${formatNumber(aviationPrice)} cash`, "#87ceeb", [["buy", () => {buyAviation(); refresh()}]]))
 		if(player.skills[28] && !player.john.houseBought) container.append(shopCard("media/johnsHouseImage.webp", `john's stolen house<br>${formatNumber(housePrice)} cash`, "#ffd700", [["buy", () => {buyHouse(); refresh()}]]))
+		if(goldenFumoToday() && !player.shop.goldenFumo) container.append(shopCard(`media/fumo_fishing/shop/${goldenFumo.image}.webp`, `golden fumo<br>${goldenFumo.xp}x fumo xp FOREVER<br>only here today!!<br>${formatNumber(goldenFumo.price)} cash`, "#ffd700", [["buy", () => {buyGoldenFumo(); refresh()}]]))
+		for(const name of todaysItems()){
+			const item = dailyItems[name]
+			const soldOut = player.shop.itemsBought[name] === shopToday()
+			container.append(shopCard(`media/fumo_fishing/shop/${item.image}.webp`, `${name}<br>${item.amount}x ${item.boost} for 30 minutes<br>${formatNumber(item.price)} cash<br>${soldOut ? "sold out today" : "1 left today"}`, "#9370db", soldOut ? [] : [["buy", () => {buyDailyItem(name); refresh()}]]))
+		}
 		const next = rodTier() + 1
 		if(rodTiers[next]){
 			const rod = rodTiers[next]
@@ -413,6 +481,12 @@ function shopSwitchTab(button, tab){
 			]))
 		}
 		return
+	}
+	for(const [name, item] of Object.entries(dailyItems)){
+		const owned = player.shop.items[name] ?? 0
+		const activeFor = (player.shop.active[name] ?? 0) - Date.now()
+		if(owned <= 0 && activeFor <= 0) continue
+		container.append(shopCard(`media/fumo_fishing/shop/${item.image}.webp`, `${name} x${owned}<br>${item.amount}x ${item.boost}${activeFor > 0 ? `<br>active for ${msToTime(activeFor)}` : ""}`, "#9370db", owned > 0 ? [["use", () => {useDailyItem(name); refresh()}]] : []))
 	}
 	for(const bait of baitTypes){
 		const card = get("shop-card-copy").cloneNode(true)

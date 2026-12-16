@@ -225,7 +225,7 @@ const recipes = {
         recipe: [{"ore": "orbOfFlight", "amt": 1}, {"ore": "eternalCoral", "amt": 1}],
         active : [],
         req: function() {
-            return player.p.orbOfFlight;
+            return polyRequirements.orbOfFlight();
         },
         pUnob: true,
         pickaxe: true
@@ -1544,7 +1544,7 @@ const oreRecipes = {
         "multiplier" : 1
     },
     "waterbuffaloCraft" : {
-        "cost" : [{"ore":"🤽‍♂️", "amt":20000000000000}, {"ore":"🤽🏻", "amt":100e10}, {"ore":"🤽🏼", "amt":100e10}, {"ore":"🤽🏽", "amt":100}, {"ore":"🤽🏾", "amt":100}, {"ore":"🤽🏿", "amt":100}, {"ore":"🤽", "amt":25000000000000}, {"ore":"🤽🏻‍♂️", "amt":1}, {"ore":"🤽🏼‍♂️", "amt":100}, {"ore":"🤽🏽‍♂️", "amt":100}, {"ore":"🤽🏾‍♂️", "amt":100}, {"ore":"🤽🏿‍♂️", "amt":1}, {"ore":"🤽‍♀️", "amt":1e6}, {"ore":"🤽🏻‍♀️", "amt":1000}, {"ore":"🤽🏼‍♀️", "amt":1}, {"ore":"🤽🏽‍♀️", "amt":10}, {"ore":"🤽🏾‍♀️", "amt":1}, {"ore":"🤽🏿‍♀️", "amt":1000}],
+        "cost" : [{"ore":"🤽‍♂️", "amt":20000000000000}, {"ore":"🤽🏻", "amt":140}, {"ore":"🤽🏼", "amt":25e12}, {"ore":"🤽🏽", "amt":2.3e9}, {"ore":"🤽🏾", "amt":36e6}, {"ore":"🤽🏿", "amt":31e9}, {"ore":"🤽", "amt":25000000000000}, {"ore":"🤽🏻‍♂️", "amt":1.9e9}, {"ore":"🤽🏼‍♂️", "amt":210e6}, {"ore":"🤽🏽‍♂️", "amt":1.2e9}, {"ore":"🤽🏾‍♂️", "amt":990e9}, {"ore":"🤽🏿‍♂️", "amt":7100}, {"ore":"🤽‍♀️", "amt":1e6}, {"ore":"🤽🏻‍♀️", "amt":520e12}, {"ore":"🤽🏼‍♀️", "amt":1e6}, {"ore":"🤽🏽‍♀️", "amt":360000}, {"ore":"🤽🏾‍♀️", "amt":1.2e9}, {"ore":"🤽🏿‍♀️", "amt":23e12}],
         "result" : [{"ore":"🐃", "amt":1}],
         "multiplier" : 1
     },

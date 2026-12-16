@@ -29,7 +29,7 @@ function getFishingPower(recalculate=false){ //fumo luck
 	let fishingPower = 1
 	fishingPower *= 1.15 ** player.skills[3]
 	fishingPower *= 1.01 ** (player.skills.reduce((a, b) => a + b, 0) * player.skills[27])
-	fishingPower *= rodPerk("fumo power")
+	fishingPower *= rodPerk("fumo power") * shopBoost("fumo power")
 	return this.fishingPower = fishingPower
 }
 
@@ -41,6 +41,7 @@ function getFishingFortune(recalculate=false){ //chance for an extra fumo
 	fishingFortune *= rodPerk("fumo fortune")
 	fishingFortune *= 1.05 ** player.skills[23]
 	fishingFortune **= 1.05 ** player.skills[24]
+	fishingFortune *= shopBoost("fumo fortune")
 	return this.fishingFortune = fishingFortune
 }
 
@@ -96,7 +97,7 @@ class Fumo {
 		playerFumo[fumoStats.owned] += amountToGive
 		playerFumo[fumoStats.found] += 1
 		if(playerFumo[fumoStats.found] === 1 && player.activeBait === "unfound") createGenerationProbabilities()
-		playerFumo[fumoStats.xp] += 10 * variant * 1.5 ** player.skills[26]
+		playerFumo[fumoStats.xp] += 10 * variant * 1.5 ** player.skills[26] * shopBoost("fumo xp")
 		//level formula, that is 5000*(3^level*1.05) (subject to be changed)
 		if(playerFumo[fumoStats.level]<10 && playerFumo[fumoStats.xp] > 5000 * (3 ** (playerFumo[fumoStats.level]*1.05))){
 			this.levelUp()

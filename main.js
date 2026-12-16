@@ -628,7 +628,7 @@ const calcSpeed = function(direction = curDirection) {
         extraSpeed*=2
         reps*=2
     }
-    if (player.stats.currentPickaxe === "fishing_pole") reps = Math.round(reps * 1.5 ** player.skills[1] * rodPerk("speed while fishing"))
+    if (player.stats.currentPickaxe === "fishing_pole") reps = Math.round(reps * 1.5 ** player.skills[1] * rodPerk("speed while fishing") * shopBoost("speed while fishing"))
     return {speed: miningSpeed, reps: reps, extra: extraSpeed}
 }
 function updateSpeed() {
@@ -936,6 +936,7 @@ const thisUniqueId = Math.floor(Math.random() * 100000000000) + Math.floor(Math.
 let idSet = false;
 function updateInventory(m = true) {
     player.lastOnline = Date.now();
+    checkShopBoosts();
     verifiedOres.setupCompletionCounter();
 
 
@@ -1024,6 +1025,7 @@ function updateInventory(m = true) {
     checkPolys();
 
     //Check Event Manager
+    if (player.gears["casino_chips"] && currentActiveEvent !== undefined && Date.now() >= player.eventManager.cooldown) eventActions("b");
     updateEventActions();
 
     //Gear Thing

@@ -265,7 +265,7 @@ class playerTemplate {
         this.bait = Object.fromEntries(baitTypes.map(bait => [bait, 0]))
         this.activeBait = ""
         this.darkPatternsFoundDay = ""
-        this.shop = {cash: 0, day: "", bought: {}, darkPatternsBoughtDay: ""}
+        this.shop = {cash: 0, day: "", bought: {}, darkPatternsBoughtDay: "", items: {}, active: {}, itemsBought: {}, goldenFumo: false}
     }
 }
 let player = new playerTemplate();
@@ -984,7 +984,7 @@ const dailyMessages = {
         showUntil : "December 31, 2024",
     },
     "johnUpdate" : {
-        showUntil : "Sometime 01, 2026",
+        showUntil : "March 31, 2027",
     }
 }
 function checkMessages(message) {
