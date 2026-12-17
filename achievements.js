@@ -2017,6 +2017,297 @@ const milestoneList = {
             owned: false,
             distH: 13,
             distV: 14,
+            unlocks: ["ft1"],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumoPath" : {
+        pathUnlocked: false,
+        "ft1" : {
+            title: "first fumo",
+            description: "catch your first fumo",
+            check: function() {
+                return Object.values(player.fumos).some((f) => f[fumoStats.found] > 0)
+            },
+            owned: false,
+            distH: 13,
+            distV: 13,
+            unlocks: ["ft2"],
+            connector: [],
+            element: undefined
+        },
+        "ft2" : {
+            title: "🔑🔑🔑🔑🔑🔓🔓🔓🏪🏪🏪",
+            description: "buy \"Welcome to fumo fishing\" in the skill tree\r\n(unlocks jim's shop)",
+            check: function() {
+                return player.skills[0] >= 1
+            },
+            owned: false,
+            distH: 13,
+            distV: 12,
+            unlocks: ["ft3"],
+            connector: [],
+            element: undefined
+        },
+        "ft3" : {
+            title: "more than 1 category",
+            description: "buy \"branching out\" in the skill tree",
+            check: function() {
+                return player.skills[4] >= 1
+            },
+            owned: false,
+            distH: 13,
+            distV: 11,
+            unlocks: ["ft4", "fg1", "fh1"],
+            connector: [],
+            element: undefined
+        },
+        "ft4" : {
+            title: "green and mean",
+            description: "unlock and buy the tier 1 fishing rod from jim",
+            check: function() {
+                return rodTier() >= 1
+            },
+            owned: false,
+            distH: 13,
+            distV: 10,
+            unlocks: ["ft5", "fs1"],
+            connector: [],
+            element: undefined
+        },
+        "ft5" : {
+            title: "fumo FAN",
+            description: "get any fumo to level 10",
+            check: function() {
+                return Object.values(player.fumos).some((f) => f[fumoStats.level] >= 10)
+            },
+            owned: false,
+            distH: 13,
+            distV: 9,
+            unlocks: ["ft6"],
+            connector: [],
+            element: undefined
+        },
+        "ft6" : {
+            title: "joyful jim is back",
+            description: "get jim his hat and his water polo ball back\r\n(lets you have all 3 fumo paths active at once)",
+            check: function() {
+                return player.skills[13] >= 1 && player.skills[25] >= 1
+            },
+            owned: false,
+            distH: 13,
+            distV: 8,
+            unlocks: ["ft7"],
+            connector: [],
+            element: undefined
+        },
+        "ft7" : {
+            title: "rei",
+            description: "catch a tier 7 fumo",
+            check: function() {
+                return fumos.all.some((f) => f.tier === 7 && player.fumos[f.name][fumoStats.found] > 0)
+            },
+            owned: false,
+            distH: 13,
+            distV: 7,
+            unlocks: ["ft8", "fd1"],
+            connector: [],
+            element: undefined
+        },
+        "ft8" : {
+            title: "june-only rod",
+            description: "buy the tier 6 fishing rod from jim",
+            check: function() {
+                return rodTier() >= 6
+            },
+            owned: false,
+            distH: 13,
+            distV: 6,
+            unlocks: ["ft9"],
+            connector: [],
+            element: undefined
+        },
+        "ft9" : {
+            title: "jim AND john are now both homeless",
+            description: "buy john's house from jim",
+            check: function() {
+                return player.john.houseBought
+            },
+            owned: false,
+            distH: 13,
+            distV: 5,
+            unlocks: ["ft10"],
+            connector: [],
+            element: undefined
+        },
+        "ft10" : {
+            title: "sounds cooler than flight",
+            description: "buy the Pickaxe of Aviation from jim",
+            check: function() {
+                return player.pickaxes["pickaxe_of_aviation"]
+            },
+            owned: false,
+            distH: 13,
+            distV: 4,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumoGachaPath" : {
+        pathUnlocked: false,
+        "fg1" : {
+            title: "first bait",
+            description: "obtain bait",
+            check: function() {
+                return Object.values(player.bait).some((b) => b > 0)
+            },
+            owned: false,
+            distH: 12,
+            distV: 11,
+            unlocks: ["fg2"],
+            connector: [],
+            element: undefined
+        },
+        "fg2" : {
+            title: "mobile game",
+            description: "buy \"dark patterns\" in the skill tree",
+            check: function() {
+                return player.skills[14] >= 1
+            },
+            owned: false,
+            distH: 11,
+            distV: 11,
+            unlocks: ["fg3"],
+            connector: [],
+            element: undefined
+        },
+        "fg3" : {
+            title: "gambling addict",
+            description: "catch every gacha fumo",
+            check: function() {
+                return caughtEveryFumo(fumos.byType["gacha"])
+            },
+            owned: false,
+            distH: 10,
+            distV: 11,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumoTouhouPath" : {
+        pathUnlocked: false,
+        "fh1" : {
+            title: "OP skill",
+            description: "buy \"fumo events\" in the skill tree",
+            check: function() {
+                return player.skills[19] >= 1
+            },
+            owned: false,
+            distH: 14,
+            distV: 11,
+            unlocks: ["fh2"],
+            connector: [],
+            element: undefined
+        },
+        "fh2" : {
+            title: "3rd collector",
+            description: "buy \"fumo collector\" in the skill tree",
+            check: function() {
+                return player.skills[21] >= 1
+            },
+            owned: false,
+            distH: 15,
+            distV: 11,
+            unlocks: ["fh3"],
+            connector: [],
+            element: undefined
+        },
+        "fh3" : {
+            title: "bullet hell pro",
+            description: "catch every touhou fumo",
+            check: function() {
+                return caughtEveryFumo(fumos.byType["touhou"])
+            },
+            owned: false,
+            distH: 16,
+            distV: 11,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumoShopPath" : {
+        pathUnlocked: false,
+        "fs1" : {
+            title: "buy one of jim's daily items",
+            description: "buy one of jim's daily items\nbuy one of jim's daily items\nbuy one of jim's daily items\nbuy one of jim's daily items\nbuy one of jim's daily items",
+            check: function() {
+                return Object.keys(player.shop.itemsBought).length > 0
+            },
+            owned: false,
+            distH: 12,
+            distV: 10,
+            unlocks: ["fs2"],
+            connector: [],
+            element: undefined
+        },
+        "fs2" : {
+            title: "1 in 7.5 trillion",
+            description: "buy the golden fumo\r\n(it's only in jim's shop on some days)",
+            check: function() {
+                return player.shop.goldenFumo
+            },
+            owned: false,
+            distH: 11,
+            distV: 10,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumodexPath" : {
+        pathUnlocked: false,
+        "fd1" : {
+            title: "professional LARPER",
+            description: "catch every music fumo",
+            check: function() {
+                return caughtEveryFumo(fumos.byType["music"])
+            },
+            owned: false,
+            distH: 14,
+            distV: 7,
+            unlocks: ["fd2"],
+            connector: [],
+            element: undefined
+        },
+        "fd2" : {
+            title: "professional COLLECTOR",
+            description: "catch every single fumo",
+            check: function() {
+                return caughtEveryFumo(fumos.all)
+            },
+            owned: false,
+            distH: 15,
+            distV: 7,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumoSecretPath" : {
+        pathUnlocked: true,
+        "ft11" : {
+            title: "❓❓❓❓❓",
+            description: "???",
+            check: function() {
+                return player.skills[29] >= 1
+            },
+            owned: false,
+            distH: 0,
+            distV: 27,
             unlocks: [],
             connector: [],
             element: undefined
@@ -2727,7 +3018,8 @@ function checkCurrentMilestones(data) {
     }
 }
 checkCurrentMilestones.pathsAndNames = {
-    "mainPath" : "m1"
+    "mainPath" : "m1",
+    "fumoSecretPath" : "ft11"
 }
 checkCurrentMilestones.shown = false;
 function unlockMilestone(path, name, data, ) {
@@ -2766,6 +3058,9 @@ function unlockMilestone(path, name, data, ) {
         checkCurrentMilestones.pathsAndNames[location.path] = next;
         checkCurrentMilestones(data);
     }
+}
+function caughtEveryFumo(list) {
+    return list.every((f) => player.fumos[f.name][fumoStats.found] > 0);
 }
 function hasTier(tier) {
     const ores = oreInformation.getOresByTier(tier);

@@ -5750,6 +5750,7 @@ background-size: 100%;
 }
 .skill-tree-node.st-opened {
 	background: var(--better-green);
+	z-index: 1;
 }
 .skill-tree-node.st-locked {
   filter: grayscale(1) brightness(0.6);

@@ -937,6 +937,7 @@ let idSet = false;
 function updateInventory(m = true) {
     player.lastOnline = Date.now();
     checkShopBoosts();
+    checkSecretOres();
     verifiedOres.setupCompletionCounter();
 
 

@@ -9,7 +9,7 @@ async function rollAbilities(force) {
     if (batteryEvent) m += 0.1;
     if (randBuff.proc) m *= 2;
     if (player.gears["gear39"]) m *= 0.5;
-    if (verifiedOres.canGenerateCaves()) {
+    if (verifiedOres.canGenerateCaves() && player.stats.currentPickaxe !== "fishing_pole") {
         const caveRate = player.powerupVariables.caveBoosts.active ? 1/250 : 1/500;
         if ( Math.random() <= caveRate) {
             player.stats.cavesGenerated++;

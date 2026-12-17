@@ -101,7 +101,7 @@ function jimHelpMe() {
 		skills: "the skill tree has upgrades, you unlock more skills once you hit levels on the skills before them (they cost fumos)",
 		paths: "personally i wouldnt touch that 😨😨😨 but it lets you switch between which fumo path (music, touhou, gacha) you can get, you can increase active paths with the skill tree",
 		stats: "theres many stats for finding fumos out in the wild, we have: fumo fortune (+1% chance for double drops, at 100 its +1% for triple, and so on), fumo power (its just luck), fumo speed (its just speed), and higher tier rods give you abilities like normal pickaxes",
-		shop: "my lovely small buisness where you can sell me your fumos and bait for cash 💰💰💰 and then spend ALL of it on bait (10 of each a day) and better fishing rods (you need a skill first) everything is final no refunds 🤑🤑🤑🤑🤑🤑",
+		shop: "my lovely small buisness where you can sell me your fumos and bait for cash 💰💰💰 and then spend ALL of it on bait (1000 of each a day) and better fishing rods (you need a skill first) everything is final no refunds 🤑🤑🤑🤑🤑🤑",
 		bait: "bait makes some fumos way easier to catch pick one in the inventory tab (in my shop) and every fumo that matches it (like blonde hair) gets boosed, if the bait you have is rarer you get a BIGGER boost (1.5x for common up to 10x for mythic), it get used up when you catch something, unfound bait goes after fumos you have never seen 👀👀👀👀👀👀👀👀 you can find bait by BUYING IT from me 😇😇😇😇😇 (or by fishing)"
 	}
 	if (player.skills[28]) helpTopics.house = () => player.john.houseBought ? "thank you for paying my retirement plan ten-fold 😱😱🐈🐈🥳🥳😱🥳🥳🥳🐈🤣🤣🤣" : "ive finally got my AWESOME revenge on john by MAKING him and all of his FRIENDS homeless 🥳🥳🥳🤣🤣🥳🤣🤣🤣 i sure hope NO one buys it from the shop 👀👀👀👀👀👀👀👀"
@@ -253,7 +253,7 @@ function shopNewDay(){
 }
 function baitStockLeft(bait){
 	shopNewDay()
-	return 10 * 2 ** player.skills[5] - (player.shop.bought[bait] ?? 0)
+	return 1000 * 2 ** player.skills[5] - (player.shop.bought[bait] ?? 0)
 }
 function buyBait(bait, amount){
 	amount = Math.min(amount, baitStockLeft(bait), Math.floor(player.shop.cash / baitBuyPrice(bait)))
@@ -286,11 +286,11 @@ function sellFumo(name, amount){
 const rodTiers = [
 	{name: "brown", price: 0, perk: "", gradient: "linear-gradient(to right, #5c3a1e, #c08a4f, #5c3a1e)"},
 	{name: "green", price: 500e3, perk: "1.5x fumo fortune", gradient: "linear-gradient(to right, #1f7a1f, #6fdc6f, #1f7a1f)"},
-	{name: "red", price: 2e6, perk: "2x fumo power", gradient: "linear-gradient(to right, #8b0000, #ff4d4d, #8b0000)"},
-	{name: "silver", price: 5e6, perk: "1.5x speed while fishing", gradient: "linear-gradient(to right, #8a8a8a, #f0f0f0, #8a8a8a)"},
-	{name: "gold", price: 12e6, perk: "find bait 2x as often", gradient: "linear-gradient(to right, #b8860b, #ffd700, #b8860b)"},
-	{name: "diamond", price: 30e6, perk: "1.5x bait boost", gradient: "linear-gradient(to right, #4fd1ff, #e0fbff, #4fd1ff)"},
-	{name: "pastel rainbow", price: 75e6, perk: "25% chance to also catch a different fumo of the same tier", gradient: "linear-gradient(to right, #ffb3ba, #ffdfba, #ffffba, #baffc9, #bae1ff, #e0baff)"},
+	{name: "red", price: 3e6, perk: "2x fumo power", gradient: "linear-gradient(to right, #8b0000, #ff4d4d, #8b0000)"},
+	{name: "silver", price: 1e9, perk: "1.5x speed while fishing", gradient: "linear-gradient(to right, #8a8a8a, #f0f0f0, #8a8a8a)"},
+	{name: "gold", price: 10e9, perk: "find bait 2x as often", gradient: "linear-gradient(to right, #b8860b, #ffd700, #b8860b)"},
+	{name: "diamond", price: 50e9, perk: "1.5x bait boost", gradient: "linear-gradient(to right, #4fd1ff, #e0fbff, #4fd1ff)"},
+	{name: "pastel rainbow", price: 20e12, perk: "25% chance to also catch a different fumo of the same tier", gradient: "linear-gradient(to right, #ffb3ba, #ffdfba, #ffffba, #baffc9, #bae1ff, #e0baff)"},
 ]
 function rodTier(){
 	return player.upgrades2.fishing_rod.level
@@ -396,8 +396,8 @@ function buyGoldenFumo(){
 	player.shop.goldenFumo = true
 	shopBoostsChanged()
 }
-const housePrice = 250e12
-const aviationPrice = 1e15
+const housePrice = 2.5e15
+const aviationPrice = 5e15
 function buyAviation(){
 	if(!player.john.houseBought || player.pickaxes["pickaxe_of_aviation"] || player.shop.cash < aviationPrice) return
 	player.shop.cash -= aviationPrice
