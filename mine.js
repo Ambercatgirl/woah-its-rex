@@ -249,8 +249,9 @@ function canInfinityCollect() {
     return player.gears["gear17"] || (currentWorld < 2 && player.gears["gear3"]);
 }
 const bulkGenerate = function(y, amt, caveInfo, fromOffline) {
-    if(player.gears["ring_of_fire"])amt *= Math.max(verifiedOres.getCaveLuck()/100, 1)
     const p = player.stats.currentPickaxe;
+    const fishing = p === "fishing_pole";
+    if(player.gears["ring_of_fire"] && !fishing)amt *= Math.max(verifiedOres.getCaveLuck()/100, 1)
     if ((p === "pickaxe0" || p === "pickaxe13") && !fromOffline && caveInfo === undefined) return;
     player.stats.blocksMined += (caveInfo === undefined ? amt : 0);
     const originAmt = amt;
@@ -271,9 +272,11 @@ const bulkGenerate = function(y, amt, caveInfo, fromOffline) {
 			else estAmt = amt*oreList[thisTable[i]]["decimalRarity"];
 			if(player.gears["ring_of_creation"] && oreList[thisTable[i]]["decimalRarity"] > 0.001) estAmt*=5
         } else {
-			let oreRarity = generationInfo.probabilities[generationInfo.layer.indexOf(thisTable[i])]
-            estAmt = amt*oreRarity;
-			if(player.gears["ring_of_creation"] && oreRarity > 0.001) estAmt*=5
+			const index = generationInfo.layer.indexOf(thisTable[i])
+			let oreRarity = generationInfo.probabilities[index]
+			if (fishing) oreRarity = Math.min(oreRarity, 1) - Math.min(generationInfo.probabilities[index - 1] ?? 0, 1)
+            estAmt = (fishing ? originAmt : amt)*oreRarity;
+			if(player.gears["ring_of_creation"] && oreRarity > 0.001 && !fishing) estAmt*=5
 		}
         let oldEst = estAmt;
         const aleaVals = {rand: aleaRandom(), count: gameInfo.overallCount, seed: gameInfo.seed};
@@ -306,7 +309,11 @@ const bulkGenerate = function(y, amt, caveInfo, fromOffline) {
             if (results[blockToGive].est > 1e308) results[blockToGive].est = 1e308;
             let rng;
 			let fumo = fumos.nameList.has(blockToGive)
-			if(fumo)continue //should it work with bulk gen .?
+			if(fumo){
+				useBait(fumos.byName[blockToGive], results[blockToGive].est)
+				fumos.byName[blockToGive].addFumo(1, true, results[blockToGive].est)
+				continue
+			}
             if (rngModifier > 1) {
                 rng = results[blockToGive].rand;
                 rng /= originAmt;

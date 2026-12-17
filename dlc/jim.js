@@ -28,13 +28,14 @@ function baitBoost(fumo){
 	if(!targeted) return 1
 	return Object.values(baitRarities).find(rarity => rarity.baits.includes(bait)).boost * rodPerk("bait boost")
 }
-function useBait(fumo){
+function useBait(fumo, amount=1){
 	if(baitBoost(fumo) <= 1) return
 	let keepChance = 0.05 * player.skills[7]
 	keepChance *= 1.05 ** player.skills[8]
 	keepChance **= 1 / 1.01 ** player.skills[9]
-	if(Math.random() < keepChance) return
-	player.bait[player.activeBait]--
+	const used = amount === 1 ? (Math.random() < keepChance ? 0 : 1) : Math.min(player.bait[player.activeBait], Math.round(amount * (1 - keepChance)))
+	if(!used) return
+	player.bait[player.activeBait] -= used
 	if(player.bait[player.activeBait] === 0) createGenerationProbabilities()
 }
 

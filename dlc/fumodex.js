@@ -88,28 +88,44 @@ class Fumo {
 	getVariant(){
 		return 1
 	}
-	addFumo(variant, doubleCatch=true){
+	addFumo(variant, doubleCatch=true, amount=1){
 		let playerFumo = player.fumos[this.name]
-		let ff = getFishingFortune() + 0.1 * playerFumo[fumoStats.level]
+		let ff = (getFishingFortune() + 0.1 * playerFumo[fumoStats.level]) * amount
 		let amountToGive
 		amountToGive = Math.random() < ff%1 ? Math.ceil(ff) : Math.floor(ff) 
 		playerFumo[fumoStats.owned] += amountToGive
-		playerFumo[fumoStats.found] += 1
-		if(playerFumo[fumoStats.found] === 1 && player.activeBait === "unfound") createGenerationProbabilities()
-		playerFumo[fumoStats.xp] += 10 * variant * 1.5 ** player.skills[26] * shopBoost("fumo xp")
-		if(this.levelProgress() > 1){
+		playerFumo[fumoStats.found] += amount
+		if(playerFumo[fumoStats.found] === amount && player.activeBait === "unfound") createGenerationProbabilities()
+		const xp = 10 * variant * 1.5 ** player.skills[26] * shopBoost("fumo xp")
+		let catches = amount
+		while(catches > 0){
+			const toLevel = playerFumo[fumoStats.level] < 10 ? Math.max(1, Math.floor((this.xpToLevel() - playerFumo[fumoStats.xp]) / xp) + 1) : Infinity
+			if(toLevel > catches){
+				playerFumo[fumoStats.xp] += catches * xp
+				break
+			}
+			catches -= toLevel
 			this.levelUp()
 		}
-		if(doubleCatch && rodTier() >= 6 && Math.random() < 0.25){
+		if(doubleCatch && rodTier() >= 6){
 			const others = fumos.all.filter(fumo => fumo.tier === this.tier && fumo !== this)
-			if(others.length) others[Math.floor(Math.random() * others.length)].addFumo(variant, false)
+			let extra = amount * 0.25
+			extra = Math.random() < extra%1 ? Math.ceil(extra) : Math.floor(extra)
+			if(others.length && extra){
+				const each = Math.floor(extra / others.length)
+				if(each) others.forEach(fumo => fumo.addFumo(variant, false, each))
+				for(let i = 0; i < extra - each * others.length; i++) others[Math.floor(Math.random() * others.length)].addFumo(variant, false)
+			}
 		}
+	}
+	xpToLevel(){
+		//level formula, that is 5000*(3^level*1.05) (subject to be changed)
+		return 5000 * (3 ** (player.fumos[this.name][fumoStats.level]*1.05))
 	}
 	levelProgress(){
 		const playerFumo = player.fumos[this.name]
 		if(playerFumo[fumoStats.level] >= 10) return 1
-		//level formula, that is 5000*(3^level*1.05) (subject to be changed)
-		return playerFumo[fumoStats.xp] / (5000 * (3 ** (playerFumo[fumoStats.level]*1.05)))
+		return playerFumo[fumoStats.xp] / this.xpToLevel()
 	}
 	levelUp(){
 		let playerFumo = player.fumos[this.name]

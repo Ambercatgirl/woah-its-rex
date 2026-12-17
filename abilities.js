@@ -45,11 +45,12 @@ function powerup1(x, y) {//terrestrial terror
     if (!pickaxeStats[player.stats.currentPickaxe].canMineIn.includes(currentWorld)) return;
     if (Date.now() >= player.powerupCooldowns["powerup1"].cooldown && player.powerupCooldowns["powerup1"].unlocked) {
         let multiplier = Math.floor(Math.log10((player.stats.blocksMined+1)/500000)) + 1;
-        const amt = (100*multiplier)*(100*multiplier);
-		if(player.stats.currentPickaxe === "fishing_pole") {
+        const fishing = player.stats.currentPickaxe === "fishing_pole";
+		if(fishing) {
 			multiplier = player.skills[20] ? Math.floor(Math.log10((player.stats.blocksMined+1)/(500000 / 10 ** player.skills[20]))) + 1 : 0.02
 		}
-        if ((amt > 1000000 || player.settings.simulatedRng) && player.stats.currentPickaxe !== "fishing_pole") bulkGenerate(curY, amt, undefined, false);
+        const amt = (100*multiplier)*(100*multiplier);
+        if (amt > 1000000 || player.settings.simulatedRng || fishing) bulkGenerate(curY, Math.round(amt), undefined, false);
         else {
             for (let r = y - (50 * multiplier); r < y + (50 * multiplier); r++) {
                 for (let c = x - (50 * multiplier); c < x + (50 * multiplier); c++) {
