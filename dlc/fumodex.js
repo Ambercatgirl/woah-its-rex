@@ -82,7 +82,7 @@ class Fumo {
 		let rarity = 1/this.getBaseRarity()
 		rarity *= getFishingPower()
 		rarity *= baitBoost(this)
-		if(player.skills[19] && currentActiveEvent !== undefined) rarity *= events[currentActiveEvent.name].boost * 10
+		if(player.skills[19] && currentActiveEvent !== undefined) rarity *= getEventBoost(currentActiveEvent.name)
 		return rarity
 	}
 	getVariant(){
@@ -97,14 +97,19 @@ class Fumo {
 		playerFumo[fumoStats.found] += 1
 		if(playerFumo[fumoStats.found] === 1 && player.activeBait === "unfound") createGenerationProbabilities()
 		playerFumo[fumoStats.xp] += 10 * variant * 1.5 ** player.skills[26] * shopBoost("fumo xp")
-		//level formula, that is 5000*(3^level*1.05) (subject to be changed)
-		if(playerFumo[fumoStats.level]<10 && playerFumo[fumoStats.xp] > 5000 * (3 ** (playerFumo[fumoStats.level]*1.05))){
+		if(this.levelProgress() > 1){
 			this.levelUp()
 		}
 		if(doubleCatch && rodTier() >= 6 && Math.random() < 0.25){
 			const others = fumos.all.filter(fumo => fumo.tier === this.tier && fumo !== this)
 			if(others.length) others[Math.floor(Math.random() * others.length)].addFumo(variant, false)
 		}
+	}
+	levelProgress(){
+		const playerFumo = player.fumos[this.name]
+		if(playerFumo[fumoStats.level] >= 10) return 1
+		//level formula, that is 5000*(3^level*1.05) (subject to be changed)
+		return playerFumo[fumoStats.xp] / (5000 * (3 ** (playerFumo[fumoStats.level]*1.05)))
 	}
 	levelUp(){
 		let playerFumo = player.fumos[this.name]

@@ -1872,6 +1872,9 @@ function getCurrentEventOre() {
     if (currentActiveEvent === undefined) return;
     return events[currentActiveEvent.name].ore;
 }
+function getEventBoost(name) {
+    return events[name].boost * (player.skills[19] ? 10 : 1);
+}
 function rollEvent() {
     let arr = Object.keys(events);
     arr.sort((a,b)=>events[arr[a]].rate-events[arr[b]].rate)
@@ -1948,7 +1951,7 @@ function updateEventActions() {
     if (!player.gears["gear45"]) {get("actionCooldown").textContent = "Craft Event Manager To Use Buttons!"; hideEventOptions();}
     else showEventOptions();
     if (currentActiveEvent !== undefined) {
-        get("eventStats").textContent = `${Math.round(events[currentActiveEvent.name].boost*100)/100}x Boost, ${msToTime(currentActiveEvent.removeAt - Date.now())} Duration`
+        get("eventStats").textContent = `${Math.round(getEventBoost(currentActiveEvent.name)*100)/100}x Boost, ${msToTime(currentActiveEvent.removeAt - Date.now())} Duration`
     } else {
         get("eventStats").textContent = "No Active Event!";
     }

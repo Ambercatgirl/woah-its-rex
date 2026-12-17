@@ -304,7 +304,7 @@ function completeQuest(){
 	
 	if(thisOre.normalAmt >= thisQuest.amount){
 		//yay quest is completed :DDD
-		//thisOre.normalAmt -= thisQuest.amount
+		thisOre.normalAmt -= thisQuest.amount
 		inventoryObj[thisQuest.ore] = 0 //updates inventory
         
 		player.john.questsCompleted.push(thisQuest.order)

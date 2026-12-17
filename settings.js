@@ -662,7 +662,7 @@ function createEventCards(world, button) {
 			document.getElementsByClassName("eventDuration")[0].innerHTML =
 				"Duration: " + msToTime(events[i].duration);
 			document.getElementsByClassName("eventEffect")[0].innerHTML =
-				"Ore boost: x" + events[i].boost;
+				"Ore boost: x" + Math.round(getEventBoost(i)*100)/100;
 			if (events[i].specialText !== "N/A")
 				document.getElementsByClassName("eventSideEffect")[0].innerHTML =
 					"Side effect: " + events[i].specialText;
@@ -1373,6 +1373,8 @@ function updateLoungeStats() {
         if (o !== undefined) get("updateLastOre").textContent = `Last Ore Spawned: ${o}`;
         let e = getCurrentEventOre();
         get("updateEvent").textContent = `Current Event: ${e === undefined ? "N/A" : e}`;
+        get("updateFumoPower").textContent = getFishingPower() > 1 ? `${formatNumber(getFishingPower(), 2)}x Fumo Power` : "";
+        get("updateFumoFortune").textContent = getFishingFortune() > 1 ? `${formatNumber(getFishingFortune(), 2)}x Fumo Fortune` : "";
     }
 }
 function deleteMilestoneElements() {

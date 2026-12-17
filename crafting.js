@@ -1703,6 +1703,7 @@ function craftOre() {
         }
         for (let i = 0; i < recipe["result"].length; i++) {
             playerInventory[recipe["result"][i]["ore"]]["normalAmt"] += (recipe["result"][i]["amt"] * recipe["multiplier"]);
+            playerInventory[recipe["result"][i]["ore"]]["foundAt"] ??= Date.now();
             inventoryObj[recipe["result"][i]["ore"]] = 0;
         }
     }

@@ -148,6 +148,7 @@ function openFumodex(tab=null){
 		thisCard.getElementsByClassName("fumo-tier")[0].textContent = "Tier "+fumo.tier
 		thisCard.getElementsByClassName("fumo-rarity")[0].textContent = "one in "+formatNumber(fumo.getBaseRarity())
 
+		thisCard.getElementsByClassName("fumo-xp-bar")[0].firstElementChild.style.width = Math.min(1, fumo.levelProgress())*100+"%"
 		thisCard.onclick = ()=>{flipFumoCard(thisCard)}
 		get("fumo-card-container").append(thisCard)
 	}

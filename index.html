@@ -61,7 +61,7 @@
                 <td id="loungeMenuLocation">
                     <div id="loungeGameSettings" style="display: none;">
                         <div class="inputAndButton">
-                            <button class="stopOnRareButton" onclick="changeStopOnRare(this)" id="stopOnRare" style="background-color: #6BC267;">Stop On Rare</button>
+                            <button class="stopOnRareButton" onclick="changeStopOnRare(this)" id="stopOnRare" title="stops automining when you find an ore of the tiers you pick" style="background-color: #6BC267;">Stop On Rare</button>
                             <button class="stopOnRareSelector" onclick="toggleStopRareList()" id="stopOnRareDisplay">Show Tiers</button>
                             <div id="stopOnRareList" style="display: none;">
                                 <span class="stopOnRareTierDivider"></span>
@@ -82,7 +82,7 @@
                             </div>
                         </div>
                         <div class="inputAndButton" id="spawnMessageHolder">
-                            <button class="gameSetting" onclick="toggleSpawnMessageList()" id="changeSMrarityDisplay">Show Spawn Message Tiers</button>
+                            <button class="gameSetting" onclick="toggleSpawnMessageList()" id="changeSMrarityDisplay" title="pick which tiers show up in the ore log at the bottom">Show Spawn Message Tiers</button>
                             <div id="spawnTierList" style="display: none;">
                                 <span class="spawnMessageTierDivider"></span>
                                 <span class="spawnMessageTier" onclick="allowMessage(this.textContent)">Antique</span>
@@ -103,40 +103,40 @@
                         </div>
                         <div class="inputAndButton">
                             <input autocomplete="off" type="text" class="textInput" id="mineCapacitySetter" placeholder="Default: 250000, >= 250">
-                            <button class="inputButton" onclick="updateCapacity(document.getElementById('mineCapacitySetter'))">Update Capacity</button>
+                            <button class="inputButton" title="how many blocks the mine holds before it resets" onclick="updateCapacity(document.getElementById('mineCapacitySetter'))">Update Capacity</button>
                         </div>
                         <div class="inputAndButton">
                             <input autocomplete="off" type="text" class="textInput" id="latestSetter" placeholder="1-999">
-                            <button class="inputButton" onclick="changeLatestMax(document.getElementById('latestSetter'))">Latest Ores Length</button>
+                            <button class="inputButton" title="how many ores the latest ores list shows (1-999)" onclick="changeLatestMax(document.getElementById('latestSetter'))">Latest Ores Length</button>
                         </div>
                         <div class="inputAndButton">
                             <input autocomplete="off" type="text" class="textInput" id="automineUpdate" placeholder="Default: 25, > 0">
-                            <button class="inputButton" onclick="updateAutomineUpdateSpeed(document.getElementById('automineUpdate'))">Change Block Update Speed</button>
+                            <button class="inputButton" title="how often the screen updates in ms, higher is less lag" onclick="updateAutomineUpdateSpeed(document.getElementById('automineUpdate'))">Change Block Update Speed</button>
                         </div>
                         <div class="inputAndButton">
                             <input autocomplete="off" type="text" class="textInput" id="logRarityInput" placeholder="Default: 1, >= 1">
-                            <button class="inputButton" onclick="switchHighRarity(get('logRarityInput'))">Set Minimum Log RNG</button>
+                            <button class="inputButton" title="only logs ores at least this rare" onclick="switchHighRarity(get('logRarityInput'))">Set Minimum Log RNG</button>
                         </div>
-                        <button class="gameSetting toggledOff" onclick="toggleSimulatedRng(this)" id="simulatedRng">Toggle Simulated RNG</button>
-                        <button class="gameSetting toggledOff" onclick="toggleAccurateSpeed(this);" id="toggleAccurateSpeed">Accurate Speed</button>
-                        <button class="gameSetting toggledOn" onclick="switchToIndex(this, 0)" id="invIndex">Travel to layer index on inventory click</button>
-                        <button class="gameSetting toggledOn" onclick="switchToIndex(this, 1)" id="craftIndex">Travel to layer index on crafting click</button>
-                        <button class="gameSetting toggledOff" onclick="switchFont();" id="switchFont">Use Different Emojis (for improper display)</button>
-                        <button class="gameSetting toggledOn" onclick="toggleSpawnEffects(this);" id="spawnEffects">Spawn Effects</button>
+                        <button class="gameSetting toggledOff" onclick="toggleSimulatedRng(this)" id="simulatedRng" title="turns off abilities and calculates what they'd give you, causes comically less lag (for a slight drop in accuracy)">Toggle Simulated RNG</button>
+                        <button class="gameSetting toggledOff" onclick="toggleAccurateSpeed(this);" id="toggleAccurateSpeed" title="helps you reach your max speed with Simulated RNG on">Accurate Speed</button>
+                        <button class="gameSetting toggledOn" onclick="switchToIndex(this, 0)" id="invIndex" title="click an ore in your inventory to see where it spawns">Travel to layer index on inventory click</button>
+                        <button class="gameSetting toggledOn" onclick="switchToIndex(this, 1)" id="craftIndex" title="click an ore in a recipe to see where it spawns">Travel to layer index on crafting click</button>
+                        <button class="gameSetting toggledOff" onclick="switchFont();" id="switchFont" title="turn this on if emojis look broken or missing">Use Different Emojis (for improper display)</button>
+                        <button class="gameSetting toggledOn" onclick="toggleSpawnEffects(this);" id="spawnEffects" title="the effects when a rare ore spawns">Spawn Effects</button>
                         <button class="gameSetting toggledOff" onclick="toggleNyerd(this);" id="toggleNyerd">Nyerd</button>
                         <button class="gameSetting toggledOff" onclick="AFKmode(this);">🤽‍♂️ AFK Mode 🤽‍♂️</button>
                     </div>
                     <div id="loungeAudioSettings" style="display: none;">
                         <div id="musicStuff">
-                            <button id="musicButton" onclick="toggleMusic()">Mute Music</button>
+                            <button id="musicButton" title="if you keep the music on the game runs while tabbed out which lets you also mute the tab" onclick="toggleMusic()">Mute Music</button>
                             <label class="slidecontainer">
                                 <input type="range" min="0" max="100" value="100" onchange="changeMusicVolume(this.value)" id="musicVolume">
                             </label>
                         </div>
                         <div id="musicSettings">
                             <div id="disguisedChillHolder">
-                                <button class="toggleDisplay otherAudio" onclick="enableDisguisedChills();" id="disguisedChills" style="background-color: #FF3D3D; float: left;">Disguised Chills</button>
-                                <button class="toggleDisplay otherAudio" onclick="switchMusicType(this);" id="newMusic" style="background-color: #6BC267; float: right;">Use New Music</button>
+                                <button class="toggleDisplay otherAudio" onclick="enableDisguisedChills();" id="disguisedChills" title="every spawn sound becomes the Antique one" style="background-color: #FF3D3D; float: left;">Disguised Chills</button>
+                                <button class="toggleDisplay otherAudio" onclick="switchMusicType(this);" id="newMusic" title="switches between the new and old music" style="background-color: #6BC267; float: right;">Use New Music</button>
                             </div>
                         </div>
     
@@ -604,10 +604,12 @@
                         <p class="loungeStatisticText" id="updateOreCount">No Ores Yet (Will be Ore Spawn Count: 0-Inf when ores spawn)</p>
                         <p class="loungeStatisticText" id="updateEvent">Current Event: None</p>
                         <p class="loungeStatisticText" id="updateLastOre">Last Ore Spawned: N/A</p>
+                        <p class="loungeStatisticText" id="updateFumoPower"></p>
+                        <p class="loungeStatisticText" id="updateFumoFortune"></p>
                     </div>
                     <div id="loungeSettings">
-                        <button class="loungeSettingButton" onclick="toggleUpdates(this)">Update Elements</button>
-                        <button class="loungeSettingButton" onclick="toggleUnused(this)">Delete Unused Elements</button>
+                        <button class="loungeSettingButton" onclick="toggleUpdates(this)" title="makes the lounge stats keep updating">Update Elements</button>
+                        <button class="loungeSettingButton" onclick="toggleUnused(this)" title="removes stuff you can't see onscreen for slightly less lag">Delete Unused Elements</button>
                     </div>
                 </td>
             </tr>
@@ -634,7 +636,7 @@
                 <button id="resetMine" class="topButtons" onclick="toSurface()">To Surface</button>
                 <button id="settings" class="topButtons" onclick="toggleLounge()">Lounge</button>
             </div>
-            <div id="mineResetProgress">
+            <div id="mineResetProgress" title="how full the mine is (resets at 100%)">
                 <span id="resetNumber"></span>
                 <div id="resetProgressBar">
                     <span id="resetPercent"></span>
@@ -824,7 +826,7 @@
                     <button onclick="switchMovementType()" id="switchMovementType" class="secondaryButton">Mining: Auto</button>
                     <button onclick="switchDistance(1)" class="secondaryButton"id="meterDisplay" oncontextmenu="{switchDistance(-1); return false;}">🟫 1,000m</button>
             </div>
-            <div id="topMessageHolder">
+            <div id="topMessageHolder" title="spawn messages and events show up here.">
                 <div id="topMessages">
                     All Messages Appear Here!
                 </div>
@@ -977,7 +979,7 @@
                 </button>
                 <button class="bottomButton" style="background-image:url('media/radar.gif');" onclick="toggleSideMenu('oreTrackerHolder')"></button>
                 <button class="bottomButton" style="background-image:url('media/placer.png');" id="toggleOrePlacer" title="Ore Placer: places ores you have in the mines (cosmetic)" onclick="togglePlacement()"></button>
-                <button class="bottomButton" style="background-image:url('media/offlineProgress.png');" id="toggleOfflineProgress" onclick="toggleSideMenu('offlineHolder')"></button>
+                <button class="bottomButton" style="background-image:url('media/offlineProgress.png');" id="toggleOfflineProgress" title="about 5x worse than leaving the game open" onclick="toggleSideMenu('offlineHolder')"></button>
                 <button class="bottomButton" style="background-image:url('media/eventStuff.png');" id="eventOptionManager" onclick="toggleSideMenu('eventActionHolder')"></button>
                 <button class="bottomButton" id="displayPowerups" onclick="toggleSideMenu('powerupHolder')">Powerups</button>
             </div>
@@ -1008,10 +1010,10 @@
             </div>
         <div class="col-3"> 
             <div id="invVariantHolder">
-                <button class="inventoryVariantButton selectedInventory" onclick="switchInventory(0)">🟫</button>
-                <button class="inventoryVariantButton" onclick="switchInventory(1)">⚡️</button>
-                <button class="inventoryVariantButton" onclick="switchInventory(2)">☢️</button>
-                <button class="inventoryVariantButton" onclick="switchInventory(3)">💥</button>
+                <button class="inventoryVariantButton selectedInventory" onclick="switchInventory(0)" title="normal ores">🟫</button>
+                <button class="inventoryVariantButton" onclick="switchInventory(1)" title="electrified: 1 in 50 ores, can be converted into 5 normal ores">⚡️</button>
+                <button class="inventoryVariantButton" onclick="switchInventory(2)" title="radioactive: 1 in 250 ores, can be converted into 10 normal ores">☢️</button>
+                <button class="inventoryVariantButton" onclick="switchInventory(3)" title="explosive: 1 in 500 ores, can be converted into 30 normal ores">💥</button>
             </div>
             <div id="inventoryDisplay">
                 <table id="inventory" class="inventoryHolder" style="display:block;"></table>
@@ -1084,6 +1086,7 @@
                             <div class="fumo-name">Yuyuko Saigyouji</div>
                             <div class="fumo-level">0</div>
                             <img class="fumo-image" src="">
+                            <div class="fumo-xp-bar"><div></div></div>
                         </div>
                         <div class="fumo-card-back">
                             <div class="fumo-name">Yuyuko Saigyouji</div>

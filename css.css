@@ -5617,6 +5617,19 @@ background-size: 100%;
   border: 1px solid black;
   border-radius: 50%;
 }
+.fumo-xp-bar {
+  position: absolute;
+  bottom: 6px;
+  left: 8%;
+  width: 84%;
+  height: 10px;
+  background-color: white;
+  border: 2px solid #000;
+}
+.fumo-xp-bar > div {
+  background-color: green;
+  height: 100%;
+}
 .fumo-card img {
   max-width: 100%;
   max-height: 70%;

@@ -1212,7 +1212,7 @@ function applyLuckToLayer(layer, luck) {
 		
         if (player.powerupVariables.currentChosenOre.ore === layer[i])
             layerluck *= 1.5;
-        if (currentActiveEvent !== undefined) if (layer[i] === events[currentActiveEvent.name].ore) layerluck *= events[currentActiveEvent.name].boost;
+        if (currentActiveEvent !== undefined) if (layer[i] === events[currentActiveEvent.name].ore) layerluck *= getEventBoost(currentActiveEvent.name);
 		let listEntry = oreList[layer[i]]?oreList[layer[i]] : fumos.byName[layer[i]].generateListEntry()
 		
 
