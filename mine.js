@@ -246,7 +246,7 @@ const generateBlock = function(location, wbm) {
     mine[location["Y"]][location["X"]] = blockToGive;
 }
 function canInfinityCollect() {
-    return (currentWorld < 2 && (player.gears["gear3"] || player.gears["gear17"])) || (currentWorld === 2 && player.gears["gear17"]);
+    return player.gears["gear17"] || (currentWorld < 2 && player.gears["gear3"]);
 }
 const bulkGenerate = function(y, amt, caveInfo, fromOffline) {
     if(player.gears["ring_of_fire"])amt *= Math.max(verifiedOres.getCaveLuck()/100, 1)

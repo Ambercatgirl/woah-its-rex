@@ -100,9 +100,9 @@ function jimHelpMe() {
 		fumodex: "the fumodex keeps track of every fumo youve found, split into music, gacha, and touhou. the circle above a fumo shows its level, which increases when you collect it",
 		skills: "the skill tree has upgrades, you unlock more skills once you hit levels on the skills before them (they cost fumos)",
 		paths: "personally i wouldnt touch that 😨😨😨 but it lets you switch between which fumo path (music, touhou, gacha) you can get, you can increase active paths with the skill tree",
-		stats: "theres many stats for finding fumos out in the wild, we have: fumo fortune (+1% chance for double drops, at 100 its +1% for triple, and so on), fumo power (its just luck), fumo speed (its just speed), and higher tier rods give you abilities like normal pickaxes",
+		stats: "theres many stats for finding fumos out in the wild, we have: fumo fortune (+1% chance for double drops, at 100 its +1% for triple, and so on), fumo power (its just luck), fumo speed (its just speed), and higher tier rods give you extra stats",
 		shop: "my lovely small buisness where you can sell me your fumos and bait for cash 💰💰💰 and then spend ALL of it on bait (1000 of each a day) and better fishing rods (you need a skill first) everything is final no refunds 🤑🤑🤑🤑🤑🤑",
-		bait: "bait makes some fumos way easier to catch pick one in the inventory tab (in my shop) and every fumo that matches it (like blonde hair) gets boosed, if the bait you have is rarer you get a BIGGER boost (1.5x for common up to 10x for mythic), it get used up when you catch something, unfound bait goes after fumos you have never seen 👀👀👀👀👀👀👀👀 you can find bait by BUYING IT from me 😇😇😇😇😇 (or by fishing)"
+		bait: "bait makes some fumos way easier to catch pick one in the inventory tab (in my shop) and every fumo that matches it (like blonde hair) gets boosed, if the bait you have is rarer you get a BIGGER boost (1.5x for common up to 10x for mythic), it get used up when you spawn something, unfound bait goes after fumos you have never seen 👀👀👀👀👀👀👀👀 you can find bait by BUYING IT from me 😇😇😇😇😇 (or by fishing)"
 	}
 	if (player.skills[28]) helpTopics.house = () => player.john.houseBought ? "thank you for paying my retirement plan ten-fold 😱😱🐈🐈🥳🥳😱🥳🥳🥳🐈🤣🤣🤣" : "ive finally got my AWESOME revenge on john by MAKING him and all of his FRIENDS homeless 🥳🥳🥳🤣🤣🥳🤣🤣🤣 i sure hope NO one buys it from the shop 👀👀👀👀👀👀👀👀"
 
@@ -139,13 +139,14 @@ function openFumodex(tab=null){
 		thisCard.removeAttribute("id")
 		const fumoName = fumo.name.replace(/_/g, " ")
 		const fumoLevel = player.fumos[fumo.name][fumoStats.level]
-		let layerOre = layerList[fumo.layer[0]].at(-1)
-		const fumoLocation ="found in "+ (oreList[layerOre].hasImage ? `<img src="${oreList[layerOre].src}">` : layerOre)
+		const layerOres = [...new Set(fumo.layer.map(layer => layerDictionary[layer].layerMat))]
+		const fumoLocation ="found in "+ layerOres.map(ore => oreList[ore].hasImage ? `<img src="${oreList[ore].src}">` : ore).join(" and ")
 		for (const name of thisCard.getElementsByClassName("fumo-name")) name.textContent = fumoName
 		for (const level of thisCard.getElementsByClassName("fumo-level")) level.textContent = fumoLevel
 		thisCard.getElementsByClassName("fumo-image")[0].src = `media/fumo_fishing/${this.tab}/${fumo.name}.webp`
 		for (const location of thisCard.getElementsByClassName("fumo-location")) location.innerHTML = fumoLocation
 		thisCard.getElementsByClassName("fumo-tier")[0].textContent = "Tier "+fumo.tier
+		thisCard.getElementsByClassName("fumo-rarity")[0].textContent = "one in "+formatNumber(fumo.getBaseRarity())
 
 		thisCard.onclick = ()=>{flipFumoCard(thisCard)}
 		get("fumo-card-container").append(thisCard)
@@ -157,7 +158,8 @@ function openFumodex(tab=null){
 function closeFumodex(){
 	get("fumodex").style.display="none"
 	jim.fumodexOpen = false
-	jimSay(`by the way have you seen my hat and my polo ball they got stolen recently`)
+	const missing = [!player.skills[13] && "my hat", !player.skills[25] && "my polo ball"].filter(Boolean)
+	if(missing.length) jimSay(`by the way have you seen ${missing.join(" and ")} ${missing.length > 1 ? "they" : "it"} got stolen recently`)
 }
 
 function openSkillTree(){
@@ -191,7 +193,7 @@ function openPathSelect(open=true){
 		for(let i=0; i<3; i++){
 			let desc = document.createElement("td")
 			desc.innerHTML = `
-			<div>Path tier: ${player.upgrades2.fishing_rod.fumoPath[i]}</div>
+			<div>${fumos.pathNames[i]} path</div>
 			<div>total fumos found on this path: ${countFumos(fumos.pathNames[i])}</div>
 			<div class="fumo-path-${player.activePath[i]?'enabled">ON':'disabled">OFF'}</div>
 			`

@@ -133,7 +133,7 @@ function init() {
     }
     
     if(player.gears["ring_of_time"]){
-        pickaxeStats.pickaxe27.canMineIn.push(1.2, 2, 0.9)
+        pickaxeStats.pickaxe27.canMineIn.push(1.2, 2, 0.9, 3)
         verifiedOres.checkPickaxe()
     }
     verifiedOres.setupCompletionCounter()

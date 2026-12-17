@@ -2793,7 +2793,7 @@ const milestoneList = {
             connector: [],
             element: undefined
         },
-        "acp1.11" : {
+        "acp1.11.1" : {
             title: "hehe teleporting",
             description: "Teleport to World Two with Coronary Equipped.\r\nMine 🩷",
             check: function() {

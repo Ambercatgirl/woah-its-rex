@@ -279,7 +279,7 @@ class secureLogs {
     }
     checkCaves() {
         const canSpawnNormally = pickaxeStats[player.stats.currentPickaxe].canSpawnCaves.includes(currentWorld);
-        if (currentWorld < 2 && canSpawnNormally) this.#canGenCaves = true;
+        if ((currentWorld < 2 || currentWorld === 3) && canSpawnNormally) this.#canGenCaves = true;
         else if (currentWorld === 2 && canSpawnNormally && player.gears["gear14"]) this.#canGenCaves = true;
         else this.#canGenCaves = false;
     }
@@ -460,7 +460,8 @@ const worlds = {
     1.1: "SR1",
     1.2: "WW",
     2: "W2",
-    0.9: "Galactica"
+    0.9: "Galactica",
+    3: "John's House"
 }
 function serverWebhook(log, mined, key) {
     const logObj = {

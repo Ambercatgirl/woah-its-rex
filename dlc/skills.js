@@ -237,6 +237,7 @@ class Skill {
 		getFishingFortune(true)
 		decideOnWhatJimShouldLookLike()
 		updateAllLayers()
+		if(player.stats.currentPickaxe === "fishing_pole") updateSpeed()
 		get("jimPhoneButton").style.display = player.skills[21] ? "flex" : "none"
 	}
 	lock() {
@@ -472,7 +473,7 @@ new Skill({
 new Skill({
 	id: 16,
 	name: "cooler rod",
-	description: "increases how cool your rod looks, which also gives it stat upgrades",
+	description: "increases how cool your rod looks (after buying it from jim!), which also gives it stat upgrades",
 	maxLevel: 5,
 	cost: [
 		{"Hitori_Gotoh": 420, "Nijika_Ijichi": 420, "Ryo_Yamada": 420},

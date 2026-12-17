@@ -1266,7 +1266,7 @@ function craftPickaxe(item) {
     if (player.gears["gear24"]) get("allowAutoPowerup").style.display = "block";
     if (player.gears["gear45"]) showEventOptions();
     else hideEventOptions();
-    if(player.gears["ring_of_time"])pickaxeStats.pickaxe27.canMineIn = [1, 1.1, 1.2, 2, 0.9]
+    if(player.gears["ring_of_time"])pickaxeStats.pickaxe27.canMineIn = [1, 1.1, 1.2, 2, 0.9, 3]
     if(player.gears["phone"])get("phoneButton").style.display = "flex"
 	updateActiveRecipe();
     utilitySwitchActions();
@@ -2243,7 +2243,7 @@ const pickaxeStats = {
         rate: 500,
         src : "⛏️",
         doAbility: function(x, y) {pickaxeAbility27(x, y)},
-        canSpawnCaves:[1, 1.1, 1.2, 2, 0.9],
+        canSpawnCaves:[1, 1.1, 1.2, 2, 0.9, 3],
         canMineIn:[1, 1.1],
         tier: 8,
         icon: "",
@@ -2569,7 +2569,7 @@ const gearInformation = {
         tier: 0,
     },
     "ring_of_fire" : {
-        effect:"Cave lucks boosts cave and ability size at reduced rate (1 + cave luck/100) +1<br><i>It's so hot here...</i>",
+        effect:"Multiplies cave and ability size by cave luck/100<br><i>It's so hot here...</i>",
         tier: 14,
     },
     "heirloom": {

@@ -172,21 +172,10 @@ const johnContributions = [
 	"john made $loser use 7-3 stacking in tetris without telling them about t parity",
 	"john taught $winner how to surge farm with all spin",
 	"https://drive.google.com/file/d/1rxOZqcaApCmi08LSl5801kHEERCVlzaG/view?usp=sharing john enabled this on $loser's fleet's computers (catbox didnt work)",
-	"",
-	"",
-	"",
-	"yuri on ice but its john on water and $loser is the other guy and they are doing a naval battle instead of figure skating (i have never watched yuri on ice)",
 	"john called over his good buddy jim and jim was really mad because someone stole their water polo hat so they took out their anger on $loser's crew",
 	"john didn't do anything, but $loser's crew got demotivated just by thinking about how much work john put into the event page",
 	"palantir owns all of $loser's info (john kindly asked for them to do that), this didnt really help in the battle but still",
-	"",
-	"",
-	"",
-	"",
-	"",
-	"",
-	"",
-	"", 
+	"jim got $loser to forget to upgrade their fishing rod tier"
 ]
 
 
@@ -4408,7 +4397,7 @@ new navalEvent('Deutschland incident','Thirty-one aboard the Deutschland are kil
 new navalEvent('Bombardment of Almería','Retaliation for attack on Admiral Scheer','Germans (Admiral Scheer)','Spanish Republicans')
 new navalEvent('Action of 7 July','Liberte is captured','Spanish Nationalists (Almirante Cervera)','French (Liberte)')
 new navalEvent('Action of 14 July','Molton seized off Santander','Spanish Nationalists (Almirante Cervera and Galerna)','British (Molton and Royal Oak)')
-new navalEvent('Battle of Shanghai','In the Yangtze River; Japanese capture Shanghai[8]','Japanese','Chinese')
+new navalEvent('Battle of Shanghai','In the Yangtze River; Japanese capture Shanghai','Japanese','Chinese')
 new navalEvent('Action of 15 August','George W. McKnight is disabled','Italians (Freccia)','Panamanians (George W. McKnight)')
 new navalEvent('Action of 11 August 1937','Campeador is sunk','Italians (Saetta)','Spanish Republicans (Campeador)')
 new navalEvent('Action of 31 August','Timiryazev is sunk','Italians (Turbine)','Soviets (Timiryazev)')
@@ -4772,7 +4761,11 @@ new navalEvent('First Battle of Quảng Trị','Americans engage in tank and art
 new navalEvent('Operation Pocket Money','Americans successfully blockade North Vietnamese at Hai Phong','Americans under Cooper','North Vietnamese')
 new navalEvent('Battle of Latakia','','Israelis under Barkai','Syrians')
 new navalEvent('Battle of Marsa Talamat','Egyptian patrol boat sunk','Israelis','Egyptians under Zikry')
-new navalEvent('Battle of Latakia','','Syrians','Israelis under Barkai')
+new navalEvent(
+	"Battle of Jutland",
+	"Biggest battleship battle of World War One; both sides claim victory but the Germans mostly stay in port after",
+	"British under Jellicoe and Beatty","Germans under Scheer and Hipper"
+)
 new navalEvent('Battle of the Paracel Islands','Chinese take full control of the Paracels Islands','Chinese','Vietnamese')
 new navalEvent('Battle of Pentemili beachhead','Two Cypriot torpedo boats are sunk trying to intercept Turkish amphibious assault','Turkish','Cypriots')
 new navalEvent('East Sea Campaign','Series of clashes that led to the North Vietnamese capture of the Spratly Islands','South Vietnamese under Chung','North Vietnamese and Viet Cong')
@@ -4824,29 +4817,85 @@ new navalEvent(
 	"Spanish Nationalists (Canarias)","Spanish Republicans and Basques"
 )
 new navalEvent('Attack on the Albatros','No casualties','Spanish Republicans','Germans (Albatros)')
-new navalEvent('Deutschland incident','','Germans (Deutschland)','Thirty-one aboard the Deutschland are killed and 74 are injured')
-new navalEvent('Bombardment of Almería','','Spanish Republicans','Retaliation for attack on Admiral Scheer')
-new navalEvent('Action of 7 July','','French (Liberte)','Liberte is captured')
-new navalEvent('Action of 14 July','','British (Molton and Royal Oak)','Molton seized off Santander')
-new navalEvent('Battle of Shanghai','In the Yangtze River; Japanese capture Shanghai','Japanese','Chinese')
+new navalEvent(
+	"Battle of Hampton Roads",
+	"First ever battle between ironclads; nobody sinks the other but the blockade holds",
+	"Union (Monitor)","Confederates (Virginia)"
+)
+new navalEvent(
+	"Battle of Riachuelo",
+	"Paraguayan surprise attack on the Paraná River fails",
+	"Brazilians under Barroso","Paraguayans under Meza"
+)
+new navalEvent(
+	"Battle of Angamos",
+	"Huáscar is captured",
+	"Chileans","Peruvians under Grau (Huáscar)"
+)
+new navalEvent(
+	"Battle of Iquique",
+	"Esmeralda is rammed and sunk",
+	"Peruvians under Grau (Huáscar)","Chileans under Prat (Esmeralda)"
+)
+new navalEvent(
+	"Battle of Punta Gruesa",
+	"Independencia runs aground while chasing the much smaller Covadonga",
+	"Chileans under Condell (Covadonga)","Peruvians under Moore (Independencia)"
+)
 new navalEvent('Battle of Cape Cherchell','','Spanish Nationalists (Baleares)','Spanish Republicans under Buiza')
-new navalEvent('Action of 22 January','','Estonians (Juss)','Juss is captured')
+new navalEvent(
+	"Battle of Manila Bay",
+	"The Spanish squadron is destroyed in a single morning",
+	"Americans under Dewey","Spanish under Montojo"
+)
 new navalEvent('Battle of Cape Palos','','Spanish Republicans under González','Spanish Nationalists (Baleares)')
 new navalEvent('Sinking of the Lena','','Spanish Nationalists (General Mola)','Greeks (Lena)')
 new navalEvent('Capture of the Stepanov','','Spanish Nationalists (Canarias)','Soviets (Skvortzov Stepanov)')
 new navalEvent('Battle of Durrës','','Italians under Sportiello','Albanians under Ulqinaku')
 new navalEvent('Battle of Danzig Bay','','Germans','Polish')
-new navalEvent('Battle of Hel','','Polish under Steyer','All Polish ships are sunk or captured')
+new navalEvent(
+	"Battle of Santiago de Cuba",
+	"The Spanish squadron is destroyed while trying to escape the harbor",
+	"Americans under Sampson and Schley","Spanish under Cervera"
+)
 new navalEvent('Battle of the Atlantic','','Allies','Germans and Italians')
 new navalEvent('Battle of the Heligoland Bight','','Germans under Schumacher','British')
-new navalEvent('Preceding Battle of Narvik','','Norwegians (Norge and Eidsvold)','Norwegian coastal defense ships are sunk')
-new navalEvent('Battle of Drøbak Sound','','Germans (Blücher)','Blücher is sunk near Oscarsborg Fortress')
-new navalEvent('Battle of Horten Harbour','','Germans under Strelow and Wilcke (Emden)','Norwegians')
+new navalEvent(
+	"Battle of Sinop",
+	"The Ottoman squadron is destroyed by explosive shells",
+	"Russians under Nakhimov","Ottomans under Osman Pasha"
+)
+new navalEvent(
+	"Battle of the Yalu River",
+	"Five Chinese ships are lost",
+	"Japanese under Itō","Chinese under Ding Ruchang"
+)
+new navalEvent(
+	"Battle of Weihaiwei",
+	"The Beiyang Fleet surrenders",
+	"Japanese under Itō and Ōyama","Chinese under Ding Ruchang"
+)
 new navalEvent('Battle of Kristiansand','','Germans (Karlsruhe and Seattle)','Norwegians')
-new navalEvent('Capture of Arendal','','Germans (Greif)','Norwegians under Holthe (Jo)')
-new navalEvent('First Battle of Narvik','','British','Germans')
-new navalEvent('Sinking of the Rio de Janeiro','','Polish (Orzel)','Germans (Rio de Janeiro)')
-new navalEvent('Second Battle of Narvik','','British under Whitworth (Warspite)','Germans under Bey')
+new navalEvent(
+	"Battle of Pungdo",
+	"The troopship Kowshing is sunk",
+	"Japanese under Tsuboi","Chinese"
+)
+new navalEvent(
+	"Battle of Fuzhou",
+	"The Fujian Fleet is destroyed",
+	"French under Courbet","Chinese"
+)
+new navalEvent(
+	"Battle of Shipu",
+	"Torpedo launches attack a Chinese frigate at night",
+	"French under Courbet","Chinese"
+)
+new navalEvent(
+	"Battle of Cherbourg",
+	"Alabama is sunk off the coast of France",
+	"Union under Winslow (Kearsarge)","Confederates under Semmes (Alabama)"
+)
 new navalEvent(
 	"Convoy HX 49",
 	"Three British merchant ships are sunk",
@@ -4864,7 +4913,11 @@ new navalEvent(
 	"British & Australians under Cunningham","Italians under Iachino"
 )
 new navalEvent('Raid on Constanța','','Romanians and Germans','Soviets under Oktyabrskiy')
-new navalEvent('Action of 26 June','','Romanians','Soviets')
+new navalEvent(
+	"First Battle of Memphis",
+	"The Confederate river fleet is destroyed while the people of Memphis watch",
+	"Union under Davis and Ellet","Confederates under Montgomery"
+)
 new navalEvent('Action of 9 July','','Romanians','Soviets')
 new navalEvent('Operation München','','Romanians & Germans (air support) under Macellariu (Mihail Kogălniceanu)','Soviets under Oktyabrskiy')
 new navalEvent('Soviet evacuation of Tallinn','','Germans and Finnish','Soviets under Tributs')
@@ -4876,10 +4929,26 @@ new navalEvent('Battle of Cape Bon','','British and Dutch','Italians under Tosca
 new navalEvent('Convoy SC 67','','British, Canadians, & Norwegians','Germans under Dönitz')
 new navalEvent('Battle of Makassar Strait','','Japanese under Tsukahara','Americans and Dutch under Doorman')
 new navalEvent('Battle of the Java Sea','','Japanese under Takagi','Allies (Americans, British, Australians, & Dutch) under Doorman')
-new navalEvent('Sinking of the Langley','','Japanese','Americans (Langley)')
-new navalEvent('Battle of Sunda Strait','','Japanese','Americans, Australians, & Dutch under Waller and Rooks (Houston, Perth and Evertsen)')
-new navalEvent('Second Battle of the Java Sea','','Japanese under Takagi and Takahashi','British and Americans under Gordon (Exeter, Encounter and Pope)')
-new navalEvent('Scuttling of USS Perch','','Japanese','Americans (Perch)')
+new navalEvent(
+	"Battle of Mobile Bay",
+	"Damn the torpedoes, full speed ahead",
+	"Union under Farragut","Confederates under Buchanan"
+)
+new navalEvent(
+	"Battle of Forts Jackson and St. Philip",
+	"The Union fleet runs past the forts and takes New Orleans",
+	"Union under Farragut","Confederates"
+)
+new navalEvent(
+	"Battle of the Head of Passes",
+	"The Union blockade gets chased out of the Mississippi",
+	"Confederates under Hollins","Union under Pope"
+)
+new navalEvent(
+	"Battle of Fort Henry",
+	"The fort surrenders to the gunboats",
+	"Union under Grant and Foote","Confederates under Tilghman"
+)
 new navalEvent('Last Stand of HMAS Yarra','','Japanese','Australians (Yarra)')
 new navalEvent('Operation Harpoon','','Germans & Italians under da Zara','British & Australians under Curteis and Hardy')
 new navalEvent('Convoy JW 51B','','British & Dutch under Tovey, Sherbrooke and Burnett','Germans under Dönitz, Kummetz and Stumpff')
@@ -4887,7 +4956,11 @@ new navalEvent('Battle of the Barents Sea','','British under Sherbrooke and Burn
 new navalEvent('Battle of Kolombangara','','Japanese under Isaki','Americans/New Zealanders under Ainsworth')
 new navalEvent('Naval Battle of Vella Lavella','','Japanese under Ijuin','Americans under Walker')
 new navalEvent('Battle of Sept-Îles','','Germans under Kohlauf','British')
-new navalEvent('Convoy SL 138/MKS 28','','British','Germans under Dönitz')
+new navalEvent(
+	"Battle of Plum Point Bend",
+	"Two Union ironclads are rammed and sunk, but later raised",
+	"Confederates under Montgomery","Union under Davis"
+)
 new navalEvent('Battle of Empress Augusta Bay','','Americans under Merrill and Burke','Japanese unter Omori and Ijuin')
 new navalEvent(
 	"Battle of North Cape",
@@ -4895,22 +4968,70 @@ new navalEvent(
 	"British & Norwegians under Fraser","Germans under Bey"
 )
 new navalEvent('Battle of Ushant','','British, Canadians, & Polish (10th destroyer flotilla)','Germans under von Bechtolsheim (8th destroyer flotilla)')
-new navalEvent('Operation Dragoon','','Germans','Combined Allied fleet launches amphibious assault resulting in Germany\'s withdrawal from most of Southern France')
-new navalEvent('Shin\'yo Maru Incident','','Japanese (Shi\'yo Maru)','Americans sink Shin\'yo Maru, killing 688 Allied POWs')
-new navalEvent('Battle of Leyte Gulf','US invasion of the Philippines produces a decisive battle with the Japanese fleet including four main actions – the Sibuyan Sea, Surigao Straits, off Samar and Cape Engano. First use of Kamikaze tactics by the Japanese.','Americans & Australians under Halsey, Kinkaid, Sprague, Oldendorf and Collins','Japanese under Kurita, Nishimura, Shima, Ozawa and Seki')
+new navalEvent(
+	"Battle of Drewry's Bluff",
+	"Ironclads fail to get past the fort to Richmond",
+	"Confederates","Union under Rodgers (Galena and Monitor)"
+)
+new navalEvent(
+	"Second Battle of Sabine Pass",
+	"A tiny fort with about 46 men stops an invasion fleet",
+	"Confederates under Dowling","Union"
+)
+new navalEvent(
+	"Battle of Galveston",
+	"Harriet Lane is captured and Westfield is blown up by its own crew",
+	"Confederates under Magruder","Union under Renshaw"
+)
 new navalEvent('Sinking of U-864','','British under Launders','Germans under Wolfram (U-864)')
-new navalEvent('Battle of Okinawa','','Japanese under Toyoda and Ōru (Yamato)','The Japanese lose their last significant naval force; large scale systematic kamikaze operations conducted by Japanese air forces')
-new navalEvent('Operation Kikusui','','Japanese under Ugaki','Kamikaze campaign against Allied warships begins')
+new navalEvent(
+	"Sinking of USS Housatonic",
+	"First warship ever sunk by a submarine; the submarine never makes it back either",
+	"Confederates (H. L. Hunley)","Union (Housatonic)"
+)
+new navalEvent(
+	"Battle of Port Royal",
+	"The Confederates abandon both forts",
+	"Union under Du Pont","Confederates under Drayton"
+)
 new navalEvent('Battle of Guningtou','','Taiwanese','Chinese')
-new navalEvent('Battle of Chumonchin Chan','','United Nations','US and British cruisers intercept Korean People\'s Navy convoy')
+new navalEvent(
+	"Battle of Elizabeth City",
+	"The Mosquito Fleet is destroyed",
+	"Union under Rowan","Confederates under Lynch"
+)
 new navalEvent('Battle of Haeju','','United Nations','North Koreans')
-new navalEvent('Battle of Incheon','','South Korea and United Nations','North Koreans')
-new navalEvent('USS Walke incident','','North Koreans','Americans (Walke)')
+new navalEvent(
+	"Battle of Solebay",
+	"The Dutch surprise the allied fleet and stop a planned invasion",
+	"Dutch under de Ruyter","English and French under the Duke of York"
+)
+new navalEvent(
+	"Battle of Artemisium",
+	"The Greeks withdraw after hearing about Thermopylae",
+	"Persians","Greeks under Eurybiades and Themistocles"
+)
 new navalEvent('Battle of the Buzz Saw','','Americans (O\'Brien, Blue, Alfred A. Cunningham and Frank E. Evans)','North Koreans')
-new navalEvent('Sinking of ROCS Tai Ping','','Chinese Communists','Chinese Nationalists (Tai Ping)')
-new navalEvent('Battle of Dongding Island','','Chinese','Taiwanese prevent Chinese from landing on Dongding Island; one Taiwanese landing ship is sunk, while another is damaged')
-new navalEvent('Naval Action at Diu','Vega sunk ','Indians (Delhi)','Portuguese (Vega)')
-new navalEvent('El Porteñazo','Rebellion Venezuelan warships exchange fire on loyalist positions ','Venezuelan government','Venezuelan military rebels')
+new navalEvent(
+	"Battle of Miyako Bay",
+	"The rebels try to steal the ironclad Kōtetsu and fail",
+	"Imperial Japanese (Kōtetsu)","Republic of Ezo (Kaiten)"
+)
+new navalEvent(
+	"Battle of Porto Bello",
+	"Six ships take the town",
+	"British under Vernon","Spanish"
+)
+new navalEvent(
+	"Battle of Flamborough Head",
+	"Serapis is captured while Bonhomme Richard sinks",
+	"Americans and French under Jones (Bonhomme Richard)","British under Pearson (Serapis)"
+)
+new navalEvent(
+	"Battle of Lake Maracaibo",
+	"Helps seal the independence of Venezuela",
+	"Gran Colombia under Padilla","Spanish under Laborde"
+)
 new navalEvent('Battle of the Taku Forts','Chinese coastal forts are bombarded and captured','Eight-Nation Alliance','Chinese')
 new navalEvent('Battle between Panther and Crete-à-Pierrot','Crête-à-Pierrot is sunk','German Navy (Panther)','Haitian rebels (Crête-à-Pierrot)')
 new navalEvent('Battle of Chemulpo Bay','Varyag is scuttled','Japanese under Uryū','Russians under Rudnev (Varyag)')
@@ -4931,8 +5052,16 @@ new navalEvent('Naval Battle of Lemnos','','Greeks under Kountouriotis','Ottoman
 new navalEvent('Romanian landings in Bulgaria','Results in the Treaty of Bucharest','Romanians under Sebastian','Bulgarians')
 new navalEvent('First Battle of Topolobampo','Constitutionalists forced to retreat','Huertistas','Constitutionalists')
 new navalEvent('Third Battle of Topolobampo','Constitutionalist gunboat is sunk ','Huertistas','Constitutionalists')
-new navalEvent('Battle of Veracruz','','Mexicans','United States occupies Veracruz')
-new navalEvent('Fourth Battle of Topolobampo','','Constitutionalists','Constitutionalists raised their sunken gunboat only to have it sunk again')
+new navalEvent(
+	"Battle of Veracruz",
+	"United States occupies Veracruz",
+	"Americans","Mexicans"
+)
+new navalEvent(
+	"Fourth Battle of Topolobampo",
+	"Constitutionalists raised their sunken gunboat only to have it sunk again",
+	"Huertistas","Constitutionalists"
+)
 new navalEvent('U-boat campaign','','Allies','Germans')
 new navalEvent('Pursuit of Goeben and Breslau','Bloodless engagement; British fail to intercept Germans and they escape to Constantinople','Germans under Souchon (Goeben and Breslau)','French and British under Milne, Troubridge and Lapeyrère')
 new navalEvent('Battle of Antivari','French and British force sinks Austrian cruiser in the Adriatic','French and British under Lapeyrère','Austrians under Pachner')
@@ -5001,7 +5130,7 @@ new navalEvent('Action of 17 November','','Americans under Berrien and Carpender
 new navalEvent('Action of 11–12 December','','Germans under Scheer and Heinrich','British under Cavendish and Molteno')
 new navalEvent('USS Monocacy incident','','Americans','Chinese')
 new navalEvent('Battle of Imbros','','British and Greeks','Ottomans and Germans under Paschwitz')
-new navalEvent('Action of 14/15 February','','Germans under Schröder and Heinecke [de]','British under Keyes and Berry')
+new navalEvent('Action of 14/15 February','','Germans under Schröder and Heinecke','British under Keyes and Berry')
 new navalEvent('Invasion of Åland','Foreign forces pushed out of Åland','Soviet Russia, Finnish Reds','German, Swedish, White Russians, & Finnish Whites')
 new navalEvent('Zeebrugge Raid','Failed attempt to scuttle ships in Zeebrugge channel to prevent Germans from reaching open water','Germans under Schröder','British under Jellicoe, Keyes and Bacon')
 new navalEvent('First Ostend Raid','','Germans','British under Lynes and Godsal')
@@ -5024,30 +5153,78 @@ new navalEvent('Raid on Kronstadt','','British under Dobson and Donald','Bolshev
 new navalEvent('Action of 3 May','Le Scarpe is captured','Russians (Krasnaya Zarya)','French (Le Scarpe)')
 new navalEvent('Anzali Operation','Ten White Russian auxiliary cruisers captured; Persian Socialist Soviet Republic established','Bolshevik Russians and Persian Jangalis under Raskolnikov','British and White Russians under Bateman-Champain')
 new navalEvent('Alice Dollar incident','','Americans','Chinese rebels')
-new navalEvent('Battle of Obytichnyi Spit','','Inconclusive: White vs Red Russians','Both sides claim victory')
+new navalEvent(
+	"Battle of Obytichnyi Spit",
+	"Inconclusive; both sides claim victory",
+	"Red Russians","White Russians"
+)
 new navalEvent('Action of 9 January','','French','Bolshevik Russians')
 new navalEvent('Action of 8 February','C-27 is damaged and retreats','Turks (Alemdar)','French (C-27)')
 new navalEvent('Capture of the Upnor','Upnor, which is carrying weapons, is captured','Irish Republican Army (Warrior)','British (Upnor)')
 new navalEvent('Battle of Tarapacá','Colombians bombard Peruvian river defenses ','Colombians','Peruvians')
-new navalEvent('Battle of Dongshan','','Chinese','Taiwanese (Jiang Men and Zhang Jiang)')
-new navalEvent('Battle of East Chongwu','','Chinese','Taiwanese (Lin Huai and Shan Hai)')
-new navalEvent('Battle of Rumani Coast','','Egyptians','Two Egyptian torpedo boats sunk')
+new navalEvent(
+	"Battle of Papudo",
+	"Covadonga is captured",
+	"Chileans under Williams (Esmeralda)","Spanish (Covadonga)"
+)
+new navalEvent(
+	"Battle of Callao",
+	"The Spanish bombard the port; both sides claim victory",
+	"Peruvians under Prado","Spanish under Méndez Núñez"
+)
+new navalEvent(
+	"Battle of Dangpo",
+	"The Japanese ships in the harbor are destroyed",
+	"Koreans under Yi Sun-sin","Japanese"
+)
 new navalEvent('Battle of Đồng Hới','','North Vietnamese','Americans')
-new navalEvent('Operation Pocket Money','','Americans under Cooper','North Vietnamese')
+new navalEvent(
+	"Battle of Angolpo",
+	"Fought two days after Hansan Island",
+	"Koreans under Yi Sun-sin","Japanese under Kuki and Katō"
+)
 new navalEvent('Operation Custom Tailor','','Americans','North Vietnamese')
 new navalEvent('Battle of Baltim','','Israelis','Egyptians')
 new navalEvent('Sinking of the coaster ship St. Bedan','','Irish Republicans','British')
-new navalEvent('Operation Paraquet','','Argentines (Santa Fe)','Santa Fe is severely damaged, sunk and later scuttled')
-new navalEvent('Sinking of the ARA General Belgrano','','Argentines (General Belgrano)','General Belgrano is torpedoed and sunk')
-new navalEvent('Battle of Seal Cove','','Argentines','British')
-new navalEvent('Sinking of SS Atlantic Conveyor','','Argentines','British (Atlantic Conveyor)')
-new navalEvent('Battle of Two Sisters','','British (Glamorgan)','Argentines')
+new navalEvent(
+	"Battle of Daecheong",
+	"A North Korean patrol boat is badly damaged",
+	"South Koreans","North Koreans"
+)
+new navalEvent(
+	"Battle of Cárdenas",
+	"The American torpedo boat Winslow is badly damaged",
+	"Spanish","Americans (Winslow)"
+)
+new navalEvent(
+	"Burning of USS Philadelphia",
+	"The Americans sneak into Tripoli and burn their own captured ship",
+	"Americans under Decatur (Intrepid)","Tripolitanians"
+)
+new navalEvent(
+	"Battle of Vuelta de Obligado",
+	"The fleet breaks through the chains blocking the Paraná River",
+	"British and French","Argentines under Mansilla"
+)
+new navalEvent(
+	"Battle of Kinburn",
+	"One of the first uses of ironclad warships",
+	"British and French","Russians"
+)
 new navalEvent('Sinking of the Raffaello','Raffaello is partially sunk by an Exocet missile while in port in Bushehr','Iraqis','Iranians (Raffaello)')
-new navalEvent('Dahlak Islands Campaign','F-1616 is damaged beyond repair and later scuttled[15]','Eritreans','Ethiopians (F-1616)')
+new navalEvent(
+	"Battle of Lissa",
+	"The Italian flagship Re d'Italia is rammed and sunk",
+	"Austrians under Tegetthoff","Italians under Persano"
+)
 new navalEvent('Battle of Qurah and Umm al Maradim','Four Iraqi warships sunk','Coalition (Leftwich and Curts)','Iraqis')
 new navalEvent('Battle of Bubiyan','Bulk of the Iraqi Navy is destroyed','Coalition','Iraqis')
-new navalEvent('Battle of the Dalmatian Channels','Yugoslavs lose three ships ','Croatians under Letica','Yugoslavs')
-new navalEvent('Bombing of SLNS Sooraya and SLNS Ranasuru','','Liberation Tigers of Tamil Eelam','Sri Lankans (Sooraya and Ranasuru')
+new navalEvent(
+	"Battle of Jasmund",
+	"The Danish blockade holds",
+	"Danes under van Dockum","Prussians under Jachmann"
+)
+new navalEvent('Bombing of SLNS Sooraya and SLNS Ranasuru','','Liberation Tigers of Tamil Eelam','Sri Lankans (Sooraya and Ranasuru)')
 new navalEvent('Sokcho submarine incident','','South Koreans','North Koreans')
 new navalEvent('Yosu submersible incident','','South Koreans','North Koreans')
 new navalEvent('Battle of Yeonpyeong','','South Koreans','North Koreans')

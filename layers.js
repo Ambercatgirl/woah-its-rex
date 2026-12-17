@@ -318,7 +318,7 @@ let oreList = {
     '🛑': {  'numRarity': 1000000000, 'hasLog': true,  'caveExclusive': false, 'spawnMessage': 'Curious.. very curious.. you found what you came for, now leave...', 'oreTier': 'Interstellar',  },
     '⭕': {  'numRarity': 600000000, 'hasLog': true,  'caveExclusive': false, 'spawnMessage': "You're still here? Very well. Do not say you were never warned...", 'oreTier': 'Flawless',  },
     '🔕': {  'numRarity': 225000000, 'hasLog': true,  'caveExclusive': false, 'spawnMessage': "You shouldn't be here. Turn back while you still can...", 'oreTier': 'Flawless',  },
-    'curry': {  'numRarity': 6666666, 'hasLog': true,  'caveExclusive': true, 'spawnMessage': 'not as good as lebron james', 'oreTier': 'Hyperdimensional', 'hasImage' : true, "src" : "media/ores/curry.png" },
+    'curry': {  'numRarity': 6666666, 'hasLog': true,  'caveExclusive': true, 'spawnMessage': 'not as good as lebron james', 'oreTier': 'Hyperdimensional', 'hasImage' : true, "src" : "media/ores/curry.png", "oreName" : "Curry" },
     '✡️': {  'numRarity': 6666666, 'hasLog': true,  'caveExclusive': true, 'spawnMessage': 'In a magical zone where all things intertwine, the star of creation itself shines bright...', 'oreTier': 'Celestial',  },
     '🇮🇴': {  'numRarity': 1, 'hasLog': false,  'caveExclusive': true, 'spawnMessage': '', 'oreTier': 'Layer', },
     '🇻🇬': {  'numRarity': 3130500, 'hasLog': true,  'caveExclusive': true, 'spawnMessage': '', 'oreTier': 'Mystical', },
@@ -663,7 +663,7 @@ let oreList = {
     'ah!SoSorgy!':{  'numRarity': 1e20, 'hasLog': true,  'caveExclusive': false, 'spawnMessage': 'CAPITALISM WILL NOT STOP MY NEED FOR SOUR PATCH KIDS!...', 'oreTier': 'Polychromatical',  'hasImage' : true, "src" : "media/ores/HEHEHEHEHE.png", "oreName" : "mmmm yummers chat",},
     'estrogen???':{  'numRarity': 500000000000, 'hasLog': true,  'caveExclusive': true, 'spawnMessage': 'this shit soooo tasty i need more i need more i need more', 'oreTier': 'Infinitesimal',  'hasImage' : true, "src" : "media/ores/estrogen.gif", "oreName" : "Estrogen",},
     'YourReward':{  'numRarity': Infinity, 'hasLog': true,  'caveExclusive': false, 'spawnMessage': '', 'oreTier': 'Infinitesimal',  'hasImage' : true, "src" : "media/ores/thankyou.png", "oreName" : "Your Reward!",},
-    'JERRY':{  'numRarity': 3e26, 'hasLog': true,  'caveExclusive': false, 'spawnMessage': 'John: what the HELL is that', 'oreTier': 'Infinitesimal',  'hasImage' : true, "src" : "media/ores/jerry.webp"},
+    'JERRY':{  'numRarity': 3e26, 'hasLog': true,  'caveExclusive': false, 'spawnMessage': 'John: what the HELL is that', 'oreTier': 'Infinitesimal',  'hasImage' : true, "src" : "media/ores/jerry.webp", "oreName" : "JERRY"},
     'luna2':{  'numRarity': 1000000000000000, 'hasLog': true,  'caveExclusive': false, 'spawnMessage': 'crunchcrunchcrunchcrunchcrunchcrunchcrunchcrunchcrunchcrunchcrunchcrunchcrunch', 'oreTier': 'Infinitesimal',  'hasImage' : true, "src" : "media/ores/luna2.gif", "oreName" : "Luna 2",},
     'Desolation':{  'numRarity': 247000000423000000, 'hasLog': true,  'caveExclusive': false, 'spawnMessage': 'A powerful and formidable force drags you into the emptiness of the great void...', 'oreTier': 'Hyperdimensional',  'hasImage' : true, "src" : "media/ores/desolation.png", "oreName" : "Desolation",},
     'Sakura':{  'numRarity': Infinity, 'hasLog': true,  'caveExclusive': false, 'spawnMessage': '', 'oreTier': 'Infinitesimal',  'hasImage' : true, "src" : "media/ores/sakura.png", "oreName" : "Sakura",},
@@ -933,11 +933,11 @@ function setLayer(y) {
 		}
     } 
 	else if (currentWorld === 2){
-		if (y>10e3 && y<1.002e6) return layerDictionary["borderLayer"]
+		if (y>10e3 && y<1.002e6) return currentLayer = "borderLayer"
 		else if(y<=10e3)return currentLayer = allLayers[Math.floor(y / 2000)]
 		//150k depth per layer
 		let layerNum = Math.floor((y-1.002e6)/150e3)
-		if(w2RepeatingLayers[layerNum] !== undefined)return
+		if(w2RepeatingLayers[layerNum] !== undefined)return currentLayer = w2RepeatingLayers[layerNum]
 		if (johnRewarded("hypermark_checkminator")){
 			let layerRng = Math.random()
 			if (layerRng < 1/40) { //checkmarkLayer
@@ -945,29 +945,15 @@ function setLayer(y) {
 					specialLayerLocationsW2.push({layer:"checkmarkLayer", distance: (layerNum * 150e3 + 1.002e6 + 75e3)})
 					specialLayerLocationsW2.sort((a, b)=>specialOrderW2.indexOf(a.layer) >  specialOrderW2.indexOf(b.layer))
 				}
-				return w2RepeatingLayers[layerNum] = "checkmarkLayer"
+				return currentLayer = w2RepeatingLayers[layerNum] = "checkmarkLayer"
 			}
 		} 
-		return w2RepeatingLayers[layerNum] = "borderLayer"
+		return currentLayer = w2RepeatingLayers[layerNum] = "borderLayer"
 	}
 	else if (currentWorld === 3){//john's house
-		//nothing
+		currentLayer = "plankLayer"
 	}
-    else {
-        let tempNum = y;
-        if (tempNum < 10000) {
-            tempNum = Math.floor(tempNum / 2000);
-            if (tempNum !== currentLayerNum) {
-                currentLayerNum = tempNum;
-                currentLayer = allLayers[tempNum];
-            }
-        } else {
-            if (currentLayer != layerList["borderLayer"]) {
-                currentLayer = "borderLayer";
-                currentLayerNum = 5;
-            }
-        }
-    }
+    else currentLayer = galacticaLayers[Math.min(Math.floor(y / 2000), galacticaLayers.length - 1)];
 }
 
 function getLayer(y) {

@@ -18,6 +18,7 @@ function generateCave(x, y, type) {
     if (type === undefined) {  
         type = getCaveType();
         if (type === undefined) {
+            if (currentWorld === 3) return;
             type = "currentLayer";
         }
         if (type !== "abysstoneCave" && type !== "currentLayer")
@@ -378,8 +379,7 @@ function generateCaveBlock(y, x, type, luck) {
                 verifiedOres.verifyLog(y, x);
             }
             if (messageIncluded(tier)) spawnMessage({block: blockToGive, location: {"Y" : y, "X" : x}, caveInfo: {"adjRarity" : adjRarity, "caveType" : type}, variant: variant});
-            let canCollect = (currentWorld < 2 && (player.gears["gear3"] || player.gears["gear17"]));
-            if (!canCollect) (canCollect = currentWorld === 2 && player.gears["gear17"]);
+            let canCollect = canInfinityCollect();
             if (tier === "Celestial" && !player.gears["gear28"]) canCollect = false;
             if (canCollect) mineCaveBlock(x, y, type, "infinity", luck);
             if (player.settings.stopOnRare.active && stopIncluded(tier)) stopMining();
@@ -397,8 +397,7 @@ function generateCaveBlock(y, x, type, luck) {
                 verifiedOres.verifyLog(y, x);
             }
             if (messageIncluded(tier)) spawnMessage({block: blockToGive, location: {"Y" : y, "X" : x}, caveInfo: undefined, variant: variant});
-            let canCollect = (currentWorld < 2 && (player.gears["gear3"] || player.gears["gear17"]));
-            if (!canCollect) (canCollect = currentWorld === 2 && player.gears["gear17"]);
+            let canCollect = canInfinityCollect();
             if (tier === "Celestial" && !player.gears["gear28"]) canCollect = false;
             if (canCollect) mineBlock(x, y, type, "infinity");
             if (player.settings.stopOnRare.active && stopIncluded(tier)) stopMining();

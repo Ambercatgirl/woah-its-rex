@@ -71,16 +71,15 @@ class Fumo {
 		fumos.byType[this.type].push(this)
 		fumos.byType[this.type] = fumos.byType[this.type].sort((a,b)=>a.tier - b.tier)
 	}
+	getBaseRarity(){
+		return 10000 ** (1+((this.tier-1)*0.2))
+	}
 	getRarity(){
 		if(player.stats.currentPickaxe !== "fishing_pole") return 0
 		if(player.activePath[fumos.pathNames.indexOf(this.type)] === 0) return 0 //wrong path
 		if(this.tier > player.skills[2] + 1) return 0
-		let baseRarity = 10000
-		let tierExponent = 0.2
-		let rarity = baseRarity
 		//something with fishing power needs to exist
-		rarity = baseRarity ** (1+((this.tier-1)*tierExponent))
-		rarity = 1/rarity
+		let rarity = 1/this.getBaseRarity()
 		rarity *= getFishingPower()
 		rarity *= baitBoost(this)
 		if(player.skills[19] && currentActiveEvent !== undefined) rarity *= events[currentActiveEvent.name].boost * 10
