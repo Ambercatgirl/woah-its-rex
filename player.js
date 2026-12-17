@@ -261,7 +261,7 @@ class playerTemplate {
         }
 		this.fumos = playerFumoObject
 		this.skills = playerSkillObj
-        this.activePath = [0,0,0]
+        this.activePath = [1,0,0]
         this.bait = Object.fromEntries(baitTypes.map(bait => [bait, 0]))
         this.activeBait = ""
         this.darkPatternsFoundDay = ""
@@ -889,6 +889,7 @@ function loadNewData(data) {
         player.skills = data.skills ? Object.assign(player.skills, data.skills) : player.skills
         player.upgrades2 = data.upgrades2 ? Object.assign(player.upgrades2, data.upgrades2) : player.upgrades2
         player.activePath = data.activePath ? Object.assign(player.activePath, data.activePath) : player.activePath
+        if (!player.activePath.some(Boolean)) player.activePath[0] = 1
         if (data.faqOffered) player.faqOffered = true;
         for (let message in dailyMessages) checkMessages(message);
         showNextInQueue();
