@@ -882,6 +882,11 @@ function loadNewData(data) {
         player.darkPatternsFoundDay = data.darkPatternsFoundDay ?? ""
         player.shop = {...player.shop, ...data.shop??{}}
         if (data.skills === undefined) {
+            try {
+                localStorage.setItem("preJohnBackup", localStorage.getItem("dataBackup"));
+            } catch (err) {
+                console.log(err);
+            }
             player.pickaxes["pickaxe36"] = false;
             if (player.stats.currentPickaxe === "pickaxe36") player.stats.currentPickaxe = player.pickaxes["pickaxe35"] ? "pickaxe35" : "pickaxe0";
             for (const orb in player.p) {
@@ -889,6 +894,7 @@ function loadNewData(data) {
                 for (const variant of variantInvNames) playerInventory[orb][variant] = 0;
             }
         }
+        if (localStorage.getItem("preJohnBackup") !== null) get("preJohnSave").style.display = "";
         player.skills = data.skills ? Object.assign(player.skills, data.skills) : player.skills
         player.upgrades2 = data.upgrades2 ? Object.assign(player.upgrades2, data.upgrades2) : player.upgrades2
         player.activePath = data.activePath ? Object.assign(player.activePath, data.activePath) : player.activePath

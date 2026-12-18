@@ -109,6 +109,11 @@ function exportData() {
         alert("The textbox has been selected for you; make sure to copy your data to your clipboard so you don't lose it!");
     }
 }
+function exportPreJohnSave() {
+    const data = JSON.parse(localStorage.getItem("preJohnBackup"));
+    delete data.player.webhookKey;
+    exportDataAsFile(toBinary(JSON.stringify(data)), "pre_john_save.txt", "text/plain");
+}
 function getFileContents(event) {
     const file = event.target.files[0];
     const reader = new FileReader();
