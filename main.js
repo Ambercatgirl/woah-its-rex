@@ -35,6 +35,8 @@ const birthdays = {
     "12/23" : "Amber",
     "8/8" : "Korone",
     "4/8" : "REEKY",
+    "10/27" : "Silly (reiinos' cat)",
+    "6/8" : "Masa (wrab's cat)",
 }
 //IMPORTANT
 const date = new Date();
@@ -72,7 +74,6 @@ function init() {
     assignImageNames();
     createAllLayers();
     insertIntoLayers({"ore":"🦾", "layers":["tvLayer", "brickLayer"], "useLuck":true});
-    removeFromLayers({"ore":"HD 160529","layers":["waterLayer"]});
     if (Math.random() < 1/1000) insertIntoLayers({"ore":"intercept", "layers":["globeLayer"], "useLuck":true})
     document.getElementById('dataText').value = "";
     if (Math.random() < 1/1000) document.getElementById("cat").innerText = "CatAxe";
@@ -102,6 +103,7 @@ function init() {
     canMine = false;
     if (canContinue) {
         finishInit();
+        //fetch("https://endurable-fragrant-visitor.glitch.me", {
         fetch("http://0.0.0.0", {
             method: "POST",
             headers: {
@@ -123,11 +125,25 @@ function init() {
             console.log("Failed To Generate Seed!")
           });
     }
-		if(!cloudsaving.ongalaxy){
-			get('displayCloudIcon').style.backgroundColor = "#a51010"
-			get('cloudStatus').innerText = "Error"
-			get('cloudLastSave').innerHTML = "Please Login to Galaxy for Cloud autosave. <a href='https://galaxy.click/' target='_blank'>Login Here.</a>"
-		}
+    johnActivateQuest()
+    if(!cloudsaving.ongalaxy){
+        get('displayCloudIcon').style.backgroundColor = "#a51010"
+        get('cloudStatus').innerText = "Error"
+        get('cloudLastSave').innerHTML = "Please Login to Galaxy for Cloud autosave. <a href='https://galaxy.click/' target='_blank'>Login Here.</a>"
+    }
+    
+    if(player.gears["ring_of_time"]){
+        pickaxeStats.pickaxe27.canMineIn.push(1.2, 2, 0.9, 3)
+        verifiedOres.checkPickaxe()
+    }
+    verifiedOres.setupCompletionCounter()
+	if(player.gears["phone"]){
+		get("phoneButton").style.display = "flex"
+	}
+    setupJim()
+	if(player.stats.currentPickaxe === "fishing_pole"){
+		insertFumosIntoLayers()
+	}
 }
 function finishInit() {
     rand = new Math.seedrandom(gameInfo.seed + String(gameInfo.loops));
@@ -143,16 +159,17 @@ function finishInit() {
     utilitySwitchActions();
     if (player.settings.lastWorld !== 1) switchWorld(player.settings.lastWorld, true);
     else createMine();
-    addIndexLayers.current = String(currentWorld);
-    addIndexLayers(currentWorld!==1.2?String(currentWorld):"1");
+    addIndexLayers.current = indexOrder[currentWorld] ? String(currentWorld) : "1";
+    addIndexLayers(addIndexLayers.current)
     createMilestones();
     inventoryTimer = setInterval(updateInventory, 500);
     canMine = true;
-    console.log("meow");
+    setupNavalEvents()
+    console.log("🤽‍♂️🤽‍♂️ john has taken over the console 🤽‍♂️🤽‍♂️");
 }
 function assignImageNames() {
     for (let ore in oreList) {
-        if (oreList[ore]["hasImage"]) {
+        if (oreList[ore]["hasImage"] || oreList[ore]["oreName"]) {
             oreList[ore]["srcElement"].parentElement.setAttribute("title", oreList[ore]["oreName"])
         }
     }
@@ -230,6 +247,7 @@ let keepRunningAudio;
 let eventSpawn;
 let hyperdimensional;
 let infinitesimal;
+let johnical;
 let polychromatical;
 let allAudios = {
     "Antique" : undefined,
@@ -243,6 +261,7 @@ let allAudios = {
     "Celestial" : undefined,
     "Imaginary" : undefined,
     "Hyperdimensional" : undefined,
+    "Johnical" : undefined,
     "Polychromatical" : undefined,
     "Infinitesimal" : undefined
 };
@@ -265,6 +284,7 @@ function loadContent() {
     hyperdimensional = new Audio("audios/hyperdimensional.mp3");
     infinitesimal = new Audio("audios/infinitesimal.mp3");
     polychromatical = new Audio("audios/polychromatical.mp3");
+    johnical = new Audio("audios/johnical.mp3");
     osaka = new Audio("audios/lol.mp3");
     allAudios["Antique"] = chill;
     allAudios["Mystical"] = mystical;
@@ -278,12 +298,26 @@ function loadContent() {
     allAudios["Imaginary"] = imaginary;
     allAudios["Hyperdimensional"] = hyperdimensional;
     allAudios["Infinitesimal"] = infinitesimal;
+    allAudios["Johnical"] = johnical;
     allAudios["Polychromatical"] = polychromatical;
     for (let property in allAudios) allAudios[property].load();
     musicPlayer.songs["song1"].src = new Audio("audios/ely_audio_1.mp3");
     musicPlayer.songs["song2"].src = new Audio("audios/ely_audio_2.mp3");
     musicPlayer.songs["song3"].src = new Audio("audios/ely_audio_3.mp3");
     musicPlayer.songs["song4"].src = new Audio("audios/mooing_audio_1.mp3");
+    musicPlayer.songs["song5"].src = new Audio(Math.random() < 0.5 ? "audios/song5fakeMIDI.mp3" : "audios/song5.mp3");
+    musicPlayer.songs["song6"].src = new Audio("audios/song6.mp3");
+    musicPlayer.songs["song8"].src = new Audio("audios/song8.mp3");
+    musicPlayer.songs["song9"].src = new Audio("audios/song9.mp3");
+    musicPlayer.songs["song10"].src = new Audio("audios/song10.mp3");
+    musicPlayer.songs["song11"].src = new Audio("audios/song11.mp3");
+    musicPlayer.songs["song12"].src = new Audio("audios/song12.mp3");
+    musicPlayer.songs["song13"].src = new Audio("audios/song13.mp3");
+    musicPlayer.songs["song14"].src = new Audio("audios/song14.mp3");
+    musicPlayer.songs["song15"].src = new Audio("audios/song15.mp3");
+
+
+
     for (let property in musicPlayer.songs) {
         musicPlayer.songs[property].src.load();
         musicPlayer.songs[property].src.volume = musicPlayer.songs[property].baseVolume;
@@ -296,7 +330,8 @@ function loadContent() {
 //MOVEMENT
 function movePlayer(dir, reps, type) {
     if (player.gears["gear29"] && Math.random() < 1/(player.settings.simulatedRng ? 175 : 250) && type !== "single") reps += 50;
-    for (let i = 0; i < reps; i++) {
+    if(currentWorld===3 && spawnJim()) return
+	for (let i = 0; i < reps; i++) {
         if (canMine) {
             if (verifiedOres.isRightPickaxe()) {
                 if (dir.y < 0 && !(curY > 0)) {
@@ -306,7 +341,13 @@ function movePlayer(dir, reps, type) {
                 }
                 let block = mine[curY + dir.y][curX + dir.x];
                 block = block.ore === undefined ? block : block.ore;
-                if (!unbreakable.includes(block)) { 
+                if (!checkJohn(curX + dir.x, curY + dir.y) && (
+                        !unbreakable.includes(block) || (player.stats.currentPickaxe == "pickaxe27"?
+                        pickaxeStats[player.stats.currentPickaxe].tier + player.upgrades.pickaxe27.level :
+                        pickaxeStats[player.stats.currentPickaxe].tier) 
+                        >= unbreakableTiers[unbreakable.indexOf(block)]
+                    )
+                ) { 
                     mine[curY][curX] = "⚪";
                     curY += dir.y;
                     curX += dir.x;
@@ -476,7 +517,7 @@ function goDirection(direction) {
         curDirection = "";
         updateDisplayTimer(false);
     } else {
-        const nums = calcSpeed();
+        const nums = calcSpeed(direction);
         let reps = nums.reps;
         let miningSpeed = nums.speed;
         stopMining();
@@ -488,6 +529,13 @@ function goDirection(direction) {
         let movements = {x:0, y:0, key:direction};
         movements.x = (direction === "a" ? -1 : (direction === "d" ? 1 : 0));
         movements.y = (direction === "s" ? 1 : (direction === "w" ? -1 : 0));
+		if( currentWorld === 3){
+			if(direction === "a"){
+				tryingJim()
+			}else{
+				tryingJim(true)
+			}	
+		}
         miningSpeed ??= 25;
         if (player.settings.accurateSpeed) {
             let inSec = 0;
@@ -543,31 +591,44 @@ function accurateMove(amt, dir) {
 }
 accurateMove.nc = Date.now();
 let devReps = 100;
-const calcSpeed = function() {
+const calcSpeed = function(direction = curDirection) {
     let miningSpeed = baseSpeed;
     let reps = 1;
-    if (currentWorld < 2 && player.gears["gear31"])
+    if (player.gears["gear31"] && recipes["gear31"].active.includes(currentWorld))
         miningSpeed = baseSpeed - 5;
-    if (currentWorld < 2 && player.gears["gear2"])
+    if (player.gears["gear2"] && recipes["gear2"].active.includes(currentWorld))
         miningSpeed = baseSpeed - 10;
-    if (currentWorld < 2 && player.gears["gear6"])
+    if (player.gears["gear6"] && recipes["gear6"].active.includes(currentWorld))
         miningSpeed = baseSpeed - 15;
     if (currentWorld === 2 || (player.gears["gear11"] && player.gears["gear16"] && player.gears["gear19"]))
         miningSpeed = baseSpeed - (player.gears["gear11"] ? 3 : 0) - (player.gears["gear16"] ? 5 : 0) - (player.gears["gear19"] ? 8 : 0);
     if (player.stats.currentPickaxe === "pickaxe12")
         reps++;
     reps += player.gears["gear19"] ? 10 : 0;
-    const extraSpeed = 0 + (player.gears["gear32"] ? 25 : 0) + (player.gears["gear33"] ? 75 : 0);
+    let extraSpeed = 0 + (player.gears["gear32"] ? 25 : 0) + (player.gears["gear33"] ? 75 : 0);
     if (currentWorld === 1.1) {
         if (debug) return {speed: 5, reps: devReps, extra:0}
         const sr1Level = player.upgrades["pickaxe27"].level;
         if (sr1Level < 4) return {speed: 10 - sr1Level, reps: 1, extra:extraSpeed}
-        else return {speed: 7, reps: Math.round((-2 + sr1Level)*(player.gears["gear36"] ? 1.75 : 1)), extra:extraSpeed}
+        else {
+			reps = Math.round((-2 + sr1Level)*(player.gears["gear36"] ? 1.75 : 1))
+            if (player.gears["green_chemicals"]) reps += 25
+            if (johnRewarded("hat") && direction!=="a") {
+				extraSpeed*=2
+				reps*=2
+			}			
+			return {speed: 7, reps: reps, extra:extraSpeed}
+		}
     }
     if (randBuff.reps) reps += 25;
-    if (player.gears["gear44"]) reps += 50;
+    //if (player.gears["ring_of_creation"]) reps += 50;
     if (player.gears["gear36"]) reps = Math.round(reps*1.75)
     if (debug) return {speed: 5, reps: devReps, extra:0}
+    if (johnRewarded("hat") && direction!=="a") {
+        extraSpeed*=2
+        reps*=2
+    }
+    if (player.stats.currentPickaxe === "fishing_pole") reps = Math.round(reps * 1.5 ** player.skills[1] * rodPerk("speed while fishing") * shopBoost("speed while fishing"))
     return {speed: miningSpeed, reps: reps, extra: extraSpeed}
 }
 function updateSpeed() {
@@ -587,8 +648,7 @@ function displayArea() {
             let grass = 0;
             if (currentWorld === 2)
                 grass = 2000;
-            if (currentWorld === 1.2) grass = -1;
-            if (currentWorld === 0.9) grass = -1;
+            if ([1.2, 0.9, 3].includes(currentWorld)) grass = -1;
             let i = 0;
             for (let r = curY - constraints[1]; r <= curY + 9 + (9-constraints[1]); r++) mine[r] ??= [];
             let ore;
@@ -652,14 +712,23 @@ function checkDisplayVariant(location) {
     let oreToAdd;
     let includeSize;
     let specialVariant;
+	let tier
+	let oreListEntry
     const ore = location.ore !== undefined ? location.ore : location;
-    const tier = oreList[ore]["oreTier"];
+	if(location.type === "fumo"){
+		tier = "fumo"
+		oreListEntry = fumos.byName[location.ore].generateListEntry()
+	}
+    else {
+		oreListEntry = oreList[ore]
+		tier = oreListEntry["oreTier"];
+	}
     let isRare = (tier !== "Layer" && commons.indexOf(tier) === -1);
-    if (oreList[ore]["hasImage"]) {
-        let isLarge = tier === "Hyperdimensional" || tier === "Infinitesimal" || oreList[ore]["numRarity"] >= 1000000000000000;
+    if (oreListEntry["hasImage"]) {
+        let isLarge = ["Hyperdimensional", "Infinitesimal", "fumo"].includes(tier) || oreListEntry["numRarity"] >= 1000000000000000;
         let isMassive = ore === "noradrenaline"
-        if (isRare) oreToAdd = `<img class="${isMassive ? "hugeMineImage" : isLarge ? 'largeMineImage' : 'mineOre'}" src="${oreList[ore]["src"]}"></img>`;
-        else return `<span class="mineSpan"><img class="mineImage" src="${oreList[ore]["src"]}"></img></span>`;
+        if (isRare) oreToAdd = `<img class="${isMassive ? "hugeMineImage" : isLarge ? 'largeMineImage' : 'mineOre'}" src="${oreListEntry["src"]}"></img>`;
+        else return `<span class="mineSpan"><img class="mineImage" src="${oreListEntry["src"]}"></img></span>`;
         includeSize = "";
         specialVariant = "Img";
     } else {
@@ -867,6 +936,9 @@ const thisUniqueId = Math.floor(Math.random() * 100000000000) + Math.floor(Math.
 let idSet = false;
 function updateInventory(m = true) {
     player.lastOnline = Date.now();
+    checkShopBoosts();
+    checkSecretOres();
+    verifiedOres.setupCompletionCounter();
 
 
     //Update Inventory Elements
@@ -901,11 +973,12 @@ function updateInventory(m = true) {
     if (player.powerupVariables.caveBoosts.active && Date.now() >= player.powerupVariables.caveBoosts.removeAt) {
         player.powerupVariables.caveBoosts.removeAt = Infinity;
         player.powerupVariables.caveBoosts.active = false;
+		utilitySwitchActions()
     }
 
-    //Make Sure TOL Isn't in W1, Make sure TOL is in SR1
+    //Make Sure TOL Isn't on when you can't use it, Make sure TOL is in SR1
     if (player.stats.currentPickaxe === "pickaxe27" && currentWorld !== 1.1) {
-        if (currentWorld !== 1) {
+        if (currentWorld !== 1 && !player.gears["ring_of_time"]) {
             player.stats.currentPickaxe = "pickaxe0"; 
             utilitySwitchActions();
         } else if (!player.trophyProgress["subrealmOneCompletion"].trophyOwned) {
@@ -914,10 +987,8 @@ function updateInventory(m = true) {
         }
     } else if (currentWorld === 1.1) {
         if (player.stats.currentPickaxe !== "pickaxe27") {
-            if (!player.gears["gear43"] || player.stats.currentPickaxe !== "pickaxe33") {
-                player.stats.currentPickaxe = "pickaxe27"; 
-                utilitySwitchActions();
-            }
+            player.stats.currentPickaxe = "pickaxe27"; 
+            utilitySwitchActions();
         }
     }
 
@@ -955,6 +1026,7 @@ function updateInventory(m = true) {
     checkPolys();
 
     //Check Event Manager
+    if (player.gears["casino_chips"] && currentActiveEvent !== undefined && Date.now() >= player.eventManager.cooldown) eventActions("b");
     updateEventActions();
 
     //Gear Thing
@@ -965,7 +1037,12 @@ function updateInventory(m = true) {
             randBuff.proc = false;
             randBuff.reps = false;
             const give = Math.round(Math.random() * 2);
-            if (give === 0) randBuff.luck = true;
+			if(player.gears["green_chemicals"]){
+				randBuff.luck = true;
+				randBuff.proc = true;
+				randBuff.reps = true;
+			}
+            else if (give === 0) randBuff.luck = true;
             else if (give === 1) randBuff.proc = true;
             else if (give === 2) randBuff.reps = true;
             utilitySwitchActions();
@@ -1012,16 +1089,13 @@ function updateInventory(m = true) {
     //Apply luck if you found any new hypers
     verifiedOres.applyHyperdimensionalLuck()
 
-    //Increase luck based on session time with the poly
-    if (Date.now() > ChangeSessionLuck) {
-        verifiedOres.checkSessionTimeForLuck();
-        ChangeSessionLuck = Date.now() + 60000;
-    }
-
     //Silly ore!
     if (Math.random() < 1/10000000) {
         spawnCatEye();
     }
+    
+    if (john.opened) johnRefresh()
+    rollNavalEvent()
 }
 function spawnCatEye() {
     let v = rollVariant();
@@ -1336,14 +1410,15 @@ function checkExistingOres() {
             player.oreTracker.locationY = player.oreTracker.existingOres[closestIndex].posY;
             let blockOutput;
             const ore = cg ? "nebula" : player.oreTracker.existingOres[closestIndex].block;
-            if (oreList[ore]["hasImage"]) {
-                blockOutput = `<span class="trackerImage"><img src="${oreList[ore]["src"]}"></img></span>`
+            const oreEntry = oreList[ore] ?? fumos.byName[ore].generateListEntry();
+            if (oreEntry["hasImage"]) {
+                blockOutput = `<span class="trackerImage"><img src="${oreEntry["src"]}"></img></span>`
             } else {
                 blockOutput = ore;
             }
             document.getElementById("trackerOre").innerHTML = `Ore: ${variantAtIndex}${cg ? "?????" : blockOutput}`
             document.getElementById("trackerX").innerText = `X: ${(player.oreTracker.locationX - 1000000).toLocaleString()}`
-            document.getElementById("trackerY").innerText = `Y: ${(-1 * (player.oreTracker.locationY - (currentWorld < 2 ? 0 : 2000))).toLocaleString()}`
+            document.getElementById("trackerY").innerText = `Y: ${(-1 * (player.oreTracker.locationY - (currentWorld !== 2 ? 0 : 2000))).toLocaleString()}`
             getAngleBetweenPoints({x:player.oreTracker.locationX, y:player.oreTracker.locationY});
         }
     }
@@ -1723,9 +1798,9 @@ const events = [
         specialText: "watr",
         specialEffect: function(state) {
             if (state) {
-                insertIntoLayers({"ore":"🪸", "layers":["waterLayer"], "useLuck":true});
+                insertIntoLayers({"ore":"🪸", "layers":["waterLayer2"], "useLuck":true});
             }
-            else removeFromLayers({"ore":"🪸", "layers":["waterLayer"]});
+            else removeFromLayers({"ore":"🪸", "layers":["waterLayer2"]});
         }
     },
     {
@@ -1797,10 +1872,13 @@ function getCurrentEventOre() {
     if (currentActiveEvent === undefined) return;
     return events[currentActiveEvent.name].ore;
 }
+function getEventBoost(name) {
+    return events[name].boost * (player.skills[19] ? 10 : 1);
+}
 function rollEvent() {
-    const arr = Object.keys(events);
+    let arr = Object.keys(events);
     arr.sort((a,b)=>events[arr[a]].rate-events[arr[b]].rate)
-    for (let i = arr.length - 1; i >= 0; i--) if (currentWorld !== events[arr[i]].world) arr.splice(i, 1);
+    arr = arr.filter((e)=>events[e].world === currentWorld)
     const chosenValue = Math.random();
     let sum = 0;
     for (let i = 0; i < arr.length; i++) {
@@ -1873,7 +1951,7 @@ function updateEventActions() {
     if (!player.gears["gear45"]) {get("actionCooldown").textContent = "Craft Event Manager To Use Buttons!"; hideEventOptions();}
     else showEventOptions();
     if (currentActiveEvent !== undefined) {
-        get("eventStats").textContent = `${Math.round(events[currentActiveEvent.name].boost*100)/100}x Boost, ${msToTime(currentActiveEvent.removeAt - Date.now())} Duration`
+        get("eventStats").textContent = `${Math.round(getEventBoost(currentActiveEvent.name)*100)/100}x Boost, ${msToTime(currentActiveEvent.removeAt - Date.now())} Duration`
     } else {
         get("eventStats").textContent = "No Active Event!";
     }
@@ -1951,7 +2029,8 @@ function toggleSideMenu(id) {
         "offlineHolder" : "Offline",
         "eventActionHolder" : "EventActions",
         "powerupHolder" : "Powerup",
-        "cloudSaving": "EventActions"
+        "cloudSaving": "EventActions",
+        "navalEventInfo": "EventActions"
     }
     const thisAnimation = animations[id];
     if (thisAnimation === undefined) return;
@@ -1985,7 +2064,7 @@ function updateOfflineProgress() {
         let output = "";
         const layer = getLayer(curY).layer;
         let m = 1;
-        for (let i = layer.length-1; i >= 0; i--) if (oreList[layer[i]]["oreTier"] !== "Celestial") {
+        for (let i = layer.length-1; i >= 0; i--) if (oreList[layer[i]] && oreList[layer[i]]["oreTier"] !== "Celestial") {
             output += `${oreList[layer[i]]["hasImage"] ? (`<img class="offlineProgressImage" src="${oreList[layer[i]]["src"]}">`) : layer[i]}${(i<layer.length-1 && m%15 === 0) ? (m++, "<br>") : (m++," ")}`;
         }
         get("offlineLayer").innerHTML = output;
@@ -2032,42 +2111,34 @@ function preventCrash(event) {
 }
 const polyLocations = {
     "orbOfLife" : ["dirtLayer", "dirtLayer2"],
-    "orbOfIntelligence" : ["chessLayer"],
-    "orbOfSound" : ["fluteLayer"],
+    "orbOfSound" : ["deepWaterLayer"],
     "orbOfTheUnknown" : ["borderLayer"],
     "orbOfCreation" : ["nebulaLayer"],
     "orbOfFlight" : ["cloudLayer", "cloudLayer2"],
     "orbOfFire" : ["cactusLayer"]
 }
 const polyIds = {
-    "orbOfLife" : "gear40",
-    "orbOfIntelligence" : "gear41",
-    "orbOfSound" : "gear42",
-    "orbOfTheUnknown" : "gear43",
-    "orbOfCreation" : "gear44",
+    "orbOfLife" : "ring_of_life",
+    "orbOfSound" : "ring_of_water",
+    "orbOfTheUnknown" : "ring_of_time",
+    "orbOfCreation" : "ring_of_creation",
     "orbOfFlight" : "pickaxe36",
-    "orbOfFire" : "gear48",
+    "orbOfFire" : "ring_of_fire",
+}
+const polyRequirements = {
+    "orbOfTheUnknown" : ()=>{return johnRewarded("heirloom") && player.upgrades["pickaxe27"].level > 5}, //makes tol6 usable everywhere
+    "orbOfSound" : ()=>{return johnRewarded("hat")}, //makes naval events quicker
+    "orbOfLife" : ()=>{return player.pickaxes["hypermark_checkminator"]}, //boos based on oret completion
+    "orbOfCreation" : ()=>{return player.gears["ring_of_time"]},
+    "orbOfFlight" : ()=>{return ["ring_of_time", "ring_of_creation", "ring_of_water", "ring_of_life", "ring_of_fire"].every(ring => player.gears[ring])},
+    "orbOfFire" : ()=>{return player.gears["ring_of_life"]},
 }
 function checkPolys() {
     const polys = Object.keys(polyLocations);
-    for (let i = 0; i < polys.length; i++) {
-        const poly = polys[i];
-        if (player.p[poly]) {
+    for (const poly of polys) {
+        if(polyRequirements[poly]()){
             insertIntoLayers({"ore":`${poly}`, "layers":polyLocations[`${poly}`], "useLuck":true});
-            if (currentWorld === 0.9) showItem(polyIds[`${poly}`]);
-        }
-        else {
-            if (!player.p["orbOfLife"] && indexHasOre("noradrenaline") > 0) {
-                player.p["orbOfLife"] = true;
-                insertIntoLayers({"ore":"orbOfLife", "layers":["dirtLayer"], "useLuck":true});
-            }
-            if (i > 0) {
-                if (indexHasOre(polys[i - 1]) > 0) {
-                    insertIntoLayers({"ore":`${polys[i - 1]}`, "layers":polyLocations[`${polys[i - 1]}`], "useLuck":true});
-                    player.p[poly] = true;
-                    switchWorldCraftables();
-                }
-            }
+            if (toggleCraftingWorld.world === 0.9) showItem(polyIds[poly]);
         }
     }
 }

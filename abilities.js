@@ -9,21 +9,20 @@ async function rollAbilities(force) {
     if (batteryEvent) m += 0.1;
     if (randBuff.proc) m *= 2;
     if (player.gears["gear39"]) m *= 0.5;
-    if (verifiedOres.canGenerateCaves()) {
+    if (verifiedOres.canGenerateCaves() && player.stats.currentPickaxe !== "fishing_pole") {
         const caveRate = player.powerupVariables.caveBoosts.active ? 1/250 : 1/500;
-        if ((player.settings.cavesEnabled || !player.pickaxes.pickaxe26) && Math.random() <= caveRate) {
+        if ( Math.random() <= caveRate) {
             player.stats.cavesGenerated++;
             generateCave();
         }
     }
     if (debug && force) m = 10000000;
     const pickaxe = pickaxeStats[player.stats.currentPickaxe]
-    if (Math.random() <= (m/pickaxe.rate)) {
-        if ((player.settings.simulatedRng || pickaxeStats[player.stats.currentPickaxe].isDimensional) && !ca) {
+    if ((Math.random() <= (m/pickaxe.rate)) || force) {
+        if ((player.settings.simulatedRng || pickaxeStats[player.stats.currentPickaxe].isDimensional ) && !ca) {
             let bulkAmt = 0;
             if (player.stats.currentPickaxe === "pickaxe27") bulkAmt = pickaxe[player.upgrades["pickaxe27"].level].mined;
             else bulkAmt = pickaxe.mined;
-            if (player.gears["gear41"] && Math.random() < 1/10) bulkAmt += 500000;
             if (player.gears["gear34"]) bulkAmt = Math.floor(bulkAmt*2);
             if (player.gears["gear39"]) bulkAmt = Math.floor(bulkAmt*3);
             bulkGenerate(curY, bulkAmt, undefined, false)
@@ -42,12 +41,16 @@ function getTestAvg() {
     }
     return {m: mined/abilityTestAmt, r: revealed/abilityTestAmt};
 }
-function powerup1(x, y) {
+function powerup1(x, y) {//terrestrial terror
     if (!pickaxeStats[player.stats.currentPickaxe].canMineIn.includes(currentWorld)) return;
     if (Date.now() >= player.powerupCooldowns["powerup1"].cooldown && player.powerupCooldowns["powerup1"].unlocked) {
-        const multiplier = Math.floor(Math.log10((player.stats.blocksMined+1)/500000)) + 1;
+        let multiplier = Math.floor(Math.log10((player.stats.blocksMined+1)/500000)) + 1;
+        const fishing = player.stats.currentPickaxe === "fishing_pole";
+		if(fishing) {
+			multiplier = player.skills[20] ? Math.floor(Math.log10((player.stats.blocksMined+1)/(500000 / 10 ** player.skills[20]))) + 1 : 0.02
+		}
         const amt = (100*multiplier)*(100*multiplier);
-        if (amt > 1000000 || player.settings.simulatedRng) bulkGenerate(curY, amt, undefined, false);
+        if (amt > 1000000 || player.settings.simulatedRng || fishing) bulkGenerate(curY, Math.round(amt), undefined, false);
         else {
             for (let r = y - (50 * multiplier); r < y + (50 * multiplier); r++) {
                 for (let c = x - (50 * multiplier); c < x + (50 * multiplier); c++) {
@@ -65,6 +68,7 @@ function powerup2() {
         player.powerupCooldowns["powerup2"].cooldown = Date.now() + (player.gears["gear24"] ? 900000 * 0.75 : 900000);
         player.powerupVariables.caveBoosts.removeAt = Date.now() + (player.gears["gear24"] ? 150000 * 1.5 : 150000);
         player.powerupVariables.caveBoosts.active = true;
+		utilitySwitchActions()
     }
 }
 
@@ -72,7 +76,7 @@ function powerup3() {
     if (Date.now() >= player.powerupCooldowns["powerup3"].cooldown && player.powerupCooldowns["powerup3"].unlocked) {
         const layer = layerDictionary[currentLayer].layer;
         const acceptableOres = [];
-        for (let i = 0; i < layer.length; i++) if (!oreInformation.isCommon(oreList[layer[i]]["oreTier"]) && oreList[layer[i]]["oreTier"] !== "Celestial" && oreList[layer[i]]["oreTier"] !== "Antique" && player.powerupVariables.currentChosenOre.lastOre !== layer[i]) acceptableOres.push(layer[i])
+        for (let i = 0; i < layer.length; i++) if (oreList[layer[i]] && (!oreInformation.isCommon(oreList[layer[i]]["oreTier"]) && oreList[layer[i]]["oreTier"] !== "Celestial" && oreList[layer[i]]["oreTier"] !== "Antique" && player.powerupVariables.currentChosenOre.lastOre !== layer[i])) acceptableOres.push(layer[i])
         let chosenOre = acceptableOres[Math.round(Math.random() * (acceptableOres.length - 1))];
         player.powerupVariables.currentChosenOre.lastOre = chosenOre;
         player.powerupVariables.currentChosenOre.ore = chosenOre, 
@@ -162,7 +166,7 @@ function gearAbility1() {
         const time = Date.now();
         if (ability1Stacks === 0 && time >= energySiphonerCooldown) {
             energySiphonerActive = true;
-            ability1RemoveTime = time + 10000; //die
+            ability1RemoveTime = time + 10000; //live :3
             ability1Stacks++;
             activateSiphoner();
             return;
@@ -195,6 +199,15 @@ function gearAbility2() {
         repeatingLayers[reps] = {layer: 7777, force: forceKorone};
         specialLayerLocations["sillyLayer"] ??= 18000 + (10000 * reps);
     }
+}
+
+function findCheckmark() {
+	if (currentWorld !== 2) return
+	let layerDepth = 1e6+2e3
+	while(true){
+		if(getLayer(layerDepth).layerMat === "✅") return
+		layerDepth+=150e3
+	}
 }
 
 let pickaxe1Nums = [];
@@ -815,6 +828,13 @@ const treeLevels = {
     summerBranch: []
 }
 function pickaxeAbility27(x, y, overrideLevel) {
+	if(overrideLevel === undefined && player.upgrades["pickaxe27"].level >= 6){
+		if(!pickaxeStats.pickaxe27.isDimensional){
+			pickaxeStats.pickaxe27.isDimensional = true
+			updateAllLayers()
+		}
+		return rollAbilities(true)
+	}
     let eX = x;
     eX -= 37;
     let eY = y;

@@ -1,4 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap');
+@font-face {
+  font-family: "agent-orange";
+  src: url(media/fonts/AgentOrange.woff2);
+}
 
 .emoji {
   font-family: system-ui, "Noto Color Emoji", normal;
@@ -17,6 +21,8 @@
   --main-shadow-color:#42434a;
   --better-red:#FF3D3D;
   --better-green:#6BC267;
+  --skill-tree-scale:1;
+  --jim-sprite:url("media/john/joyful_jim.svg")
 }
 #topMessages {
   height: 3vw;
@@ -57,8 +63,8 @@
 }
 #inventoryDisplay {
   overflow-y: scroll;
-  min-height: 75vh;
-  max-height: 75vh;
+  min-height: 75%;
+  max-height: 75%;
   border-style: solid;
   border-color: var(--main-border-color);
   border-left: none;
@@ -73,6 +79,7 @@
 
 .oreDisplay {
   margin: 0;
+  cursor: default;
   font-weight: 500;
   width: 100%!important;
   height: 1.25vw;
@@ -134,7 +141,7 @@
   vertical-align: middle;
   box-shadow: 0px 0px min(0.4vh,0.2vw) var(--main-shadow-color);
   position: relative;
-  z-index: 9999999999999999;
+  z-index: 11000;
 }
 #latestOres {
   width: 100%;
@@ -196,7 +203,7 @@
 #scrollableCraft {
   width: min(98vh,49vw);
   height: min(140vh,70vw);
-  z-index: 9999999999;
+  z-index: 10200;
   position: absolute;
   top: min(16vh,8vw);
   left: min(52vh,26vw);
@@ -323,6 +330,7 @@
 .foldedRecipeHolder {
   max-height: min(29.2vh, 14.6vw) !important;
 }
+
 #pinAndCraft {
   width: 100%;
   height: min(4vh,2vw);
@@ -587,9 +595,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  padding:0px;
 }
 .worldCraftSelector:hover {
   background-color: var(--main-hl-color);
+}
+.worldCraftSelector img {
+	width:100%;
 }
 .worldSelectStyles {
   border-width: 0.2vw 0;
@@ -610,6 +622,9 @@
 }
 #worldSelectButton:hover {
   background-color: var(--main-hl-color);
+}
+#worldSelectButton img {
+  max-width: 1.5em;
 }
 .currentCraftingWorld {
   box-shadow: inset 0px 0px 0.25vw #00FF23;
@@ -1076,6 +1091,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+.loungeLayerSelector img {
+  max-width: 1.5em;
 }
 .indexCard {
   width: 32.8%;
@@ -1580,6 +1598,9 @@
   flex-wrap: wrap;
   padding-bottom: min(20vh, 10vw);
 }
+#forgeRecipeInformation img {
+  width: 1.5em;
+}
 #forgeCost {
   width: 40%;
   height: 100%;
@@ -1701,6 +1722,9 @@
   border-left: 0.1vw solid var(--main-border-color);
   overflow-y: auto;
   overscroll-behavior: contain;
+}
+#oreCraftList :nth-child(2n), #oreFissionList :nth-child(2n) {
+  border-right:0.1vw solid var(--main-border-color);
 }
 .forgeType {
   width: 100%;
@@ -2208,7 +2232,7 @@
   overflow-y: visible;
   overflow-x: visible;
   overscroll-behavior-y: contain;
-  height: 100%;
+  height: fit-content;
 }
 
 .craftingAmountsDisplay {
@@ -2234,6 +2258,7 @@
   margin: 0;
   width: 100%;
   white-space: pre;
+  overflow: hidden;
 }
 #displayRecipe {
   margin-top: -0.25vw;
@@ -2993,6 +3018,14 @@ img.roundcat {
   display: inline-flex;
   flex-wrap: wrap;
 }
+#casinoChips {
+  position: absolute;
+  bottom: 0.3vw;
+  left: 0.3vw;
+  width: 1.6vw;
+  cursor: pointer;
+  z-index: 1;
+}
 #allowAutoPowerup {
   position: absolute;
   right: 0px;
@@ -3199,7 +3232,7 @@ img.roundcat {
 #galacticaCrafts {
   border: none;
   background: none;
-  background-image: url("media/space.png");
+  background-image: url("media/space.png"); /* when the hell is this used what */
   position: absolute;
   top: 0.1vw;
   left: 2.5vw;
@@ -3220,6 +3253,123 @@ img.roundcat {
 	position: relative;
 	height: 0;
 }
+
+#displayShip {
+	padding: 0;
+}
+#displayShipIcon {
+	width: 100%;
+	height: 100%;
+	-webkit-mask-image: url('media/war-ship.svg');
+	mask-image: url('media/war-ship.svg');
+	mask-size: 90%;
+	mask-position: center;
+	mask-repeat: no-repeat;
+}
+#navalEventInfo {
+  position: absolute;
+  display: none;
+  justify-content: center;
+  color: white;
+  font-size: min(2vh, 1vw);
+  bottom: 0;
+  height: max-content;
+  width: 17em;
+  padding: 0.5em;
+  background: #355261;
+  z-index: 20;
+}
+#navalEventHat{
+  pointer-events: none;
+  position: absolute;
+  left: -2em;
+  top: -13em;
+  mask-image: url(media/war-ship.svg);
+  mask-size: 100%;
+  height: 14em;
+  width: 20em;
+  display: flex !important;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: visible;
+  background: #111314;
+  background: linear-gradient(0deg,#355261 0%, #355261 20%, #6b4040 60%, #ed5353 100%);
+}
+#navalEventTitle {
+  position: relative;
+  max-height: 1em;
+  display: flex;
+  flex-direction: column-reverse;
+  background: #111314;
+  border-bottom: 2px solid #343738;
+  padding: 0 0.5em;
+ }
+#navalEventText {
+  height: max-content;
+  border-bottom: 2px solid #343738;
+}
+#navalEventInfo > span{
+  display: block;
+  position: relative;
+  margin: 0px;
+  background-color: #111314;
+}
+#totalEventProgress{
+  height: 1.5em;
+  background-color:rgb(0, 53, 114);
+}
+#navalProgressBarText {
+  position: absolute;
+  width: 100%;
+  left: 0;
+}
+#navalProgressBar{
+  height: 100%;
+  width: 0%;
+  background-color: #009425;
+}
+#navalEventLayer > img {
+  width: 1.5em;
+}
+.navalRedFlashing {
+  animation: navalEventWrongLayer;
+  animation-duration: 5s;
+  animation-iteration-count: infinite;
+}
+.navalGreenFlashing {
+  animation: navalEventCorrectLayer;
+  animation-duration: 5s;
+  animation-iteration-count: infinite;
+  background-color: #208b00 !important;
+}
+.displayShipIcon {
+  background-color: #999999;
+}
+@keyframes navalEventWrongLayer {
+  0%,
+	50%,
+	100% {
+		background-color: #9c4646;
+	}
+
+	25%,
+	75% {
+		background-color: #999999;
+	}
+}
+@keyframes navalEventCorrectLayer {
+  0%,
+	50%,
+	100% {
+		background-color: #208b00;
+	}
+
+	25%,
+	75% {
+		background-color: #4c9237;
+	}
+}
+
 #cloudSaving {
   position: absolute;
   display: inline-flex;
@@ -3344,6 +3494,24 @@ img.roundcat {
   width: 1vw;
   height: 1vw;
 }
+#phoneButtons {
+  position: absolute;
+  bottom: 100%;
+  right: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+#phoneButton, #jimPhoneButton {
+  display: flex;
+  flex-direction:column-reverse;
+  padding: 0.5em 0;
+  background-color: inherit;
+  border: 0.2vw solid var(--main-border-color);
+  border-right: none;
+  box-sizing: content-box;
+  font-weight: bold;
+}
 #oreTrackerButton {
   height: 2vw;
   width: 100%;
@@ -3354,7 +3522,7 @@ img.roundcat {
   text-align: center;
   font-weight: bold;
 }
-#oreTrackerButton:hover {
+#oreTrackerButton:hover, #phoneButton:hover, #jimPhoneButton:hover {
   background-color: var(--main-shadow-color);
 }
 #oreTrackerHolder {
@@ -3554,8 +3722,8 @@ button, .col-3 > div > button {
   overscroll-behavior-y: contain;
   overflow-y: auto;
   overflow-x: hidden;
-  height: 100vh;
-  max-height: 100vh;
+  height: 100%;
+  max-height: 100%;
   width: 50%;
   float: left;
   text-align: center;
@@ -3584,7 +3752,7 @@ button, .col-3 > div > button {
   overflow-x: hidden!important;
   max-width: 25%;
   width: 25%;
-  height: 100vh;
+  height: 100%;
   max-height: 100vh;
   background-color: var(--main-bg-color);
   border-top: 0;
@@ -3610,16 +3778,10 @@ button, .col-3 > div > button {
   font-weight: 800;
 }
 #mainLower {
-  overflow-y: auto;
+  overflow-y: visible;
   overflow-x: hidden;
   width: 100%;
   position: relative;
-}
-#lowerChild {
-  min-height: 0; 
-  max-height: 1000vh; 
-  overflow-y: auto; 
-  overflow-x: hidden;
 }
 ::-webkit-scrollbar {
   width: 0;
@@ -3627,7 +3789,7 @@ button, .col-3 > div > button {
 .col-3 {
   width: 25%;
   height: 100%;
-  max-height: 100vh;
+  max-height: 100%;
   padding: 0px;
   background-color: var(--main-bg-color);
 }
@@ -3753,7 +3915,7 @@ button, .col-3 > div > button {
 .spawnVolume:hover {
   opacity: 1; 
 }
-.spawnVolume::-webkit-slider-thumb {
+.spawnVolume::-webkit-slider-thumb, #musicVolume::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 2vw;
@@ -3761,13 +3923,15 @@ button, .col-3 > div > button {
   background: white;
   cursor: pointer;
 }
-.spawnVolume::-moz-range-thumb {
+.spawnVolume::-moz-range-thumb, #musicVolume::-moz-range-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 3vw;
-  height: 2vw;
+  width: 2vw;
+  height: 100%;
   background: white;
   cursor: pointer;
+  border-radius: 0;
+  border: none;
 }
 
 .settingsSeparator {
@@ -4311,7 +4475,7 @@ button {
   height: auto;
 }
 .forgeCraftingButton {
-  width: 100%;
+  width: 50%;
   height: min(4vh, 2vw);
   margin: 0;
   font-size: min(1vw, 2vh);
@@ -4443,7 +4607,6 @@ button {
   justify-content: center;
   height: 1.4vw;
   width: 100%;
-  margin-left: 0.2em;
 }
 .electrifiedBlock {
   position: relative;
@@ -5003,7 +5166,9 @@ background-size: 100%;
 #catStuff {
   position: absolute;
   width: 30vw;
-  height: 6vw;
+  min-height: 6vw;
+  max-height: 60vh;
+  overflow-y: auto;
   left:0;
   right:0;
   margin-left:auto;
@@ -5042,6 +5207,7 @@ background-size: 100%;
 #catDescriptions {
   width: 30vw;
   height: 50%;
+  overflow-wrap: anywhere;
   color:white;
   font-size: 0.9vw;
   font-weight: 1000;
@@ -5052,4 +5218,830 @@ background-size: 100%;
 }
 .attemptingPickaxeCelestial{
   margin: 0.5em 0 -0.5em 0
+}
+
+#john-window-main, #jim-window-main{
+	position: absolute;
+	display: none; /*it gets assigned flex when you open them*/
+	flex-direction: row;
+	width: 100vw;
+	height: 100vh;
+	top: 0;
+	left: 0;
+	background-color: #00a2ff40;
+	z-index: 15000;
+	padding: 0px;
+}
+#john-window-main {
+	background-color: #00a2ff40;
+}
+#jim-window-main {
+	background-color: #ff800040
+}
+
+#john-name, #jim-name {
+	position: absolute;
+	width: 200px;
+	font-size: 30px;
+	top: 30vh;
+	left: min(100px, 5vw);
+	color: white;
+	font-weight:bolder;
+	background-color: #0a0a0a;
+	border: 2px solid gray;
+	border-radius: 10px;
+	margin: 0 auto 0 auto;
+	animation-duration: 2s;
+}
+@keyframes john-name-up {
+  0% { opacity: 0;}
+  50% { opacity: 0;}
+  100% { opacity: 1;}
+}
+#john-portrait, #jim-portrait{
+	position: absolute;
+	top: calc(50px + 30vh);
+	left: min(100px, 5vw);
+	width: 200px;
+	height: 200px;
+	font-size: min(30vw, 80vh);
+	margin: 0 auto 0 auto;
+	background-image: url("media/john/john.svg");
+	animation-duration: 2s;
+}
+
+#john-portrait{
+	background-image: url("media/john/john.svg");
+}
+#jim-portrait{
+	background-image: var(--jim-sprite);
+}
+@keyframes john-swim-up {
+  from { margin-top: 500px;}
+  to { margin-top: 0px;}
+}
+.john-background-water{
+	position:absolute;
+	top: calc(50px + 30vh);
+	left: calc( min(100px, 5vw) - 200px );
+	margin:0;
+	width: 150vw;
+	height: 200px;
+	overflow: hidden;
+	background-image: url("media/john/water\ tile.svg");
+}
+.john-water-blue {
+  background-color: #29b6f6;
+  position: absolute;
+  top: calc(250px + 30vh);
+  height: 100vh;
+  width: 100vw;
+  left:0;
+}
+.john-quest-window{
+	position: absolute;
+  padding: 0 10px;
+	left: 40px;
+  top: calc(260px + 30vh);
+	display:block;
+	height: min-content;
+	background-color: #183ca1;
+	border-radius: 10px;
+	border: 2px solid #24769c;
+	max-height: 90vh;
+	max-width:90vw;
+  width: 500px;
+  color: white;
+}
+#john-quest-progress {
+  font-size: x-large;
+}
+#john-quest-tier {
+  font-weight: 1000;
+}
+#john-quest-eta{
+  font-size: small;
+	border-bottom: 2px solid #329fd1;
+}
+#john-quest-controls {
+  padding: 10px;
+}
+#john-quest-controls button{
+  background-color: #3a5397;
+  font-size: large;
+  border: 3px solid #24769c;
+  border-radius: 3px;
+}
+#john-lore-options {
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px;
+}
+#john-lore-options button {
+  background-color: #3a5397;
+  border: 3px solid #24769c;
+  border-radius: 3px;
+  text-align: left;
+}
+#bubble-container {
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: min(100px, 5vw);
+  height: 30vh;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+#top-john-speech-bubble {
+	position: relative;
+  margin-bottom: 25px;
+	background: #ffffff;
+	border-radius: .4em;
+  width:250px;
+  padding: 4px;
+}
+
+#top-john-speech-bubble:after  {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 50%;
+	width: 0;
+	height: 0;
+	border: 20px solid transparent;
+	border-top-color: #ffffff;
+	border-bottom: 0;
+	border-left: 0;
+	margin-left: -10px;
+	margin-bottom: -20px;
+}
+
+#sayings-bubble-container {
+  height: 100%;
+  position: absolute;
+  visibility: hidden;
+  top: 0;
+  left: calc(min(100px, 5vw) + 210px);
+  height: calc(30vh + 180px);
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+#right-john-speech-bubble {
+	position: relative;
+  margin-bottom: 25px;
+	background: #ffffff;
+	border-radius: .4em;
+  width:550px;
+  max-width: calc(100vw - (min(100px, 5vw) + 260px));
+  padding: 4px;
+  max-height: 170px;
+  min-height: 40px;
+}
+
+#right-john-speech-bubble:after  {
+  content: '';
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 0;
+  height: 0;
+  border: 40px solid transparent;
+  border-right-color: #ffffff;
+  border-left: 0;
+  border-bottom: 0;
+  margin-top: -10px;
+  margin-left: -40px;
+}
+#right-john-speech-bubble img:nth-child(1) {
+  height: 6em;
+  float: left;
+  margin-right: 1%;
+}
+
+#john-quest-progress img{
+  width: 1.3em;
+}
+#johnGearLocked {
+  background-image: url("media/questChains.png");
+  background-size:contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-color: #292929;
+  border-radius: 5%;
+}
+
+.jim-menu-window{
+  position: absolute;
+  padding: 0 0;
+  left: 40px;
+  top: calc(260px + 30vh);
+  display:flex;
+  flex-direction: column;
+  height: min-content;
+  max-height: 90vh;
+  max-width:90vw;
+  width: 300px;
+}
+.jim-menu-window button {
+  margin: 0 0 2px 0;
+  font-size: 1em;
+  text-align: left;
+  border-width: 2px;
+
+  border-width: 4px;
+  border-style: solid;
+  border-image: linear-gradient(to right, #000000, #00000000) 1;
+  border-right: none;
+
+  background-color: transparent;
+  background-image: linear-gradient(to right, #292929aa, #00000000);
+}
+.jim-menu-window button:hover {
+  background-image: linear-gradient(to right, #977b00, #00000000);
+}
+#jim-help-options {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 4px 18px;
+}
+#jim-help-options button {
+  font-size: 0.9em;
+  border-width: 2px;
+}
+
+#jim-sayings-bubble-container {
+  height: 100%;
+  position: absolute;
+  visibility: hidden;
+  top: 0;
+  left: calc(min(100px, 5vw) + 210px);
+  width: calc(100vw - (min(100px, 5vw) + 210px));
+  height: calc(30vh + 180px);
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+#jim-speech-bubble {
+  position: relative;
+  margin-bottom: 25px;
+  background: #ffffff;
+  border-radius: .4em;
+  width:550px;
+  max-width: 100%;
+  padding: 4px;
+  max-height: max-content;
+  min-height: 40px;
+}
+#jim-speech-bubble:after  {
+	content: '';
+	position: absolute;
+	bottom: 12px;
+	left: 0;
+	width: 0;
+	height: 0;
+	border: 20px solid transparent;
+	border-right-color: #ffffff;
+	border-left: 0;
+	border-bottom: 0;
+	margin-top: -10px;
+	margin-left: -20px;
+}
+
+#fumodex {
+  width: 100%;
+  margin: 5px;
+  z-index: 3;
+  background-color: #3a3a3a;
+}
+
+#fumodex-tab-select button {
+  background-color: green;
+  border-radius: 100%;
+}
+
+#fumo-card-copy {
+  display: none;
+}
+#fumo-card-container{
+  display: flex;
+  max-width: 100%;
+  max-height: max-content;
+  flex-wrap: wrap;
+  overflow-y: scroll;
+  max-height: 90vh;
+}
+.fumo-card {
+  width: 150px;
+  min-width: 150px;
+  height: 200px;
+  margin: 5px;
+  padding: 5px;
+}
+
+.fumo-card-inner {  
+  padding: 0;
+  border-radius: 10px;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.fumo-card.flipped .fumo-card-inner {
+  transform: rotateY(180deg);
+}
+.fumo-card-front{
+    background: linear-gradient(
+    45deg,
+    #D0E69E,
+    #E0F1BB,
+    #FEFFE2,
+    #FDE4DE,
+    #FFC2C3,
+    #fa92b1
+  );
+
+  background-size: 300% 100%;
+  animation: gradientShift 15s ease-in-out infinite;
+  perspective: 1000px;
+}
+.fumo-card-front,
+.fumo-card-back {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  backface-visibility: hidden;
+}
+
+.fumo-card-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-sizing: border-box;
+  background: #747474;
+  color: white;
+  transform: rotateY(180deg);
+  border:4px solid #FEFFE2;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+.fumo-name {
+  height: 15%;
+  max-height: 2em;
+}
+.fumo-level {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  left:3%;
+  width: 2em;
+  height: 2em;
+  margin-bottom: -2em;
+  background-color:whitesmoke;
+  border: 1px solid black;
+  border-radius: 50%;
+}
+.fumo-xp-bar {
+  position: absolute;
+  bottom: 6px;
+  left: 8%;
+  width: 84%;
+  height: 10px;
+  background-color: white;
+  border: 2px solid #000;
+}
+.fumo-xp-bar > div {
+  background-color: green;
+  height: 100%;
+}
+.fumo-card img {
+  max-width: 100%;
+  max-height: 70%;
+  min-height: 70%;
+}
+
+#skill-tree-window, #shop-window {
+  display:none;
+  position: absolute;
+  top: 0;
+  padding:0;
+  width: calc(100vw - min(10vh, 10vw, 40px));
+  height: calc(100vh - min(10vh, 10vw, 40px));
+  margin:min(5vh, 5vw, 20px);
+  border: 5px solid black;
+  border-radius:min(5vh, 5vw, 20px);
+  filter: drop-shadow(0 0 20px #000);
+  overflow:hidden;
+}
+#skill-tree-window {
+   background: repeating-linear-gradient( 
+   45deg, /*this hurts my eyes but not too much*/
+   #404040, 
+   #404040 40px, 
+   #333 40px, 
+   #333 60px);
+}
+#skill-tree-info {
+  position: absolute;
+  background-color: aquamarine;
+  border: 2px solid aquamarine;
+  height: max-content;
+  min-height: 6em;
+  width: 500px;
+  max-width: calc(100% - min(200px, 20vw));
+  z-index: 6;
+  left: min(200px, 20vw);
+  bottom: 10px;
+}
+
+#skill-tree-info::after  {
+  content: '';
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  width: 0;
+  height: 0;
+  border: 40px solid transparent;
+  border-right-color: aquamarine;
+  border-left: 0;
+  border-bottom: 0;
+  margin-top: -10px;
+  margin-left: -40px;
+  transform: scaleY(-1);
+}
+#skill-tree-controls {
+  position: absolute;
+  top: -60px;
+  right: 0;
+  width: 100%;
+  display: flex;
+  justify-content: end;
+}
+#skill-tree-controls button {
+  height: 50px;
+  width: 80px;
+  margin: 5px;
+  background-color: brown;
+  font-size: 1em;
+}
+#skill-tree-nodes, #skill-tree-lines {
+	position:absolute;
+	left:0
+}
+#skill-tree {
+	position:absolute;
+	margin-left: 50%;
+	margin-top: 40vh;
+	margin-bottom:0;
+	margin-right:0;
+	z-index: 3;
+	user-select: none;
+	background-clip: content-box;
+  transform: scale(var(--skill-tree-scale));
+  transform-origin: 0 0;
+  touch-action: none;
+  
+}
+#skill-tree-jim {
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 250px;
+	height: 250px;
+	font-size: min(30vw, 80vh);
+	background-image: var(--jim-sprite);
+	z-index:4;
+}
+#skill-tree-zoom {
+  position: absolute;
+  z-index: 4;
+  right: 0;
+}
+#skill-tree-zoom button {
+  color:black;
+  background-color: var(--better-green);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin: 10px 10px 0 0;
+  border:2px solid white;
+  padding: 0;
+  font-size:200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#skill-tree-node-copy {
+	display:none
+}
+.skill-tree-node {
+	width:200px;
+	height:100px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  border-bottom: none;
+  /*could possibly use the border to indicate if a skill is bought or not */
+  background: #9ed8ff;
+	position:absolute;
+}
+.skill-tree-node.st-opened {
+	background: var(--better-green);
+	z-index: 1;
+}
+.skill-tree-node.st-locked {
+  filter: grayscale(1) brightness(0.6);
+}
+.skill-tree-node.st-opened .short {
+  display: none;
+}
+.skill-tree-node.st-closed .stn-progress-bar {
+  display: none;
+}
+.skill-tree-node.st-closed .expanded {
+  animation-name: fold-back;
+  animation-fill-mode: forwards;
+}
+@keyframes fold-back {
+  from{ 
+    transform: scaleY(1);
+    display:flex;
+    background-color: #9ed8ff;
+  }
+  to{
+    transform: scaleY(0);
+    display: none;
+    background-color: #9ed8ff;
+  }
+}
+.stn-progress-bar{
+  position: absolute;
+  left: 2px;
+  bottom: 2px;
+  height: 30%;
+  width: 50%;
+  background-color: white;
+  border: 2px solid #000;
+}
+.stn-progress-bar > div {
+  background-color: green;
+  height: 100%;
+}
+.stn-level{
+  position: absolute;
+  font-family: agent-orange;
+  left:65%;
+  bottom: 0px;
+  font-size: 36px;
+  -webkit-text-stroke: #000 2px;
+  -webkit-text-fill-color: #00FF23;
+}
+
+.stn-fumo-list .short {
+  position: absolute;
+  left:0;
+  bottom: -5px;
+}
+.stn-fumo-list .short img {
+  max-width: 55px;
+  margin-left: -30px;
+}
+.stn-fumo-list .expanded {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  margin-left: -10%;
+  width:120%;
+  left:0;
+  top:100%;
+  background-color: var(--better-green);
+  border-radius: 20px;
+  padding: 5px;
+  animation-duration: 0.5s;
+  animation-name: expand-fumos;
+  transform-origin: 0 0;
+}
+@keyframes expand-fumos {
+  from {transform: scaleY(0)}
+  to {transform: scaleY(1)}
+}
+.stn-fumo-expanded-row {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #9c9c9c;
+}
+.stn-fumo-expanded-row:last-child {
+  border-bottom: none;
+}
+.stn-fumo-expanded-row > img {
+  max-width: 45px;
+}
+
+.stn-fumo-count {
+  font-size: 20px;
+  width: 120px;
+  text-align: end;
+}
+
+#fumo-path-select {
+  display: none;
+  position: absolute;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  background-image: url("media/ores/evil_john.png");
+  background-size: 100% 100%;
+}
+#path-container {
+  width: 100%;
+}
+#path-container td {
+  width: 30%;
+  color: white;
+  font-size: larger;
+  height: 3em;
+}
+#fumo-path-select button {
+  color: white;
+  background: #FF6A00;
+  border: 0.2vw solid #FFBF1E;
+  border-radius: 0.5vw;  width: 12vw;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#fumo-path-select button {
+  animation: scroll-text 5s linear infinite;
+}
+
+@keyframes scroll-text {
+  from {
+    transform: translateX(700%);
+  }
+  to {
+    transform: translateX(-700%);
+  }
+}
+
+#shop-window {
+  display: none;
+  background-color: grey;
+  flex-direction: row;
+}
+#shop-title {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  font-size: 1.6em;
+  font-weight: bold;
+  color: #ffd700;
+  -webkit-text-stroke: 1px #000;
+  text-shadow: 0 0 6px #000;
+}
+#shop-description-container {
+  width: 200px;
+  max-width: 30%;
+  padding: 70px 8px 0;
+  text-align: center;
+  font-size: 1.5em;
+  font-weight: bold;
+  color: #ffd700;
+  -webkit-text-stroke: 1px #000;
+  text-shadow: 0 0 6px #000;
+  word-break: break-word;
+}
+#shop-container {
+  width: 100%;
+  height: 100%;
+  margin-top: 30px;
+}
+#shop-tab-select {
+  width: 100%;
+  height: 30px;
+  margin-top: 30px;
+}
+#shop-tab-select button {
+  width: 90px;
+  height: 100%;
+  background: burlywood;
+  border: none;
+  border-radius: 5px 5px 0 0;
+  font-size: large;
+  position: relative;
+  padding: 0px;
+  margin: 0 5px -2px 5px;
+  z-index: 1;
+}
+#shop-tab-select button.active-shop-tab{
+  z-index: 5;
+}
+#shop-tab-select button::before{
+  content: "";
+  display: block;
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  width: 94px;
+  height: 31px;
+  border: 2px solid black;
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  z-index: -1 !important;
+}
+#shop-tab-select::after {
+  content: "";
+  display: block;
+  position: absolute;
+  margin-top: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #000;
+  border-radius: 8px 8px 0 0;
+  z-index: 2 !important;
+}
+#shop-tab-container {
+  width: 100%;
+  height: 100%;
+  border-left: 2px solid #000;
+  position: relative;
+  background-color: burlywood;
+  z-index: 4;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px;
+}
+#shop-card-copy {
+  display: none;
+}
+.shop-card img {
+  width: 60px;
+  image-rendering: pixelated;
+}
+.shop-card > div {
+  flex-grow: 1;
+}
+.shop-card button {
+  font-size: 13px;
+  margin: 2px 4px;
+  padding: 4px 0;
+  color: #000;
+  background-color: burlywood;
+  border: 2px solid #000;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.shop-card.active-bait {
+  background-color: #a3a3a3;
+}
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100px;
+  min-height: 100px;
+  text-align: center;
+  font-size: 13px;
+  border-radius: 5px 5px 0 0;
+  border: 2px solid blueviolet;
+  background-color: #747373;
+}
+@media screen and (max-width: 620px){
+  #shop-window {
+    flex-direction: column;
+  }
+  #shop-description-container {
+    max-width: 100%;
+    width: 100%;
+    min-height: 100px;
+  }
+  #shop-container {
+    margin-top: 15px;
+  }
+  #shop-tab-container {
+    border-left: none;
+  }
 }

@@ -21,19 +21,6 @@ function showLoungeScreen(id, button) {
         showLoungeScreen.current = id;  
     }
 		if(id === "loungeGameSettings"){
-			if(!player.pickaxes.pickaxe26){
-				get("caveToggle").disabled = true
-				get("caveToggle").style.backgroundColor = "#333333"
-				get("caveToggle").textContent = "Can't disable caves without Null Chroma"
-			} else {
-				get("caveToggle").disabled = false
-				get("caveToggle").textContent = "Toggle Caves"
-				if (player.settings.cavesEnabled) {
-					get("caveToggle").style.backgroundColor = "#6BC267";
-				} else {
-					get("caveToggle").style.backgroundColor = "#FF3D3D";
-				}
-			}
 			get("mineCapacitySetter").value = player.settings.baseMineCapacity
 			get("latestSetter").value = player.settings.latestLength
 			get("automineUpdate").value = player.settings.automineUpdate
@@ -251,20 +238,6 @@ function changeSpawnVolume(percent, name) {
 
 let minMiningSpeed = 0;
 
-
-function toggleCaves() {
-    //do nothing without null
-    if(!player.pickaxes.pickaxe26)return
-    if (player.settings.cavesEnabled) {
-        player.settings.cavesEnabled = false;
-        document.getElementById("caveToggle").style.backgroundColor = "#FF3D3D";
-    }
-    else {
-        player.settings.cavesEnabled = true;
-        document.getElementById("caveToggle").style.backgroundColor = "#6BC267";
-    }
-}
-
 function updateCapacity(element) {
     elementValue = element.value;
     let value = elementValue === "" ? "none" : elementValue;
@@ -333,15 +306,18 @@ function randomFunction(ore, cause, elem) {
             return;
         if (ore === "🕳️")
             return;
-        if (["singularityEgg"].includes(ore)){
-            const crafts = {
-                'singularityEgg':'wtfCraft',
-            }
-            if(!toggleLounge.toggled)toggleLounge()
-            if(showLoungeScreen.current !== 'loungeForgeAndVariants') get("forge").click()
-            displayOreRecipe(crafts[ore])
-            return;
-        }
+				if (["singularityEgg", 'evilFlag', 'heartAmalgamation', '🐃'].includes(ore)){
+                    const crafts = {
+                        'evilFlag':'evilFlagCraft',
+                        'heartAmalgamation':'amalgamationCraft',
+                        'singularityEgg':'wtfCraft',
+                        '🐃':'waterbuffaloCraft'
+                    }
+					if(!toggleLounge.toggled)toggleLounge()
+					if(showLoungeScreen.current !== 'loungeForgeAndVariants') get("forge").click()
+					displayOreRecipe(crafts[ore])
+					return;
+				}
           if (!shouldIgnore(ore) || indexHasOre(ore)) {
             let fromcave = oreList[ore].caveExclusive
             for (const worldList in indexOrder) {
@@ -431,21 +407,33 @@ const indexOrder = {
         "worldTwoCommons" : {l: ["worldTwoCommons"], req: function() {return true;}},
         "worldTwoSpecial1" : {l: ["barrierLayer"], req: function() {return indexHasOre("✴️") > 0}},
         "worldTwoSpecial2" : {l: ["borderLayer"], req: function() {return indexHasOre("❌") > 1000000}},
+        "worldTwoSpecial3" : {l: ["checkmarkLayer"], req: function() {return indexHasOre("✅") > 10}},
     },
     1.1: {
-        "subrealmOne" : {l: ["scLayer", "bnLayer", "knLayer", "vaLayer", "srLayer", "ocLayer", "catcatLayer"], req: function() {return player.sr1Unlocked}},
+        "subrealmOne" : {l: ["scLayer", "bnLayer", "knLayer", "vaLayer", "srLayer", "ocLayer", "internationalLayer"], req: function() {return player.sr1Unlocked}},
+    },
+    1.2: {
+        "watrWatr" : {l: ["waterLayer2"], req: function() {return true}},
+        "watrWatrDeep" : {l: ["deepWaterLayer"], req: function() {return indexHasOre("deepWater")}},
+        "watrWatrJohn" : {l: ["johnLayer","jimLayer"], req: function() {return player.john.spokeWith}},
     },
     0.9: {
         "galactica" : {l: ["starLayer", "nebulaLayer"], req: function() {return player.galacticaUnlocked}},
+    },
+    3: {
+        "johnsHouse" : {l: ["plankLayer"], req: function() {return johnRewarded("house_keys")}},
     },
     "caves" : {
         "caves1" : {l: ["bacteriaCave", "biohazardCave", "musicCave", "mysteryCave"], req: function() {return player.pickaxes["pickaxe5"]}},
         "caves2" : {l: ["ccCave", "moCave", "foCave", "axCave", "ioCave", "ggCave"], req: function() {return player.sr1Unlocked}},
         "caves3" : {l: ["watrCave"], req: function() {return player.pickaxes["pickaxe26"]}},
         "caves4" : {l: ["abysstoneCave"], req: function() {return indexHasOre("🕳️") > 100000}},
+        "caves5" : {l: ["janeCave"], req: function() {return indexHasOre("🤽‍♀️") > 10}},
+        "caves6" : {l: ["timeCave"], req: function() {return indexHasOre("🕰️") > 10}},
     },
     "events" : {
-        "events1" : {l: ["event"], req: function() {return true;}}
+        "events1" : {l: ["event"], req: function() {return true;}},
+        "johnMeta" : {l: ["johnMetaLayer"], req: function() {return player.john.spokeWith}},
     }
 }
 function addIndexLayers(world) {
@@ -463,17 +451,31 @@ function addIndexLayers(world) {
                 else if (world === "events") {allOres = ["🟩"]}
                 else allOres = layerList[list[i]];
                 const thisMat = getIndexLayerOre(allOres);
+                let thisMatImage
+                if(oreList[thisMat] && oreList[thisMat].hasImage){ thisMatImage = "<img src="+oreList[thisMat].src+">"}
+                else thisMatImage = thisMat
                 if (layer.indexOf("worldOneSpecial") === -1) {
-                    if (world === "caves") button.textContent = `${thisMat} 0-∞m`;
+                    if (world === "caves") button.textContent = `${thisMatImage} 0-∞m`;
                     else if (list[i].indexOf("Commons") > -1) button.textContent = `${allOres[allOres.length-1]} 0-${(world === "2")?'7999m':'∞m'}`;
-                    else if (list[i] === "event") button.textContent = "Limited Ores"
+                    
                     else if (world === "2") {
-                        if (thisMat === "✖️") button.textContent = `${thisMat} 8000m`
-                        else if (thisMat === "❌") button.textContent = `${thisMat} 8001-∞m`
-                        else button.textContent = `${thisMat} ${(i - 1) * 2000}m`
-                    } else button.textContent = `${thisMat} ${i * 2000}m`
+                        if (thisMat === "✖️") button.textContent = `${thisMatImage} 8000m`
+                        else if (thisMat === "❌") button.textContent = `${thisMatImage} 8001-∞m`
+                        else if (thisMat === "✅") button.textContent = `${thisMatImage} ????m`
+                        else button.innerHTML = `${thisMatImage} ${(i - 1) * 2000}m`
+                    } 
+                    else if (world === "1.2"){
+                        if (thisMat === "🌊") button.innerHTML = `${thisMat} 0m`
+                        if (thisMat === "deepWater") button.innerHTML = `${thisMatImage} 100,000m`
+                        if (["🤽‍♂️","🤽"].includes(thisMat)) button.innerHTML = `${thisMatImage} ???m`
+                    }
+                    else if(world === "events"){
+                        if (list[i] === "event") button.textContent = "Limited Ores"
+                        if (list[i] === "johnMetaLayer") button.textContent = "🤽‍♂️'s F&F"
+                    }
+                    else button.innerHTML = `${thisMatImage} ${i * 2000}m`
                 } else {
-                    button.textContent = `${thisMat} ????m`
+                    button.innerHTML = `${thisMat} ????m`
                 }
                 button.setAttribute("onclick", `createIndexCards("${list[i]}")`);
                 button.classList.add(`indexButton${list[i]}`);
@@ -510,7 +512,8 @@ function createIndexCards(layer) {
     createIndexCards.indexing = layer;
     const h = get("loungeCardHolder");
     const ic = layer.indexOf("Commons") > -1
-    h.textContent=""
+	h.textContent=""
+    //while (h.firstChild) h.firstChild.remove();
     let list;
     if (caveList[layer] === undefined) {
         if (ic) list = [...layerList[layer]];
@@ -532,9 +535,10 @@ function createIndexCards(layer) {
             }
         }
         else list = [...layerDictionary[layer].layer];
-        if (!ic) list = list.filter((e)=>!layerList.worldTwoCommons.includes(e) && !layerList.worldOneCommons.includes(e))
+		if(!ic)list = list.filter((e)=>!layerList.worldTwoCommons.includes(e) && !layerList.worldOneCommons.includes(e))
         for (let i = list.length - 1; i >= 0; i--) {
             const ore = list[i];
+			if(fumos.nameList.has(ore))continue
             const tier = oreList[ore]["oreTier"];
             if (((!oreInformation.tierGrOrEqTo({"tier1":tier, "tier2": "Mystical"}) && !ic) || tier === "Celestial") && ore !== "✴️") list.splice(i, 1);
         }
@@ -547,8 +551,9 @@ function createIndexCards(layer) {
         }
     }
     for (key in list) {
-        const copying = get("indexCardCopy").cloneNode(true);
         const ore = list[key];
+		if(fumos.nameList.has(ore))continue
+        const copying = get("indexCardCopy").cloneNode(true);
         const tier = oreList[ore]["oreTier"];
         const hide = (oreInformation.tierGrOrEqTo({"tier1":tier, "tier2":"Sacred"}) && oreList[ore]["foundAt"] === undefined) && indexHasOre(ore) === 0;
         copying.id = "";
@@ -575,7 +580,7 @@ function createIndexCards(layer) {
         document.querySelector(".indexCardFound").textContent = `${hide || (indexHasOre(ore) === 0 && f === undefined) ? "Never Found!" : (f === undefined ? "No Date Detected!" : new Date(f).toUTCString())}`;
         if (caveList[layer] !== undefined) {
             document.querySelector(".indexCardLuck").textContent = `${hide ? "1/??? Base Rarity" : `1/${(oolProbabilities[ore] !== undefined ? formatIndexNum(1/oolProbabilities[ore]) : formatIndexNum(oreList[ore]["numRarity"]))} Base Rarity`}`;
-            document.querySelector(".indexCardRng").textContent = `${hide ? "1/??? Adjusted" : `1/${(oolProbabilities[ore] !== undefined ? formatIndexNum(1/oolProbabilities[ore] * getCaveMulti(layer)) : formatIndexNum(oreList[ore]["numRarity"] * getCaveMulti(layer)))} Adjusted`}`;
+            document.querySelector(".indexCardRng").textContent = `${hide ? "1/??? Adjusted" : `1/${(oolProbabilities[ore] !== undefined ? formatIndexNum(1/oolProbabilities[ore] * getCaveMulti(layer)) : formatIndexNum(1/oreList[ore]["decimalRarity"] * getCaveMulti(layer)))} Adjusted`}`;
         } else {
             document.querySelector(".indexCardLuck").textContent = `${hide ? "1/??? Base Rarity" : `1/${formatIndexNum(oreList[ore]["numRarity"])} Base Rarity`}`;
             if (player.settings.simulatedRng || pickaxeStats[player.stats.currentPickaxe].isDimensional) {
@@ -583,9 +588,9 @@ function createIndexCards(layer) {
                 let pickaxe = pickaxeStats[player.stats.currentPickaxe];
                 if (player.stats.currentPickaxe === "pickaxe27") bulkAmt = pickaxe[player.upgrades["pickaxe27"].level].mined;
                 else bulkAmt = pickaxe.mined;
-                if (player.gears["gear41"]) bulkAmt += 50000;
                 if (player.gears["gear34"]) bulkAmt = Math.floor(bulkAmt*2);
                 if (player.gears["gear39"]) bulkAmt = Math.floor(bulkAmt*3);
+                if(oreList[ore]["decimalRarity"] >= 1/1000 && player.gears["ring_of_creation"])bulkAmt = Math.floor(bulkAmt * 5)
                 const rarity = oreList[ore]["decimalRarity"] * bulkAmt;
                 if (rarity > 1) document.querySelector(".indexCardRng").textContent = `${hide ? "Guaranteed ??? With Simulated" : `Guaranteed ${formatNumber(Math.floor(rarity))}x With Simulated.`}`;
                 else document.querySelector(".indexCardRng").textContent = `${hide ? "1/??? With Simulated" : `1/${formatIndexNum(Math.floor(1/oreList[ore]["decimalRarity"]))} With Simulated.`}`;
@@ -614,47 +619,56 @@ function showSpawnMessage(card){
 	card.firstChild.style.opacity = (current+1)%2
 }
 function createEventCards(world, button) {
-	const buttons = get('loungeEventWorldsHolder').children
-	let req = Object.keys(portalLocations)
-	req.splice(req.indexOf("11252023"),1)
-	for(let i=0; i<buttons.length; i++){
-		if(!portalLocations[req[i]].req()){
-			buttons[i].disabled = true
-			buttons[i].textContent = "[Research Required]"
-		}
-		else {
-			buttons[i].disabled = false
-			buttons[i].textContent = portalLocations[req[i]].title
+	const buttons = get("loungeEventWorldsHolder").children;
+	for (b of buttons) {
+		let key = b.attributes.world.value;
+		if (!portalLocations[key].req()) {
+			b.disabled = true;
+			b.textContent = "[Research Required]";
+		} else {
+			b.disabled = false;
+			b.textContent = portalLocations[key].title;
 		}
 	}
 
-	if(world !== createEventCards.indexing){
-		document.getElementsByClassName("currentEventWorld")[0]?.classList.remove("currentEventWorld")
-		button?.classList.add("currentEventWorld")
+	if (world !== createEventCards.indexing) {
+		document
+			.getElementsByClassName("currentEventWorld")[0]
+			?.classList.remove("currentEventWorld");
+		button?.classList.add("currentEventWorld");
 	}
-	createEventCards.indexing = world
-	get('loungeEventHolder').innerText=""
-	const worldEvents = collectWorldEvents(world).sort((a,b) => events[b].rate - events[a].rate)
-	for (const i of worldEvents){
-		const hidden = !player.unlockedEvents[i]
-		const copying = get("eventCardCopy").cloneNode(true)
-		copying.id = ""
-		get('loungeEventHolder').prepend(copying)
+	createEventCards.indexing = world;
+	get("loungeEventHolder").innerText = "";
+	const worldEvents = collectWorldEvents(world).sort(
+		(a, b) => events[b].rate - events[a].rate
+	);
+	for (const i of worldEvents) {
+		const hidden = !player.unlockedEvents[i];
+		const copying = get("eventCardCopy").cloneNode(true);
+		copying.id = "";
+		get("loungeEventHolder").prepend(copying);
 		if (hidden) {
-			document.getElementsByClassName("eventCardOre")[0].textContent = "?"
-		
-		}
-		else {
-			if (events[i].ore.length < 5) document.getElementsByClassName("eventCardOre")[0].textContent = events[i].ore
+			document.getElementsByClassName("eventCardOre")[0].textContent = "?";
+		} else {
+			if (events[i].ore.length < 5)
+				document.getElementsByClassName("eventCardOre")[0].textContent =
+					events[i].ore;
 			else {
-				document.getElementsByClassName("eventCardOre")[0].innerHTML = `<img src=${oreList[events[i].ore].src}>`
+				document.getElementsByClassName("eventCardOre")[0].innerHTML =
+					`<img src=${oreList[events[i].ore].src}>`;
 			}
-			document.getElementsByClassName("eventSpawnMessage")[0].innerHTML = events[i].message
-			document.getElementsByClassName("eventDuration")[0].innerHTML = "Duration: "+msToTime(events[i].duration)
-			document.getElementsByClassName("eventEffect")[0].innerHTML = "Ore boost: x"+events[i].boost
-			if(events[i].specialText!=="N/A")document.getElementsByClassName("eventSideEffect")[0].innerHTML = "Side effect: "+events[i].specialText
+			document.getElementsByClassName("eventSpawnMessage")[0].innerHTML =
+				events[i].message;
+			document.getElementsByClassName("eventDuration")[0].innerHTML =
+				"Duration: " + msToTime(events[i].duration);
+			document.getElementsByClassName("eventEffect")[0].innerHTML =
+				"Ore boost: x" + Math.round(getEventBoost(i)*100)/100;
+			if (events[i].specialText !== "N/A")
+				document.getElementsByClassName("eventSideEffect")[0].innerHTML =
+					"Side effect: " + events[i].specialText;
 		}
-		document.getElementsByClassName("eventSpawnRate")[0].textContent = "Rate: 1/"+formatNumber(1/events[i].rate)+" every 500ms"
+		document.getElementsByClassName("eventSpawnRate")[0].textContent =
+			"Rate: 1/" + formatNumber(1 / events[i].rate) + " every 500ms";
 	}
 }
 
@@ -776,17 +790,13 @@ function longTime(milliseconds) {
     let hours = Math.floor((milliseconds / 1000 / 60 / 60) % 24);
     let days = Math.floor((milliseconds / 1000 / 60 / 60 / 24) % 365);
     let years = Math.floor((milliseconds / 1000 / 60 / 60 / 24 / 365));
-    const finalTime = [
-        years.toString().padStart(20, "0"),
-        days.toString().padStart(3, "0"),
-        hours.toString().padStart(2, "0"),
-        minutes.toString().padStart(2, "0"),
-        seconds.toString().padStart(2, "0")
-    ].join(":");
-    for (let i = 0; i < finalTime.indexOf(":") + 1; i++) if (finalTime[i] !== "0") {
-        return (finalTime[i] === ":" ? finalTime.substring(i + 1) : finalTime.substring(i));
-    }
-    return finalTime;
+    let str = ""
+    str += years===0? "" : years+":"
+    str += (str===""&&days===0) ? "" : String(days).padStart(3, "0")+":"
+    str += String(hours).padStart(2, "0")+":"
+        +String(minutes).padStart(2, "0")+":"
+        +String(seconds).padStart(2, "0")
+    return str
 }
 function switchHighRarity(element) {
     const value = Number(element.value);
@@ -810,7 +820,7 @@ function createWebhookId(parent) {
     const children = parent.children;
     const webhookName = children[0].children[0].value;
     const rarityNum = Number(children[1].children[0].value);
-    const idName = String(Date.now());
+    const idName = String(Date.now())
     const webhookLink = children[3].children[0].value;
     if (isNaN(rarityNum) || webhookLink === undefined || idName === undefined || webhookName === undefined) return;
     if (player.webHook.ids[idName] !== undefined) {
@@ -1012,14 +1022,14 @@ function togglePlacement() {
 }
 function goToConvert(ore, variant) {
     toggleLounge();
-    if (showLoungeScreen.current !== "loungeForgeAndVariants") showLoungeScreen("loungeForgeAndVariants", document.querySelectorAll(".loungeMenuLocationButton")[9]);
+    if (showLoungeScreen.current !== "loungeForgeAndVariants") showLoungeScreen("loungeForgeAndVariants", get("forge"));
     document.getElementById("variantInputName").value = ore;
     document.getElementById("variantInputAmt").value = playerInventory[ore][variantInvNames[variant]];
 }
 let inafk = false
 function AFKmode(button){
     if(!inafk){
-        get("loungeExit").textContent = "bnack";
+        get("loungeExit").textContent = "flee";
         button.style.backgroundColor = "var(--better-green)"
     } else {
         get("loungeExit").textContent = "Exit";
@@ -1124,16 +1134,34 @@ const portalLocations = {
         url: "galacticaImage.png"
     },
     1.2: {
-        title: "watr watr",
+        title: "Water World",
         desc: "watr watr!<br><br>All gears work here!<br><br>Null Chroma, Galactica Pickaxes work here!<br><br>Unlock Requirement: Visit Watr Once!<br><br>\"<i>All I have to say is watr watr watr watr</i>\" - Remsy",
         req: function() {return player.watrEntered;},
         to: 1.2,
         hue: "150deg",
         url: "watrWorldImage.webp"
     },
+	3: {
+		title: "Subrealm Water",
+		desc: "john's humble infinitely large house 🤽‍♂️ 🤽‍♂️ 🤽‍♂️ !<br><br>All Gears work here!<br><br>Hypermark Checkminator and above work here!<br><br>Unlock Requirement: Get the house keys from john (a friendly fella in the water world who wants nothing more than the reunion *one winged angel starts playing*)<br><br>\"<i>Please stop stealing my stuff<i>\" - John",
+		req: ()=>{return johnRewarded("house_keys")},
+		to: 3,
+		hue: "10deg",  //idk this is the portal's colour i THINK !?
+		url: "johnsHouseImage.webp"//"johnsHouseImage.webp.webp.webp.png"
+	}
+}
+const jimsHouse = {
+	desc: "JIM's humble infinitely large house 🤽🤽🤽 !<br><br>All Gears work here!<br><br>Hypermark Checkminator and above work here!<br><br>Unlock Requirement: Get the jims revenge upgrade (a friendly fella who LOVES fishing)<br><br>\"<i>Please pay for my retirement<i>\" - Jim",
+	url: "jimsHouseImage.webp"
+}
+const yourHouse = {
+	desc: "YOUR humble infinitely large house 🫵🫵🫵 !<br><br>All Gears work here!<br><br>Hypermark Checkminator and above work here!<br><br>Unlock Requirement: Buy Jims house from the shop (a friendly fella who LOVES fishing)<br><br>\"<i>I am now homeless<i>\" - Jim",
+	url: "yourHouseImage.webp"
 }
 function displayWorldInformation(world) {
-    const info = portalLocations[world];
+    let info = portalLocations[world];
+    if (world === 3 && player.john.houseBought) info = {...info, ...yourHouse};
+    else if (world === 3 && player.skills[28]) info = {...info, ...jimsHouse};
     get("worldTitle").textContent = info.title;
     get("worldDescription").innerHTML = info.desc;
     const unlocked = isUnlocked(world);
@@ -1159,7 +1187,7 @@ switchPortal.currentPortal = 1;
 function isUnlocked(portal) {
     return portalLocations[portal].req();
 }
-//SILLINESS BELOW!!!!!!!
+//SILLINESS BELOW!!!!!!! (well, this sure was a SILLY cavern !)
 function showCatText() {
     get("catStuff").style.display = "flex";
 }
@@ -1184,7 +1212,9 @@ function sillyKittyCat(text) {
     if (curCatMode === undefined) {
         if (text === catFaceOrder[0]) curCatMode = "goober";
         else if (text === "crunchycat") curCatMode = "luna2";
+        else if (text === "nothing") curCatMode = "jerry";
     }
+    if (curCatMode === "jerry") return jerryQuizAnswer(text);
     if (curCatMode === "goober") {
         if (text === catFaceOrder[curCatStep]) {
             get("catText").value = "";
@@ -1259,6 +1289,41 @@ function sillyKittyCat(text) {
 }
 sillyKittyCat.lunaNum = 0;
 sillyKittyCat.lunaType = "C";
+const jerryQuiz = [
+    {question: "p=5261660809618265843603855233345059402833130093366894712764138056713339713481840574344898109632594417868958373219305303430136918503339530201248658677499243934581955112579407558831315010336315641115343264483551154255643357761158735320364917721079720357701439762929328065788316869122662545118767029045247 q=2896883310625995182908118744159979252215553430905910780884962088521615499297698407472695282262781956388231320542185001969798614982874411849549236586454226490880479463859503995197142387808109087982663227849401885895973876674516556565483091239243040764168109844492463448984657278168402370350733037582179 &lt;input&gt;**e % n = 5485067790652581777786579531375142626070603808385915133364154870692400575567574175185570423595748832780667368925501161208574629020046528083597983034899057512910278352688355209294948994236089373100825216135584920578896225851000840873265799197384543128735489408476201129772836443754170513395745172123036693192425044866839734425760812084423411538072495647597177616266471351336718512389119885455572565728830589259586136896538964163298315169338633920525182960314791042958535975745108711685501244505716744028098007321378259555763658272162097159560350540227150727986674193123710563156401670612454554006098742 e = 289 n = p*q", answer: "2a83ea4a6deaa52b8c4a6741fd562a112f767b64f19feb455c9f877e3e7ea2ac"},
+    {question: "947 957 8182 952 953<br>963 949 945 965 964 972 957<br><br>Hint: num lock<br>Hint: h", answer: "9350fd594ff91084f377635a6e8d6fd6024751fba80c5451494e24860b93d99f"},
+    {question: "John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John! John? John. John? John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John? John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John? John. John? John. John! John! John? John! John. John? John! John. John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John! John! John! John. John. John. John! John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John! John. John. John? John! John! John! John. John? John. John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John! John. John. John? John! John.<br>John? John. John. John. John. John. John. John. John. John. John! John. John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John. John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John! John. John. John? John! John. John?<br>John. John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John. John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John! John.<br>John! John. John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John. John. John!<br>John. John. John. John. John. John. John. John. John. John. John. John! John. John. John?<br>John! John. John? John. John. John. John. John. John. John. John. John. John! John. John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John. John! John! John! John! John! John! John! John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John. John. John. John. John. John! John. John.<br>John? John! John. John? John. John! John! John! John! John! John! John! John! John! John!<br>John! John. John. John? John! John. John? John. John. John. John. John. John. John. John.<br>John. John. John. John. John. John. John. John! John. John. John. John. John. John! John.<br>John! John! John! John! John! John! John! John! John! John! John! John! John! John! John!<br>John! John! John! John! John. John. John. John. John. John. John. John. John. John. John.<br>John! John. John. John. John. John. John. John. John. John. John. John. John. John. John!<br>John.", answer: "72f327f0d42a88ab844a9bc3e75eb0dd132667c01f1f25fccaca6ed7f3a88efe"},
+    {question: "Q: did you roll in the mud as a kid?<br><br>Hint: steganography", answer: "f8f47fd2fb6a2d0a249e39d260814180cc081fb7f0f107d00d22b57c9b4f77f9"},
+    {question: "Q: who is the renowned geologist", answer: "96caecd535587614b1610ddcbb946bb6daf00170c1fe0cb026bd45a03b616e4e"},
+]
+let jerryStep = 0;
+async function sha256(text) {
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text.toLowerCase().replace(/[\s.]/g, "")));
+    return [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+function endJerryQuiz() {
+    jerryStep = 0;
+    curCatMode = undefined;
+    get("catStuff").style.display = "none";
+    get("catDescriptions").textContent = "I have nothing to say to you.";
+}
+async function jerryQuizAnswer(text) {
+    get("catText").value = "";
+    if (text !== "nothing") {
+        const step = jerryQuiz[jerryStep];
+        if (step.check ? !step.check() : await sha256(text) !== step.answer) {
+            new Audio("audios/meow-2.mp3").play();
+            return endJerryQuiz();
+        }
+        new Audio("audios/meow-1.mp3").play();
+        jerryStep++;
+        if (jerryStep === jerryQuiz.length) {
+            insertIntoLayers({ore: "JERRY", layers:["plankLayer"], "useLuck": true});
+            return endJerryQuiz();
+        }
+    }
+    get("catDescriptions").innerHTML = jerryQuiz[jerryStep].question;
+}
 function toggleHideCompleted() {
     if (player.settings.hideCompleted) {
         player.settings.hideCompleted = false;
@@ -1308,6 +1373,8 @@ function updateLoungeStats() {
         if (o !== undefined) get("updateLastOre").textContent = `Last Ore Spawned: ${o}`;
         let e = getCurrentEventOre();
         get("updateEvent").textContent = `Current Event: ${e === undefined ? "N/A" : e}`;
+        get("updateFumoPower").textContent = getFishingPower() > 1 ? `${formatNumber(getFishingPower(), 2)}x Fumo Power` : "";
+        get("updateFumoFortune").textContent = getFishingFortune() > 1 ? `${formatNumber(getFishingFortune(), 2)}x Fumo Fortune` : "";
     }
 }
 function deleteMilestoneElements() {

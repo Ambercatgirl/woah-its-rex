@@ -41,15 +41,18 @@ class playerTemplate {
             "gear37": false,
             "gear38": false, 
             "gear39": false, 
-            "gear40": false, //poly 1, 1.5x base luck
-            "gear41": false, //poly 2, 1/10 chance for +500000 simulated amount, applied before simulated amount multipliers
-            "gear42": false, //poly 3, 
-            "gear43": false, //poly 4, allows use of wormhole in sr1
-            "gear44": false, //poly 5, +50 reps
+            "ring_of_life": false,
+            "ring_of_water": false, 
+            "ring_of_time": false, 
+            "ring_of_creation": false, 
             "gear45": false, 
             "gear46": false, 
             "gear47": false, 
-            "gear48": false, //+0.1x luck per minute of session time
+            "ring_of_fire": false,
+			"green_chemicals": false,
+			"checkmark_teleporter": false,
+			"phone":false,
+			"casino_chips": false,
             
         }
         this.pickaxes = {
@@ -88,7 +91,9 @@ class playerTemplate {
             "pickaxe33" : false,
             "pickaxe34" : false,
             "pickaxe35" : false,
-            "pickaxe36": false,
+            "pickaxe36" : false,
+            "hypermark_checkminator" : false,
+            "pickaxe_of_aviation" : false
         }
         this.settings = {
             audioSettings: {
@@ -104,7 +109,8 @@ class playerTemplate {
                 "Imaginary": {canPlay: true, volume: 50},
                 "Hyperdimensional" : {canPlay: true, volume:50},
                 "Infinitesimal" : {canPlay: true, volume:50},
-                "Polychromatical" : {canPlay: true, volume:50}
+                "Polychromatical" : {canPlay: true, volume:50},
+                "Johnical" : {canPlay: true, volume:50}
             },
             musicSettings: {
                 active: true,
@@ -112,11 +118,10 @@ class playerTemplate {
             },
             baseMineCapacity: 250000,
             minSpeed: 0,
-            stopOnRare: {active: true, allowList: ["Antique","Mystical","Divine","Flawless","Interstellar","Metaversal","Sacred","Celestial","Ethereal","Imaginary", "Hyperdimensional", "Polychromatical", "Infinitesimal"]},
+            stopOnRare: {active: true, allowList: ["Antique","Mystical","Divine","Flawless","Interstellar","Metaversal","Sacred","Celestial","Ethereal","Imaginary", "Hyperdimensional", "Johnical", "Polychromatical", "Infinitesimal",]},
             useNumbers: false,
             inventorySettings: {invToIndex: true, craftingToIndex: true},
             usePathBlocks: true,
-            cavesEnabled: true,
             useDisguisedChills: false,
             usingNewEmojis: false,
             minRarityNum: 0,
@@ -126,7 +131,7 @@ class playerTemplate {
             useNewMusic: true,
             useNyerd: false,
             automineUpdate: 25,
-            spawnMessageTiers: ["Antique","Mystical","Divine","Flawless","Interstellar","Metaversal","Sacred","Celestial","Ethereal","Imaginary", "Hyperdimensional", "Polychromatical", "Infinitesimal"],
+            spawnMessageTiers: ["Antique","Mystical","Divine","Flawless","Interstellar","Metaversal","Sacred","Celestial","Ethereal","Imaginary", "Hyperdimensional", "Johnical", "Polychromatical", "Infinitesimal"],
             lastWorld: 1,
             simulatedRng: false,
             hideCompleted: false,
@@ -176,11 +181,15 @@ class playerTemplate {
         this.upgrades = {
             "pickaxe27" : {
                 level: 0,
-                maxLevel: 5,
-                bought: 0,
-                levelLuck: [1, 3, 10, 20, 40, 100]
+                maxLevel: 6
             }
         },
+        this.upgrades2 = { //idk how upgrades 1 work seems to be hardcoded to only work with tol
+            "fishing_rod" : {
+				level: 0,
+				fumoPath: [0,0,0]
+			},
+        }
         this.wasUsing = undefined;
         this.sr1Unlocked = false;
         this.galacticaUnlocked = false;
@@ -224,7 +233,6 @@ class playerTemplate {
         this.offlineProgress = 0;
         this.p = {
             "orbOfLife": false,
-            "orbOfIntelligence": false,
             "orbOfSound": false,
             "orbOfTheUnknown": false,
             "orbOfCreation": false,
@@ -239,6 +247,25 @@ class playerTemplate {
         this.galacticaEntered = false,
         this.sr1Entered = false,
         this.unlockedEvents = Array.from({length: Object.keys(events).length}, () => false)
+        this.john = {
+		    spokeWith: false,
+		    questsCompleted: [],
+		    currentQuest: 0,
+		    navalEvents: [],
+		    navalEventStartedTime:0,
+		    currentNavalEventId:-1,
+		    houseBought: false,
+	    },
+        this.jim = {
+            spokeWith: false,
+        }
+		this.fumos = playerFumoObject
+		this.skills = playerSkillObj
+        this.activePath = [1,0,0]
+        this.bait = Object.fromEntries(baitTypes.map(bait => [bait, 0]))
+        this.activeBait = ""
+        this.darkPatternsFoundDay = ""
+        this.shop = {cash: 0, day: "", bought: {}, darkPatternsBoughtDay: "", items: {}, active: {}, itemsBought: {}, goldenFumo: false}
     }
 }
 let player = new playerTemplate();
@@ -400,6 +427,7 @@ function displayPowerup(num) {
         description = powerup.description.replace(/101x101/, 100*mult+"x"+100*mult)
     }
     get("powerupDescription").textContent = description;
+    get("casinoChips").style.display = powerupOrder[num] === "powerup5" && currentWorld === 3 && !player.gears["casino_chips"] ? "block" : "none";
     get("activatePowerup").setAttribute("onclick", `${powerupList[currentPowerupDisplayed].doAbility}`);
     updatePowerupCooldowns();
     checkAllConditions();
@@ -567,9 +595,6 @@ function oldDataToNew(data) {
         if (data[3][16] != undefined) {
             newData.player.settings.usePathBlocks = data[3][16];
         }
-        if (data[3][17] != undefined) {
-            newData.player.settings.cavesEnabled = data[3][17];
-        }
         if (data[3][18] != undefined) {
             newData.player.settings.useDisguisedChills = data[3][18]
         }
@@ -685,11 +710,10 @@ function loadNewData(data) {
         mineCapacity = mineCapacity < 250 ? 250 : mineCapacity;
         document.getElementById("resetNumber").innerText = `0 Revealed.`;
         data.settings.cavesEnabled ??= true;
-        if (!data.settings.cavesEnabled) toggleCaves(document.getElementById("caveToggle"));
         data.settings.inventorySettings ??= {invToIndex: true, craftingToIndex: true};
         if (!data.settings.inventorySettings.invToIndex) switchToIndex(document.getElementById("invIndex"), 0);
         if (!data.settings.inventorySettings.craftingToIndex) switchToIndex(document.getElementById("craftIndex"), 1);
-        data.settings.spawnMessageTiers ??= ["Antique","Mystical","Divine","Flawless","Interstellar","Metaversal","Sacred","Celestial","Ethereal","Imaginary", "Hyperdimensional", "Polychromatical", "Infinitesimal"];
+        data.settings.spawnMessageTiers ??= ["Antique","Mystical","Divine","Flawless","Interstellar","Metaversal","Sacred","Celestial","Ethereal","Imaginary", "Hyperdimensional", "Johnical", "Polychromatical", "Infinitesimal"];
         player.settings.spawnMessageTiers = data.settings.spawnMessageTiers.concat(tierConcat);
         applySpawnMessageData();
         data.settings.automineUpdate ??= 25;
@@ -703,7 +727,7 @@ function loadNewData(data) {
         data.settings.musicSettings ??= {active: true, volume: 100};
         if (!data.settings.musicSettings.active) document.getElementById("musicButton").click();
         data.settings.stopOnRare ??= {active: true, allowList: []};
-        data.settings.stopOnRare.allowList ??= ["Antique","Mystical","Divine","Flawless","Interstellar","Metaversal","Sacred","Celestial","Ethereal","Imaginary", "Hyperdimensional", "Polychromatical", "Infinitesimal"];
+        data.settings.stopOnRare.allowList ??= ["Antique","Mystical","Divine","Flawless","Interstellar","Metaversal","Sacred","Celestial","Ethereal","Imaginary", "Hyperdimensional", "Johnical", "Polychromatical", "Infinitesimal"];
         player.settings.stopOnRare.allowList = data.settings.stopOnRare.allowList.concat(tierConcat);
         player.settings.stopOnRare.active = data.settings.stopOnRare.active;
         if (!player.settings.stopOnRare.active) document.getElementById("stopOnRare").style.backgroundColor = "#FF3D3D";
@@ -750,7 +774,7 @@ function loadNewData(data) {
             }
         }
         if (data.upgrades !== undefined) {
-            if (data.upgrades["pickaxe27"] !== undefined) {player.upgrades["pickaxe27"].level = data.upgrades["pickaxe27"].level; player.upgrades["pickaxe27"].bought = data.upgrades["pickaxe27"].bought}
+            if (data.upgrades["pickaxe27"] !== undefined) {player.upgrades["pickaxe27"].level = data.upgrades["pickaxe27"].level;}
         }
         data.sr1Unlocked ??= false;
         player.sr1Unlocked = data.sr1Unlocked;
@@ -850,6 +874,31 @@ function loadNewData(data) {
                 }
             }
         }
+        player.john = {...player.john, ...data.john??{}}
+        //player.jim = {...player.jim, ...data.jim??{}}
+        player.fumos = {...player.fumos, ...data.fumos??{}}
+        player.bait = {...player.bait, ...data.bait??{}}
+        player.activeBait = data.activeBait ?? ""
+        player.darkPatternsFoundDay = data.darkPatternsFoundDay ?? ""
+        player.shop = {...player.shop, ...data.shop??{}}
+        if (data.skills === undefined) {
+            try {
+                localStorage.setItem("preJohnBackup", localStorage.getItem("dataBackup"));
+            } catch (err) {
+                console.log(err);
+            }
+            player.pickaxes["pickaxe36"] = false;
+            if (player.stats.currentPickaxe === "pickaxe36") player.stats.currentPickaxe = player.pickaxes["pickaxe35"] ? "pickaxe35" : "pickaxe0";
+            for (const orb in player.p) {
+                player.p[orb] = false;
+                for (const variant of variantInvNames) playerInventory[orb][variant] = 0;
+            }
+        }
+        if (localStorage.getItem("preJohnBackup") !== null) get("preJohnSave").style.display = "";
+        player.skills = data.skills ? Object.assign(player.skills, data.skills) : player.skills
+        player.upgrades2 = data.upgrades2 ? Object.assign(player.upgrades2, data.upgrades2) : player.upgrades2
+        player.activePath = data.activePath ? Object.assign(player.activePath, data.activePath) : player.activePath
+        if (!player.activePath.some(Boolean)) player.activePath[0] = 1
         if (data.faqOffered) player.faqOffered = true;
         for (let message in dailyMessages) checkMessages(message);
         showNextInQueue();
@@ -870,12 +919,6 @@ function loadNewData(data) {
         }
         verifiedOres.countHyperdimensionalOres();
         updateInventory(false);
-        
-        try {
-            beSilly.init();
-        } catch (err) {
-
-        }
 }
 function smallVariantRoll() {
     let variantRoll = Math.random();
@@ -905,10 +948,6 @@ beSilly = {
         generateCave = () => 0;
         createGenerationProbabilities();
     },
-    init() {
-        if (beSilly.isPlayer("Tetrati0n") || beSilly.isPlayer("Lima Bean")) beSilly.tetraTroll();
-        delete beSilly;
-    }
 }
 function applyStopOnRareData() {
     const elementList = document.getElementsByClassName("stopOnRareTier");
@@ -953,6 +992,9 @@ const dailyMessages = {
     },
     "theAnniversary" : {
         showUntil : "December 31, 2024",
+    },
+    "johnUpdate" : {
+        showUntil : "March 31, 2027",
     }
 }
 function checkMessages(message) {

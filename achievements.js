@@ -585,7 +585,7 @@ const milestoneList = {
             owned: false,
             distH: 9,
             distV: 4,
-            unlocks: ["tp1.91"],
+            unlocks: ["tp1.91", "tpjohn"],
             connector: [],
             element: undefined
         },
@@ -627,6 +627,22 @@ const milestoneList = {
             owned: false,
             distH: 5,
             distV: 2,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "tierPath3" : {
+        pathUnlocked: false,
+        "tpjohn" : {
+            title: "🤽‍♂️🤽‍♂️🤽‍♂️",
+            description: "Mine your first Johnical Ore!",
+            check: function() {
+                return hasTier("Johnical");
+            },
+            owned: false,
+            distH: 9,
+            distV: 3,
             unlocks: [],
             connector: [],
             element: undefined
@@ -1134,7 +1150,7 @@ const milestoneList = {
             element: undefined
         },
         "app1.3" : {
-            title: "pregnant man isnt coming back",
+            title: "pregnant man isnt coming back\r\n(john replaced him)",
             description: "Find Silly Layer in the Repeating Layers!",
             check: function() {
                 return indexHasOre("🎂") > 0;
@@ -1192,8 +1208,8 @@ const milestoneList = {
             element: undefined
         },
         "wtp1.2" : {
-            title: "what does this name mean-",
-            description: "Craft Corundum Caver!",
+            title: "great name",
+            description: "Craft Conundrum Caver!",
             check: function() {
                 return player.pickaxes["pickaxe15"] && player.powerupVariables.fakeEquipped.item !== "pickaxe15";
             },
@@ -1650,6 +1666,749 @@ const milestoneList = {
             element: undefined
         },
     },
+    "johnPath" : {
+        pathUnlocked: false,
+        "cmp1" : {
+            title: "✅✅✅",
+            description: "mine the not so unbreakable ✅'s with the hypermark checkminator",
+            check: function() {
+                return indexHasOre("✅") > 0;
+            },
+            owned: false,
+            distH: 14,
+            distV: 23,
+            unlocks: ["cmp2"],
+            connector: [],
+            element: undefined
+        },
+        "cmp2" : {
+            title: "hilarious",
+            description: "mine 🤣",
+            check: function() {
+                return indexHasOre("🤣") > 0;
+            },
+            owned: false,
+            distH: 15,
+            distV: 23,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "johnSidePath" : {
+        pathUnlocked: false,
+        "jp1.2" : {
+            title: "this is confusing",
+            description: "find the john layer (not the guy)",
+            check: function() {
+                return indexHasOre("🤽‍♂️") > 0;
+            },
+            owned: false,
+            distH: 11,
+            distV: 29,
+            unlocks: ["jp2.5.1", "jsm1", "jsm2"],
+            connector: [],
+            element: undefined
+        },
+        "jp2.5.1" : {
+            title: "do NOT call john at 3 am",
+            description: "summon evil john \r\n(by denying 50 john quests)\r\n he is found in the john layer",
+            check: function() {
+                return indexHasOre("evilJohn") > 0;
+            },
+            owned: false,
+            distH: 12,
+            distV: 29,
+            unlocks: ["jp2.5.2"],
+            connector: [],
+            element: undefined
+        },
+        "jp2.5.2" : {
+            title: "johns roomate",
+            description: "find josh (john layer CLT)",
+            check: function() {
+                return indexHasOre("josh") > 0;
+            },
+            owned: false,
+            distH: 13,
+            distV: 29,
+            unlocks: ["jp2.5.3"],
+            connector: [],
+            element: undefined
+        },
+        "jp2.5.3" : {
+            title: "johns lost pet 😢😢😢",
+            description: "craft 🐃",
+            check: function() {
+                return indexHasOre("🐃") > 0;
+            },
+            owned: false,
+            distH: 14,
+            distV: 29,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "johnProgPath" : {
+        pathUnlocked: false,
+        "jp1.1" : {
+            title: "petah the john is here",
+            description: "find john",
+            check: function() {
+                return player.john.spokeWith
+            },
+            owned: false,
+            distH: 11,
+            distV: 28,
+            unlocks: ["jq1", "jp1.2", "jsm3"],
+            connector: [],
+            element: undefined
+        },
+        "jq1" : {
+            title: "i <3 warcrimes",
+            description: "complete your first john quest\r\n(unlocks naval events)",
+            check: function() {
+                return player.john.questsCompleted.length >= 1
+            },
+            owned: false,
+            distH: 11,
+            distV: 27,
+            unlocks: ["jp2.1"],
+            connector: [],
+            element: undefined
+        },
+        "jp2.1" : {
+            title: "do NOT scratch it",
+            description: "recieve johns heirloom",
+            check: function() {
+                return johnRewarded("heirloom")
+            },
+            owned: false,
+            distH: 11,
+            distV: 26,
+            unlocks: ["jpa1", "jp2.2"],
+            connector: [],
+            element: undefined
+        },
+    },
+    "johnProgPathA" : {
+        pathUnlocked: false,
+        "jpa1" : {
+            title: "free will..",
+            description: "Craft The Tree of Life Upgrade 6!",
+            check: function() {
+                return player.upgrades["pickaxe27"].level > 5
+            },
+            owned: false,
+            distH: 11,
+            distV: 25,
+            unlocks: ["jpa2"],
+            connector: [],
+            element: undefined
+        },
+        "jpa2" : {
+            title: "meh old year",
+            description: "Craft The Ring of Time\r\nAllows you to use TOL6 in every world",
+            check: function() {
+                return player.gears["ring_of_time"] && player.powerupVariables.fakeEquipped.item !== "ring_of_time"
+            },
+            owned: false,
+            distH: 11,
+            distV: 24,
+            unlocks: ["jpa3"],
+            connector: [],
+            element: undefined
+        },
+        "jpa3" : {
+            title: "🛠️🛠️🛠️🛠️🛠️🛠️🛠️",
+            description: "Craft the Ring of Creation\r\nx5 common ores from caves and abilities",
+            check: function() {
+                return player.gears["ring_of_creation"] && player.powerupVariables.fakeEquipped.item !== "ring_of_creation"
+            },
+            owned: false,
+            distH: 12,
+            distV: 24,
+            unlocks: ["jpm1"],
+            connector: [],
+            element: undefined
+        },
+    },
+    "johnProgPathB" : {
+        pathUnlocked: false,
+        "jp2.2" : {
+            title: "why would you ever mine left",
+            description: "get \"\"john's\"\" awesome hat",
+            check: function() {
+                return johnRewarded("hat")
+            },
+            owned: false,
+            distH: 12,
+            distV: 26,
+            unlocks: ["jpb2"],
+            connector: [],
+            element: undefined
+        },
+        "jpb2" : {
+            title: "free will",
+            description: "Craft the Ring of Water\r\nspeeds up naval events",
+            check: function() {
+                return player.gears["ring_of_water"] && player.powerupVariables.fakeEquipped.item !== "ring_of_water"
+            },
+            owned: false,
+            distH: 13,
+            distV: 26,
+            unlocks: ["jp2.3"],
+            connector: [],
+            element: undefined
+        },
+        "jp2.3" : {
+            title: "checkmarxism 2",
+            description: "recieve the recepie for the hypermark checkminator\r\nand unlock the checkmark layer",
+            check: function() {
+                return johnRewarded("hypermark_checkminator")
+            },
+            owned: false,
+            distH: 13,
+            distV: 25,
+            unlocks: ["jpm1"],
+            connector: [],
+            element: undefined
+        },
+    },
+    "johnProgPathM" : {
+        pathUnlocked: false,
+        "jpm1" : {
+            title: "admiral john",
+            description: "complete 700 naval events",
+            check: function() {
+                return player.john.navalEvents.length >= 700
+            },
+            owned: false,
+            distH: 13,
+            distV: 24,
+            unlocks: ["jpm2", "jn1"],
+            connector: [],
+            element: undefined
+        },
+        "jpm2" : {
+            title: "checkmarxism",
+            description: "Craft the Hypermark Checkminator!",
+            check: function() {
+                return player.pickaxes["hypermark_checkminator"]
+            },
+            owned: false,
+            distH: 13,
+            distV: 23,
+            unlocks: ["jpm3", "cmp1"],
+            connector: [],
+            element: undefined
+        },
+        "jpm3" : {
+            title: "very healthy",
+            description: "Craft the Ring of Life\r\nup to 4x luck from unique ores and variants",
+            check: function() {
+                return player.gears["ring_of_life"] && player.powerupVariables.fakeEquipped.item !== "ring_of_life"
+            },
+            owned: false,
+            distH: 13,
+            distV: 22,
+            unlocks: ["jp2.4"],
+            connector: [],
+            element: undefined
+        },
+        "jp2.4" : {
+            title: "thank you john",
+            description: "recieve johns friends water polo ball",
+            check: function() {
+                return johnRewarded("water_polo_ball")
+            },
+            owned: false,
+            distH: 13,
+            distV: 21,
+            unlocks: ["jpm4"],
+            connector: [],
+            element: undefined
+        },
+        "jp3.1" : {
+            title: "you're no longer homeless",
+            description: "get john's house keys",
+            check: function() {
+                return johnRewarded("house_keys")
+            },
+            owned: false,
+            distH: 13,
+            distV: 17,
+            unlocks: ["jf1", "jb1", "jp3.2"],
+            connector: [],
+            element: undefined
+        },
+        "jpm4" : {
+            title: "do NOT drink",
+            description: "Craft Green Chemicals!",
+            check: function() {
+                return player.gears["green_chemicals"] && player.powerupVariables.fakeEquipped.item !== "green_chemicals"
+            },
+            owned: false,
+            distH: 13,
+            distV: 20,
+            unlocks: ["jpm5"],
+            connector: [],
+            element: undefined
+        },
+        "jpm5" : {
+            title: "call john maybe",
+            description: "Craft the Phone!",
+            check: function() {
+                return player.gears["phone"] && player.powerupVariables.fakeEquipped.item !== "phone"
+            },
+            owned: false,
+            distH: 13,
+            distV: 19,
+            unlocks: ["jpm6"],
+            connector: [],
+            element: undefined
+        },
+        "jpm6" : {
+            title: "ring of fire (the song)",
+            description: "Craft the Ring of Fire\r\ncave luck makes caves and abilities bigger",
+            check: function() {
+                return player.gears["ring_of_fire"] && player.powerupVariables.fakeEquipped.item !== "ring_of_fire"
+            },
+            owned: false,
+            distH: 13,
+            distV: 18,
+            unlocks: ["jp3.1"],
+            connector: [],
+            element: undefined
+        },
+        "jf1" : {
+            title: "learn to fly",
+            description: "Craft the Pickaxe of Flight",
+            check: function() {
+                return player.pickaxes["pickaxe36"]
+            },
+            owned: false,
+            distH: 13,
+            distV: 16,
+            unlocks: ["jr1"],
+            connector: [],
+            element: undefined
+        },
+        "jr1" : {
+            title: "gone fishin'",
+            description: "get the fishing rod from john",
+            check: function() {
+                return johnRewarded("fishing_pole")
+            },
+            owned: false,
+            distH: 13,
+            distV: 15,
+            unlocks: ["jj1"],
+            connector: [],
+            element: undefined
+        },
+        "jj1" : {
+            title: "who is jim",
+            description: "meet jim in john's house",
+            check: function() {
+                return player.jim.spokeWith
+            },
+            owned: false,
+            distH: 13,
+            distV: 14,
+            unlocks: ["ft1"],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumoPath" : {
+        pathUnlocked: false,
+        "ft1" : {
+            title: "first fumo",
+            description: "catch your first fumo",
+            check: function() {
+                return Object.values(player.fumos).some((f) => f[fumoStats.found] > 0)
+            },
+            owned: false,
+            distH: 13,
+            distV: 13,
+            unlocks: ["ft2"],
+            connector: [],
+            element: undefined
+        },
+        "ft2" : {
+            title: "🔑🔑🔑🔑🔑🔓🔓🔓🏪🏪🏪",
+            description: "buy \"Welcome to fumo fishing\" in the skill tree\r\n(unlocks jim's shop)",
+            check: function() {
+                return player.skills[0] >= 1
+            },
+            owned: false,
+            distH: 13,
+            distV: 12,
+            unlocks: ["ft3"],
+            connector: [],
+            element: undefined
+        },
+        "ft3" : {
+            title: "more than 1 category",
+            description: "buy \"branching out\" in the skill tree",
+            check: function() {
+                return player.skills[4] >= 1
+            },
+            owned: false,
+            distH: 13,
+            distV: 11,
+            unlocks: ["ft4", "fg1", "fh1"],
+            connector: [],
+            element: undefined
+        },
+        "ft4" : {
+            title: "green and mean",
+            description: "unlock and buy the tier 1 fishing rod from jim",
+            check: function() {
+                return rodTier() >= 1
+            },
+            owned: false,
+            distH: 13,
+            distV: 10,
+            unlocks: ["ft5", "fs1"],
+            connector: [],
+            element: undefined
+        },
+        "ft5" : {
+            title: "fumo FAN",
+            description: "get any fumo to level 10",
+            check: function() {
+                return Object.values(player.fumos).some((f) => f[fumoStats.level] >= 10)
+            },
+            owned: false,
+            distH: 13,
+            distV: 9,
+            unlocks: ["ft6"],
+            connector: [],
+            element: undefined
+        },
+        "ft6" : {
+            title: "joyful jim is back",
+            description: "get jim his hat and his water polo ball back\r\n(lets you have all 3 fumo paths active at once)",
+            check: function() {
+                return player.skills[13] >= 1 && player.skills[25] >= 1
+            },
+            owned: false,
+            distH: 13,
+            distV: 8,
+            unlocks: ["ft7"],
+            connector: [],
+            element: undefined
+        },
+        "ft7" : {
+            title: "rei",
+            description: "catch a tier 7 fumo",
+            check: function() {
+                return fumos.all.some((f) => f.tier === 7 && player.fumos[f.name][fumoStats.found] > 0)
+            },
+            owned: false,
+            distH: 13,
+            distV: 7,
+            unlocks: ["ft8", "fd1"],
+            connector: [],
+            element: undefined
+        },
+        "ft8" : {
+            title: "june-only rod",
+            description: "buy the tier 6 fishing rod from jim",
+            check: function() {
+                return rodTier() >= 6
+            },
+            owned: false,
+            distH: 13,
+            distV: 6,
+            unlocks: ["ft9"],
+            connector: [],
+            element: undefined
+        },
+        "ft9" : {
+            title: "jim AND john are now both homeless",
+            description: "buy john's house from jim",
+            check: function() {
+                return player.john.houseBought
+            },
+            owned: false,
+            distH: 13,
+            distV: 5,
+            unlocks: ["ft10"],
+            connector: [],
+            element: undefined
+        },
+        "ft10" : {
+            title: "sounds cooler than flight",
+            description: "buy the Pickaxe of Aviation from jim",
+            check: function() {
+                return player.pickaxes["pickaxe_of_aviation"]
+            },
+            owned: false,
+            distH: 13,
+            distV: 4,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumoGachaPath" : {
+        pathUnlocked: false,
+        "fg1" : {
+            title: "first bait",
+            description: "obtain bait",
+            check: function() {
+                return Object.values(player.bait).some((b) => b > 0)
+            },
+            owned: false,
+            distH: 12,
+            distV: 11,
+            unlocks: ["fg2"],
+            connector: [],
+            element: undefined
+        },
+        "fg2" : {
+            title: "mobile game",
+            description: "buy \"dark patterns\" in the skill tree",
+            check: function() {
+                return player.skills[14] >= 1
+            },
+            owned: false,
+            distH: 11,
+            distV: 11,
+            unlocks: ["fg3"],
+            connector: [],
+            element: undefined
+        },
+        "fg3" : {
+            title: "gambling addict",
+            description: "catch every gacha fumo",
+            check: function() {
+                return caughtEveryFumo(fumos.byType["gacha"])
+            },
+            owned: false,
+            distH: 10,
+            distV: 11,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumoTouhouPath" : {
+        pathUnlocked: false,
+        "fh1" : {
+            title: "OP skill",
+            description: "buy \"fumo events\" in the skill tree",
+            check: function() {
+                return player.skills[19] >= 1
+            },
+            owned: false,
+            distH: 14,
+            distV: 11,
+            unlocks: ["fh2"],
+            connector: [],
+            element: undefined
+        },
+        "fh2" : {
+            title: "3rd collector",
+            description: "buy \"fumo collector\" in the skill tree",
+            check: function() {
+                return player.skills[21] >= 1
+            },
+            owned: false,
+            distH: 15,
+            distV: 11,
+            unlocks: ["fh3"],
+            connector: [],
+            element: undefined
+        },
+        "fh3" : {
+            title: "bullet hell pro",
+            description: "catch every touhou fumo",
+            check: function() {
+                return caughtEveryFumo(fumos.byType["touhou"])
+            },
+            owned: false,
+            distH: 16,
+            distV: 11,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumoShopPath" : {
+        pathUnlocked: false,
+        "fs1" : {
+            title: "buy one of jim's daily items",
+            description: "buy one of jim's daily items\nbuy one of jim's daily items\nbuy one of jim's daily items\nbuy one of jim's daily items\nbuy one of jim's daily items",
+            check: function() {
+                return Object.keys(player.shop.itemsBought).length > 0
+            },
+            owned: false,
+            distH: 12,
+            distV: 10,
+            unlocks: ["fs2"],
+            connector: [],
+            element: undefined
+        },
+        "fs2" : {
+            title: "1 in 7.5 trillion",
+            description: "buy the golden fumo\r\n(it's only in jim's shop on some days)",
+            check: function() {
+                return player.shop.goldenFumo
+            },
+            owned: false,
+            distH: 11,
+            distV: 10,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumodexPath" : {
+        pathUnlocked: false,
+        "fd1" : {
+            title: "professional LARPER",
+            description: "catch every music fumo",
+            check: function() {
+                return caughtEveryFumo(fumos.byType["music"])
+            },
+            owned: false,
+            distH: 14,
+            distV: 7,
+            unlocks: ["fd2"],
+            connector: [],
+            element: undefined
+        },
+        "fd2" : {
+            title: "professional COLLECTOR",
+            description: "catch every single fumo",
+            check: function() {
+                return caughtEveryFumo(fumos.all)
+            },
+            owned: false,
+            distH: 15,
+            distV: 7,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "fumoSecretPath" : {
+        pathUnlocked: true,
+        "ft11" : {
+            title: "❓❓❓❓❓",
+            description: "???",
+            check: function() {
+                return player.skills[29] >= 1
+            },
+            owned: false,
+            distH: 0,
+            distV: 27,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "johnSillyPath" : {
+        pathUnlocked: false,
+        "jsm1" : {
+            title: "silly",
+            description: "mine silly in the john layer",
+            check: function() {
+                return indexHasOre("silly") > 0
+            },
+            owned: false,
+            distH: 11,
+            distV: 30,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "johnMasaPath" : {
+        pathUnlocked: false,
+        "jsm2" : {
+            title: "masa",
+            description: "mine masa in the john layer",
+            check: function() {
+                return indexHasOre("masa") > 0
+            },
+            owned: false,
+            distH: 10,
+            distV: 29,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "johnDeepwaterPath" : {
+        pathUnlocked: false,
+        "jsm3" : {
+            title: "foreshadowing",
+            description: "mine every vocaloid and kessoku band member in the deepwater layer",
+            check: function() {
+                return ["miku", "teto", "neru", "rei", "rin", "hitori", "nijika", "kita", "ryou"].every((o) => indexHasOre(o) > 0)
+            },
+            owned: false,
+            distH: 12,
+            distV: 28,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "johnTheifPath" : {
+        pathUnlocked: false,
+        "jp3.2" : {
+            title: "THEIF!!!!",
+            description: "steal's johns poker chips (found in johns house)",
+            check: function() {
+                return player.gears["casino_chips"]
+            },
+            owned: false,
+            distH: 12,
+            distV: 17,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "johnBuddyPath" : {
+        pathUnlocked: false,
+        "jb1" : {
+            title: "john's whole friend group",
+            description: "find every one of john's buddies in his house\r\n(heavenly john and jack too)",
+            check: function() {
+                return ["🤽🏻", "🤽🏼", "🤽🏽", "🤽🏾", "🤽🏿", "🤽🏻‍♂️", "🤽🏼‍♂️", "🤽🏽‍♂️", "🤽🏾‍♂️", "🤽🏿‍♂️", "🤽🏻‍♀️", "🤽🏼‍♀️", "🤽🏽‍♀️", "🤽🏾‍♀️", "🤽🏿‍♀️", "heavenlyJohn", "jack"].every((o) => indexHasOre(o) > 0)
+            },
+            owned: false,
+            distH: 14,
+            distV: 17,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
+    "johnNavalPath" : {
+        pathUnlocked: false,
+        "jn1" : {
+            title: "every battle ever",
+            description: "complete every naval event!!!",
+            check: function() {
+                return player.john.navalEvents.length >= navalEventsList.length
+            },
+            owned: false,
+            distH: 14,
+            distV: 24,
+            unlocks: [],
+            connector: [],
+            element: undefined
+        },
+    },
     "watrPath" : {
         pathUnlocked : false,
         "wp1" : {
@@ -1781,7 +2540,7 @@ const milestoneList = {
             owned: false,
             distH: 10,
             distV: 28,
-            unlocks: [],
+            unlocks: ['jp1.1'],
             connector: [],
             element: undefined
         },
@@ -1789,7 +2548,7 @@ const milestoneList = {
     "galacticaPath2" : {
         pathUnlocked : false,
         "gap2.1" : {
-            title: "community mad if main path :/",
+            title: "read the extra info...",
             description: "Craft Wormhole Exterminator!",
             check: function() {
                 return player.pickaxes["pickaxe33"];
@@ -1858,7 +2617,7 @@ const milestoneList = {
             title: "Mine Layer Trigger Celestials",
             description: "<span>The Repeating Layers can sometimes get a bit... corrupted... keep mining down!<br>Remaining:",
             check: function() {
-                const cels = ["🐸","📜","🍖","🚨","🪦","🪸","🚬","🥈", "🐞"];
+                const cels = ["🐸","📜","🍖","🚨","🪦","🪸","🚬","🥈", "🐞", "josh"];
                 let output = "";
                 for (let i = 0; i < cels.length; i++) {
                     if (!(indexHasOre(cels[i]) > 0)) {
@@ -1879,7 +2638,7 @@ const milestoneList = {
             title: "Mine Normal Replacement Celestials",
             description: "<span>Some ores have even rarer variants, typically being 1/1000.<br>Remaining:",
             check: function() {
-                const cels = ["⏳","🍂","👁‍🗨","📛","🏳️‍🌈","🎊","💧","🌋","🖋️","⛩️","🎥","🌶️","watermelonDiamond"];
+                const cels = ["⏳","🍂","👁‍🗨","📛","🏳️‍🌈","🎊","💧","🌋","🖋️","⛩️","🎥","🌶️","watermelonDiamond", "✔️", "🚁"];
                 let output = "";
                 for (let i = 0; i < cels.length; i++) {
                     if (!(indexHasOre(cels[i]) > 0)) {
@@ -1983,7 +2742,7 @@ const milestoneList = {
         },
         "acp1.7" : {
             title: "All those speed gears for nothing!",
-            description: "Teleport to surface, a lot, and then mine in Paper layer with your slower speeds.\r\nMine 🐢",
+            description: "Teleport to surface, a lot, and then mine in Paper layer with your slower speeds.\r\nMine 🐢, theres also 🐰",
             check: function() {
                 return indexHasOre("🐢") > 0;
             },
@@ -2034,7 +2793,7 @@ const milestoneList = {
             connector: [],
             element: undefined
         },
-        "acp1.11" : {
+        "acp1.11.1" : {
             title: "hehe teleporting",
             description: "Teleport to World Two with Coronary Equipped.\r\nMine 🩷",
             check: function() {
@@ -2163,10 +2922,10 @@ function createMilestones() {
                             const val = elem.style.left.substring(4, elem.style.left.length - 3).replace(" ", "").split(",");
                             val[0] = val[0].substring(0, val[0].length - 2);
                             val[0] = Number(val[0]);
-                            if (unlockedMilestone.distH < 0) {
+                            if (unlockedMilestone.distH < info.distH) {
                                 l = val[0]-7;
                                 connector.style.left = `min(${l}vh,${0.5*l}vw)`;
-                            } else if (unlockedMilestone.distH > 0) {
+                            } else {
                                 l = val[0]+44;
                                 connector.style.left = `min(${l}vh,${0.5*l}vw)`;
                             }
@@ -2213,9 +2972,9 @@ function createMilestones() {
         }
     }
     for (let i = 0; i < player.completedMilestones.length; i++) {
-        const path = player.completedMilestones[i].path;
-        const name = player.completedMilestones[i].name;
-        unlockMilestone(path, name, true);
+        const location = getMilestone(player.completedMilestones[i].name);
+        if (!location) continue;
+        unlockMilestone(location.path, location.name, true);
     }
     milestonesCreated = true;
 }
@@ -2259,7 +3018,8 @@ function checkCurrentMilestones(data) {
     }
 }
 checkCurrentMilestones.pathsAndNames = {
-    "mainPath" : "m1"
+    "mainPath" : "m1",
+    "fumoSecretPath" : "ft11"
 }
 checkCurrentMilestones.shown = false;
 function unlockMilestone(path, name, data, ) {
@@ -2280,6 +3040,8 @@ function unlockMilestone(path, name, data, ) {
     if (info.owned) updateMilestoneConnectors(path, checkCurrentMilestones.pathsAndNames[path], true);
     for (let i = 0; i < unlocks.length; i++) {
         let location = getMilestone(unlocks[i]);
+        let next = unlocks[i];
+        while (next && milestoneList[location.path][next].owned) next = milestoneList[location.path][next].unlocks.find((u) => milestoneList[location.path][u] !== undefined);
         if (milestoneList[path][unlocks[i]] === undefined) {
             milestoneList[location.path].pathUnlocked = true;
             const showElems = milestoneList[location.path];
@@ -2292,9 +3054,13 @@ function unlockMilestone(path, name, data, ) {
                 }
             }
         }
-        checkCurrentMilestones.pathsAndNames[location.path] = unlocks[i];
+        if (!next) continue;
+        checkCurrentMilestones.pathsAndNames[location.path] = next;
         checkCurrentMilestones(data);
     }
+}
+function caughtEveryFumo(list) {
+    return list.every((f) => player.fumos[f.name][fumoStats.found] > 0);
 }
 function hasTier(tier) {
     const ores = oreInformation.getOresByTier(tier);

@@ -75,7 +75,9 @@ function toBinary(string) {
     const codeUnits = new Uint16Array(string.length);
     for (let i = 0; i < codeUnits.length; i++)
         codeUnits[i] = string.charCodeAt(i);
-    return btoa(String.fromCharCode(...new Uint8Array(codeUnits.buffer)));
+    let binary = "";
+    for (const byte of new Uint8Array(codeUnits.buffer)) binary += String.fromCharCode(byte);
+    return btoa(binary);
 }
 
 function fromBinary(encoded) {
@@ -83,7 +85,9 @@ function fromBinary(encoded) {
     const bytes = new Uint8Array(binary.length);
     for (let i = 0; i < bytes.length; i++)
         bytes[i] = binary.charCodeAt(i);
-    return String.fromCharCode(...new Uint16Array(bytes.buffer));
+    let string = "";
+    for (const unit of new Uint16Array(bytes.buffer)) string += String.fromCharCode(unit);
+    return string;
 }
 
 function exportData() {
@@ -104,6 +108,11 @@ function exportData() {
         textField.setSelectionRange(0, 250000);
         alert("The textbox has been selected for you; make sure to copy your data to your clipboard so you don't lose it!");
     }
+}
+function exportPreJohnSave() {
+    const data = JSON.parse(localStorage.getItem("preJohnBackup"));
+    delete data.player.webhookKey;
+    exportDataAsFile(toBinary(JSON.stringify(data)), "pre_john_save.txt", "text/plain");
 }
 function getFileContents(event) {
     const file = event.target.files[0];
