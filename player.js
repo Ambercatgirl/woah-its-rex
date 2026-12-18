@@ -884,7 +884,10 @@ function loadNewData(data) {
         if (data.skills === undefined) {
             player.pickaxes["pickaxe36"] = false;
             if (player.stats.currentPickaxe === "pickaxe36") player.stats.currentPickaxe = player.pickaxes["pickaxe35"] ? "pickaxe35" : "pickaxe0";
-            for (const orb in player.p) player.p[orb] = false;
+            for (const orb in player.p) {
+                player.p[orb] = false;
+                for (const variant of variantInvNames) playerInventory[orb][variant] = 0;
+            }
         }
         player.skills = data.skills ? Object.assign(player.skills, data.skills) : player.skills
         player.upgrades2 = data.upgrades2 ? Object.assign(player.upgrades2, data.upgrades2) : player.upgrades2
